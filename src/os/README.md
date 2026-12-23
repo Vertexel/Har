@@ -31,3 +31,9 @@ It follows the **ChromiumOS** workspace layout (`manifest/`, `src/platform2/`, `
 ./src/scripts/build_packages.sh --board=har-amd64
 ./src/scripts/build_image.sh --board=har-amd64 --target-mb=200
 ```
+
+## Branding (Non-Boot Only)
+
+- `src/platform2/har_shell/assets/har_logo.png` — Base Har OS & apps icon installed to `/usr/share/har/branding/har_logo.png` (used in the desktop top bar, Har Manager app icon, dock launcher, and System/About screen).
+- `src/platform2/har_shell/assets/har-manager.desktop` — Freedesktop app entry referencing the non-boot logo.
+- Boot components (`har_init`, kernel, initramfs, GRUB, and UEFI) intentionally do **not** include the logo.

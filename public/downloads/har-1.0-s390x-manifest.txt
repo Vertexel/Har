@@ -7,8 +7,8 @@ Minimum RAM: 4096 MB (Recommended: 16384 MB)
 Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-1.0-s390x.iso
-ISO Exact Size: 196608 bytes (192.0 KiB)
-ISO SHA-256: a96a05ab99be72499300df677e46669fb09ab80f0e8b2d761c0210a2f710c8b3
+ISO Exact Size: 475136 bytes (464.0 KiB)
+ISO SHA-256: e6a68b5b972f2742973bd6bf945425ac9a815af3f61da5335e93cd1224f8cbf1
 Target Bootable Debian SquashFS: 190.8 MB / 200.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: LinuxONE & IBM Z mainframe guests

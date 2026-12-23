@@ -7,8 +7,8 @@ Minimum RAM: 1024 MB (Recommended: 2048 MB)
 Base Resident RAM: ~118 MB (zram: 100%, KSM: off)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-lite-1.0-i386.iso
-ISO Exact Size: 196608 bytes (192.0 KiB)
-ISO SHA-256: 860cf9e55902f2b436ab1ddca93ee526b7bf6e20a469f84fa63bc6f768662c29
+ISO Exact Size: 475136 bytes (464.0 KiB)
+ISO SHA-256: 787298653aef9f8d05c104443fd73678e7ff7454412ce898d11d6c8838d86d54
 Target Bootable Debian SquashFS: 136.2 MB / 160.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: Legacy 32-bit Intel/AMD laptops & netbooks

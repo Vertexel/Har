@@ -2,6 +2,13 @@
 
 export const HAR_M3_TOKENS = Object.freeze({
   brand: "Har",
+  branding: {
+    logoAsset: "assets/har_logo.png",
+    installedPath: "/usr/share/har/branding/har_logo.png",
+    scope: "non-boot-only",
+    bootSplash: false,
+    targets: ["apps-icon", "har-manager-about", "shell-topbar", "dock-launcher"]
+  },
   fontFamily: "'Plus Jakarta Sans', sans-serif",
   iconFamily: "'Material Symbols Rounded'",
   monoFamily: "'JetBrains Mono', monospace",

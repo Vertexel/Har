@@ -7,8 +7,8 @@ Minimum RAM: 4096 MB (Recommended: 16384 MB)
 Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-1.0-armhf.iso
-ISO Exact Size: 196608 bytes (192.0 KiB)
-ISO SHA-256: e9809f9acee91fb193b9f667f49283f17c793f02aabf803450403c442dc0dfa9
+ISO Exact Size: 475136 bytes (464.0 KiB)
+ISO SHA-256: 910632827371428d3275c7f45aa5ade50411d00e3d75b2108ca07c5045f1402a
 Target Bootable Debian SquashFS: 176.5 MB / 200.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: Raspberry Pi 2/3, ARMv7-A hard-float SBCs

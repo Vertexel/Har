@@ -8,6 +8,10 @@ export class HarShell {
     this.windows = createWindowState(initialWindows);
   }
 
+  getBranding() {
+    return this.tokens.branding;
+  }
+
   dispatch(action, payload) {
     switch (action) {
       case "FOCUS":

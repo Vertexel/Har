@@ -382,8 +382,9 @@ Build Bootable Rootfs (on a Debian/Ubuntu host):
   ./os/src/scripts/build_image.sh --board={board} --target-mb={int(edition["ceiling_mb"])}
 
 Note: This downloadable ISO 9660 file is a real, mountable ECMA-119/Joliet
-image containing the full ChromiumOS-layout os/ source tree, BOARD.CONF,
-INSTALL.md, and SHA256SUMS (plus compiled x86_64 C daemons on amd64).
+image containing the full ChromiumOS-layout os/ source tree (including the
+non-boot OS/apps logo at os/src/platform2/har_shell/assets/har_logo.png),
+BOARD.CONF, INSTALL.md, and SHA256SUMS (plus compiled x86_64 C daemons on amd64).
 """
     root.children.append(Node(name="INSTALL.md", is_dir=False, data=install_md.encode("utf-8")))
 

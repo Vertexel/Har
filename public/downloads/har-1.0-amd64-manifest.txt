@@ -7,8 +7,8 @@ Minimum RAM: 4096 MB (Recommended: 16384 MB)
 Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-1.0-amd64.iso
-ISO Exact Size: 253952 bytes (248.0 KiB)
-ISO SHA-256: c4c529401d510f527383d2f6861b8c183cd4aca6b7143e97aae57deeaf88db89
+ISO Exact Size: 532480 bytes (520.0 KiB)
+ISO SHA-256: 5f998d7817e772b3cc75b6fe2a633b8fb1ec0d5b8897b3ded022149c0f68bd96
 Target Bootable Debian SquashFS: 198.4 MB / 200.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: Intel & AMD PCs, workstations, QEMU/VirtualBox

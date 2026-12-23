@@ -7,8 +7,8 @@ Minimum RAM: 1024 MB (Recommended: 2048 MB)
 Base Resident RAM: ~118 MB (zram: 100%, KSM: off)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-lite-1.0-ppc64el.iso
-ISO Exact Size: 196608 bytes (192.0 KiB)
-ISO SHA-256: 705df5aa1f5f687f3ef7299a6893b5e4c5a8fffc1f0928fd4514e94c6373a505
+ISO Exact Size: 475136 bytes (464.0 KiB)
+ISO SHA-256: cfd3b0dfca059164d9fbdb3c08c997d4047823187e199f1528cf5ba6336aeaab
 Target Bootable Debian SquashFS: 145.4 MB / 160.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: IBM POWER8/9/10 little-endian servers

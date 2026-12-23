@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Har Manager
+GenericName=OS & Debian Package Manager
+Comment=Supervise Debian Bookworm packages, sandboxes, and per-app memory limits
+Exec=/usr/bin/har-manager
+Icon=/usr/share/har/branding/har_logo.png
+Terminal=false
+Categories=System;Settings;PackageManager;
+X-Har-Branding-Scope=non-boot-only

@@ -7,8 +7,8 @@ Minimum RAM: 4096 MB (Recommended: 16384 MB)
 Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-1.0-armel.iso
-ISO Exact Size: 196608 bytes (192.0 KiB)
-ISO SHA-256: a47d1c0673ff9ad5ead06b30aaff94620bff075fd94628c0a8807f9a6f08db13
+ISO Exact Size: 475136 bytes (464.0 KiB)
+ISO SHA-256: 811dc8930ebc26ca426b835f2e4933d39ec2180d0d20930e74fc70c91491dfe3
 Target Bootable Debian SquashFS: 172.8 MB / 200.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: ARMv5TE soft-float embedded boards
