@@ -1,0 +1,17 @@
+# Core Debian Bookworm base packages kept inside the 200 MB Har OS SquashFS image
+linux-image-6.12-har-amd64
+glibc
+coreutils
+apt
+dpkg
+ca-certificates
+iproute2
+zram-tools
+bubblewrap
+wayland-libs
+har-init
+har-memd
+har-compositor
+har-core
+har-manager-aot
+har-shell-m3

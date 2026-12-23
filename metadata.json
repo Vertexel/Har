@@ -1,0 +1,6 @@
+{
+  "name": "Har OS",
+  "description": "Har is a 200 MB Debian-based Linux operating system with a custom C# manager, Material Design 3 orange window UI, and high-memory architecture for complex work and personal software.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

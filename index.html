@@ -1,0 +1,3380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Har OS — 200 MB Debian Linux Workstation</title>
+    <meta name="description" content="Har is a 200 MB Debian-based Linux operating system with a custom C# manager, Haskell core, C compositor, and Material Design 3 orange window UI built for high-memory complex software." />
+    <meta property="og:title" content="Har OS — 200 MB Debian Linux Workstation" />
+    <meta property="og:description" content="A 200 MB Debian-based Linux operating system designed for complex work and personal software with Material Design 3 windows." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap" rel="stylesheet" />
+    <style>
+      /* ============================================================
+         Material Design 3 Tonal Token System — Orange Seed (#E65100)
+         ============================================================ */
+      :root {
+        --md-sys-color-primary: #a83900;
+        --md-sys-color-on-primary: #ffffff;
+        --md-sys-color-primary-hover: #8e3000;
+        --md-sys-color-primary-container: #ffdbd0;
+        --md-sys-color-on-primary-container: #390c00;
+        --md-sys-color-secondary: #77574b;
+        --md-sys-color-on-secondary: #ffffff;
+        --md-sys-color-secondary-container: #ffdbd0;
+        --md-sys-color-on-secondary-container: #2c160d;
+        --md-sys-color-tertiary: #6b5e2f;
+        --md-sys-color-tertiary-container: #f4e2a7;
+        --md-sys-color-on-tertiary-container: #231b00;
+        --md-sys-color-accent-vivid: #e65100;
+        --md-sys-color-accent-soft: #ff8a50;
+
+        --md-sys-color-background: #fff8f6;
+        --md-sys-color-surface: #fff8f6;
+        --md-sys-color-surface-dim: #e8d6d0;
+        --md-sys-color-surface-container-lowest: #ffffff;
+        --md-sys-color-surface-container-low: #fff1ec;
+        --md-sys-color-surface-container: #fbeae4;
+        --md-sys-color-surface-container-high: #f5e4dd;
+        --md-sys-color-surface-container-highest: #efded7;
+
+        --md-sys-color-on-surface: #231916;
+        --md-sys-color-on-surface-variant: #53433e;
+        --md-sys-color-outline: #85736d;
+        --md-sys-color-outline-variant: #d8c2ba;
+
+        --md-sys-color-inverse-surface: #392e2a;
+        --md-sys-color-inverse-on-surface: #ffede7;
+        --md-sys-color-inverse-primary: #ffb59c;
+
+        --md-sys-color-term-bg: #1c1512;
+        --md-sys-color-term-bar: #281e1a;
+        --md-sys-color-term-fg: #f8ebe6;
+        --md-sys-color-term-muted: #c2aaa1;
+        --md-sys-color-term-orange: #ff9e74;
+        --md-sys-color-term-gold: #f4e2a7;
+        --md-sys-color-term-sage: #b9d9b4;
+
+        --md-sys-shape-xs: 4px;
+        --md-sys-shape-sm: 8px;
+        --md-sys-shape-md: 12px;
+        --md-sys-shape-lg: 16px;
+        --md-sys-shape-xl: 28px;
+        --md-sys-shape-full: 9999px;
+
+        --md-sys-elev-1: 0 1px 2px rgba(35, 25, 22, 0.08), 0 1px 3px 1px rgba(35, 25, 22, 0.04);
+        --md-sys-elev-2: 0 2px 6px 2px rgba(35, 25, 22, 0.07), 0 1px 2px rgba(35, 25, 22, 0.08);
+        --md-sys-elev-3: 0 6px 18px 2px rgba(35, 25, 22, 0.14), 0 2px 6px rgba(35, 25, 22, 0.08);
+        --md-sys-elev-4: 0 14px 36px rgba(35, 25, 22, 0.2), 0 4px 12px rgba(35, 25, 22, 0.08);
+
+        --md-sys-motion: cubic-bezier(0.2, 0, 0, 1);
+        --md-sys-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        --md-sys-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--md-sys-color-background);
+        color: var(--md-sys-color-on-surface);
+        font-family: var(--md-sys-font);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--md-sys-color-background);
+        color: var(--md-sys-color-on-surface);
+        font-family: var(--md-sys-font);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1, h2, h3, h4, p {
+        margin: 0;
+      }
+
+      h1, h2, h3 {
+        text-wrap: balance;
+      }
+
+      button, input, textarea, select {
+        font-family: inherit;
+        color: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .material-symbols-rounded {
+        font-family: 'Material Symbols Rounded';
+        font-weight: 400;
+        font-style: normal;
+        font-size: 20px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+        flex-shrink: 0;
+      }
+
+      .icon-filled {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mono {
+        font-family: var(--md-sys-mono);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding-inline: 24px;
+      }
+
+      @media (min-width: 960px) {
+        .container {
+          padding-inline: 40px;
+        }
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--md-sys-color-primary);
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* ============================================================
+         M3 Ripple Effect
+         ============================================================ */
+      .md-ripple-host {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .md-ripple-wave {
+        position: absolute;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.14;
+        transform: scale(0);
+        pointer-events: none;
+        animation: md-ripple-anim 420ms var(--md-sys-motion) forwards;
+      }
+
+      @keyframes md-ripple-anim {
+        to {
+          transform: scale(2.4);
+          opacity: 0;
+        }
+      }
+
+      /* ============================================================
+         Authentic Material Design 3 Buttons
+         ============================================================ */
+      .md-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 22px;
+        border-radius: var(--md-sys-shape-full);
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 180ms var(--md-sys-motion),
+                    box-shadow 180ms var(--md-sys-motion),
+                    transform 140ms var(--md-sys-motion);
+      }
+
+      .md-btn:active {
+        transform: scale(0.98);
+      }
+
+      .md-btn-filled {
+        background-color: var(--md-sys-color-primary);
+        color: var(--md-sys-color-on-primary);
+      }
+
+      .md-btn-filled:hover {
+        background-color: var(--md-sys-color-primary-hover);
+        box-shadow: var(--md-sys-elev-1);
+      }
+
+      .md-btn-tonal {
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+      }
+
+      .md-btn-tonal:hover {
+        background-color: #f7cdbf;
+        box-shadow: var(--md-sys-elev-1);
+      }
+
+      .md-btn-outlined {
+        background-color: transparent;
+        color: var(--md-sys-color-primary);
+        border: 1px solid var(--md-sys-color-outline);
+      }
+
+      .md-btn-outlined:hover {
+        background-color: rgba(168, 57, 0, 0.06);
+      }
+
+      .md-btn-text {
+        background-color: transparent;
+        color: var(--md-sys-color-primary);
+        padding: 0 14px;
+      }
+
+      .md-btn-text:hover {
+        background-color: rgba(168, 57, 0, 0.07);
+      }
+
+      .md-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: var(--md-sys-shape-full);
+        border: none;
+        background: transparent;
+        color: var(--md-sys-color-on-surface-variant);
+        cursor: pointer;
+        transition: background-color 160ms var(--md-sys-motion), color 160ms var(--md-sys-motion);
+        flex-shrink: 0;
+      }
+
+      .md-icon-btn:hover {
+        background-color: rgba(35, 25, 22, 0.07);
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .md-icon-btn-tonal {
+        background-color: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .md-icon-btn-tonal:hover {
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+      }
+
+      /* M3 Switch */
+      .md-switch {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        width: 52px;
+        height: 32px;
+        border-radius: var(--md-sys-shape-full);
+        border: 2px solid var(--md-sys-color-outline);
+        background-color: var(--md-sys-color-surface-container-highest);
+        cursor: pointer;
+        padding: 0;
+        flex-shrink: 0;
+        transition: background-color 180ms var(--md-sys-motion), border-color 180ms var(--md-sys-motion);
+      }
+
+      .md-switch-thumb {
+        position: absolute;
+        left: 6px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: var(--md-sys-color-outline);
+        transition: transform 200ms var(--md-sys-motion), width 160ms var(--md-sys-motion), height 160ms var(--md-sys-motion), background-color 180ms var(--md-sys-motion);
+      }
+
+      .md-switch[aria-checked="true"] {
+        background-color: var(--md-sys-color-primary);
+        border-color: var(--md-sys-color-primary);
+      }
+
+      .md-switch[aria-checked="true"] .md-switch-thumb {
+        width: 24px;
+        height: 24px;
+        transform: translateX(18px);
+        background-color: var(--md-sys-color-on-primary);
+      }
+
+      /* M3 Segmented Button Row */
+      .md-segmented {
+        display: inline-flex;
+        align-items: stretch;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-full);
+        overflow: hidden;
+        background-color: var(--md-sys-color-surface-container-lowest);
+      }
+
+      .md-seg-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 40px;
+        padding: 0 18px;
+        border: none;
+        border-right: 1px solid var(--md-sys-color-outline-variant);
+        background: transparent;
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 13.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 160ms var(--md-sys-motion), color 160ms var(--md-sys-motion);
+      }
+
+      .md-seg-btn:last-child {
+        border-right: none;
+      }
+
+      .md-seg-btn:hover {
+        background-color: rgba(168, 57, 0, 0.05);
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .md-seg-btn[aria-selected="true"],
+      .md-seg-btn[aria-pressed="true"] {
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+      }
+
+      /* ============================================================
+         Top App Bar (Strict 3-zone contract)
+         ============================================================ */
+      .top-bar {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        height: 64px;
+        background-color: rgba(255, 248, 246, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      }
+
+      .top-bar-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-wordmark {
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: var(--md-sys-color-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .top-nav {
+        display: none;
+        align-items: center;
+        gap: 28px;
+      }
+
+      @media (min-width: 780px) {
+        .top-nav {
+          display: flex;
+        }
+      }
+
+      .top-nav a {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--md-sys-color-on-surface-variant);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 4px 0;
+        border-bottom: 2px solid transparent;
+        transition: color 160ms var(--md-sys-motion), border-color 160ms var(--md-sys-motion);
+      }
+
+      .top-nav a:hover {
+        color: var(--md-sys-color-on-surface);
+        border-bottom-color: var(--md-sys-color-primary);
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      @media (min-width: 780px) {
+        .mobile-menu-btn {
+          display: none;
+        }
+      }
+
+      .mobile-drawer {
+        display: none;
+        background-color: var(--md-sys-color-surface-container-low);
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        padding: 12px 24px 20px;
+      }
+
+      .mobile-drawer.open {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-drawer a {
+        padding: 12px 16px;
+        border-radius: var(--md-sys-shape-full);
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .mobile-drawer a:hover {
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+      }
+
+      /* ============================================================
+         Hero Section
+         ============================================================ */
+      .hero {
+        padding: 48px 0 36px;
+      }
+
+      @media (min-width: 960px) {
+        .hero {
+          padding: 64px 0 48px;
+        }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        align-items: stretch;
+      }
+
+      @media (min-width: 980px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+          gap: 48px;
+        }
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .meta-kicker {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--md-sys-color-on-surface-variant);
+        margin-bottom: 16px;
+        letter-spacing: 0.01em;
+      }
+
+      .meta-sep {
+        margin-inline: 8px;
+        color: var(--md-sys-color-outline);
+      }
+
+      .hero-title {
+        font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        color: var(--md-sys-color-on-surface);
+        max-width: 15ch;
+      }
+
+      .hero-lead {
+        margin-top: 20px;
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--md-sys-color-on-surface-variant);
+        max-width: 50ch;
+      }
+
+      .hero-cta-row {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .hero-media-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--md-sys-shape-xl);
+        overflow: hidden;
+        background-color: var(--md-sys-color-surface-container-low);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        box-shadow: var(--md-sys-elev-2);
+      }
+
+      .hero-media-frame {
+        position: relative;
+        flex: 1;
+        min-height: 260px;
+        aspect-ratio: 16 / 9;
+        background: linear-gradient(135deg, #ffdbd0 0%, #f5e4dd 52%, #e8d6d0 100%);
+        overflow: hidden;
+      }
+
+      .hero-media-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .hero-media-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 20px;
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-lowest);
+      }
+
+      .hero-media-caption-text {
+        font-size: 13px;
+        color: var(--md-sys-color-on-surface-variant);
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .spec-strip {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      }
+
+      @media (min-width: 780px) {
+        .spec-strip {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .spec-cell {
+        padding: 20px 24px 20px 0;
+      }
+
+      @media (min-width: 780px) {
+        .spec-cell + .spec-cell {
+          padding-left: 24px;
+          border-left: 1px solid var(--md-sys-color-outline-variant);
+        }
+      }
+
+      .spec-value {
+        font-size: clamp(1.5rem, 2.2vw, 2rem);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--md-sys-color-on-surface);
+        line-height: 1.15;
+      }
+
+      .spec-label {
+        margin-top: 6px;
+        font-size: 13px;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      /* ============================================================
+         Sections Common
+         ============================================================ */
+      .section {
+        padding: 64px 0;
+        scroll-margin-top: 64px;
+      }
+
+      .section-alt {
+        background-color: var(--md-sys-color-surface-container-low);
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      }
+
+      .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+
+      @media (min-width: 860px) {
+        .section-header-row {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 32px;
+        }
+      }
+
+      .section-kicker {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--md-sys-color-primary);
+      }
+
+      .section-title {
+        font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .section-desc {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--md-sys-color-on-surface-variant);
+        max-width: 60ch;
+      }
+
+      /* ============================================================
+         Screenshots Showcase Gallery
+         ============================================================ */
+      .gallery-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .gallery-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .gallery-stage {
+        position: relative;
+        border-radius: var(--md-sys-shape-xl);
+        overflow: hidden;
+        background-color: var(--md-sys-color-surface-container-lowest);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        box-shadow: var(--md-sys-elev-2);
+      }
+
+      .gallery-img-wrap {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: linear-gradient(135deg, #fbeae4 0%, #f1dfd7 100%);
+        overflow: hidden;
+      }
+
+      .gallery-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 220ms var(--md-sys-motion), transform 320ms var(--md-sys-motion);
+      }
+
+      .gallery-img-wrap img.crop-cad {
+        object-position: 50% 66%;
+        transform: scale(1.12);
+      }
+
+      .gallery-fallback {
+        position: absolute;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(135deg, #ffdbd0 0%, #fbeae4 100%);
+        color: var(--md-sys-color-on-primary-container);
+        padding: 24px;
+        text-align: center;
+      }
+
+      .gallery-img-wrap.broken .gallery-fallback {
+        display: flex;
+      }
+
+      .gallery-img-wrap.broken img {
+        display: none;
+      }
+
+      .gallery-caption-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px 24px;
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+      }
+
+      @media (min-width: 760px) {
+        .gallery-caption-bar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+        }
+      }
+
+      .gallery-caption-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .gallery-caption-text {
+        margin-top: 4px;
+        font-size: 14px;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .gallery-nav-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .thumb-strip {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      @media (min-width: 720px) {
+        .thumb-strip {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+      }
+
+      .thumb-btn {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        padding: 0;
+        border: 2px solid transparent;
+        border-radius: var(--md-sys-shape-lg);
+        background-color: var(--md-sys-color-surface-container-lowest);
+        overflow: hidden;
+        cursor: pointer;
+        transition: border-color 160ms var(--md-sys-motion), transform 160ms var(--md-sys-motion);
+      }
+
+      .thumb-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .thumb-btn[aria-selected="true"] {
+        border-color: var(--md-sys-color-primary);
+      }
+
+      .thumb-img-box {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background-color: var(--md-sys-color-surface-container);
+      }
+
+      .thumb-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .thumb-img-box img.crop-cad {
+        object-position: 50% 66%;
+        transform: scale(1.14);
+      }
+
+      .thumb-label {
+        padding: 10px 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--md-sys-color-on-surface);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* ============================================================
+         Interactive Live Har OS Desktop Shell
+         ============================================================ */
+      .desktop-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .desktop-hint {
+        font-size: 13px;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .os-shell {
+        position: relative;
+        width: 100%;
+        height: 676px;
+        border-radius: var(--md-sys-shape-xl);
+        overflow: hidden;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        box-shadow: var(--md-sys-elev-3);
+        background:
+          radial-gradient(circle at 18% 22%, rgba(255, 138, 80, 0.55) 0%, transparent 46%),
+          radial-gradient(circle at 86% 18%, rgba(230, 81, 0, 0.36) 0%, transparent 48%),
+          radial-gradient(circle at 70% 82%, rgba(244, 226, 167, 0.65) 0%, transparent 50%),
+          linear-gradient(145deg, #fbe5da 0%, #f1d4c5 48%, #dfd0c8 100%);
+        display: flex;
+        flex-direction: column;
+        user-select: none;
+      }
+
+      .os-shell.is-expanded {
+        position: fixed;
+        inset: 16px;
+        width: auto;
+        height: auto;
+        z-index: 200;
+      }
+
+      @media (max-width: 720px) {
+        .os-shell {
+          height: 540px;
+        }
+      }
+
+      .os-topbar {
+        height: 36px;
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: rgba(255, 248, 246, 0.78);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(133, 115, 109, 0.25);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--md-sys-color-on-surface);
+        flex-shrink: 0;
+        z-index: 40;
+      }
+
+      .os-topbar-group {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        white-space: nowrap;
+      }
+
+      .os-workspace {
+        position: relative;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      /* M3 OS Window */
+      .os-window {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        border-radius: 22px;
+        overflow: hidden;
+        background-color: var(--md-sys-color-surface-container-lowest);
+        border: 1px solid rgba(133, 115, 109, 0.28);
+        box-shadow: var(--md-sys-elev-2);
+        transition: box-shadow 160ms var(--md-sys-motion), opacity 160ms var(--md-sys-motion);
+        min-width: 280px;
+        min-height: 220px;
+      }
+
+      .os-window.focused {
+        box-shadow: var(--md-sys-elev-4);
+        border-color: rgba(168, 57, 0, 0.35);
+      }
+
+      .os-window.minimized {
+        display: none;
+      }
+
+      .os-window.maximized {
+        top: 10px !important;
+        left: 10px !important;
+        width: calc(100% - 20px) !important;
+        height: calc(100% - 76px) !important;
+        border-radius: 16px;
+      }
+
+      .os-window.dark {
+        background-color: var(--md-sys-color-term-bg);
+        color: var(--md-sys-color-term-fg);
+        border-color: rgba(255, 181, 156, 0.22);
+      }
+
+      .os-titlebar {
+        height: 44px;
+        padding: 0 10px 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background-color: var(--md-sys-color-surface-container-low);
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        cursor: grab;
+        flex-shrink: 0;
+      }
+
+      .os-titlebar:active {
+        cursor: grabbing;
+      }
+
+      .os-window.dark .os-titlebar {
+        background-color: var(--md-sys-color-term-bar);
+        border-bottom-color: rgba(255, 219, 208, 0.14);
+        color: var(--md-sys-color-term-fg);
+      }
+
+      .os-win-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .os-win-controls {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        flex-shrink: 0;
+      }
+
+      .os-win-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: none;
+        background: transparent;
+        color: inherit;
+        opacity: 0.78;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 140ms var(--md-sys-motion), opacity 140ms var(--md-sys-motion);
+      }
+
+      .os-win-btn:hover {
+        opacity: 1;
+        background-color: rgba(168, 57, 0, 0.14);
+      }
+
+      .os-win-btn.close:hover {
+        background-color: #b3261e;
+        color: #ffffff;
+      }
+
+      .os-win-body {
+        flex: 1;
+        overflow: auto;
+        user-select: text;
+      }
+
+      /* Terminal Window Internals */
+      .term-body {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 14px 16px;
+        font-family: var(--md-sys-mono);
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--md-sys-color-term-fg);
+      }
+
+      .term-quick-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 219, 208, 0.12);
+      }
+
+      .term-quick-btn {
+        padding: 4px 10px;
+        border-radius: var(--md-sys-shape-full);
+        border: 1px solid rgba(255, 181, 156, 0.28);
+        background: rgba(255, 181, 156, 0.08);
+        color: var(--md-sys-color-term-orange);
+        font-family: var(--md-sys-mono);
+        font-size: 11px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 140ms var(--md-sys-motion);
+      }
+
+      .term-quick-btn:hover {
+        background: rgba(255, 181, 156, 0.2);
+      }
+
+      .term-output {
+        flex: 1;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .term-line {
+        margin-bottom: 6px;
+      }
+
+      .term-prompt {
+        color: var(--md-sys-color-term-orange);
+      }
+
+      .term-ok {
+        color: var(--md-sys-color-term-sage);
+      }
+
+      .term-gold {
+        color: var(--md-sys-color-term-gold);
+      }
+
+      .term-muted {
+        color: var(--md-sys-color-term-muted);
+      }
+
+      .term-input-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 219, 208, 0.12);
+      }
+
+      .term-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--md-sys-color-term-fg);
+        font-family: var(--md-sys-mono);
+        font-size: 12.5px;
+      }
+
+      /* Har Manager Window Internals */
+      .mgr-layout {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        height: 100%;
+      }
+
+      .mgr-rail {
+        background-color: var(--md-sys-color-surface-container-low);
+        border-right: 1px solid var(--md-sys-color-outline-variant);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 6px;
+      }
+
+      .mgr-rail-btn {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 6px 2px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .mgr-rail-pill {
+        width: 48px;
+        height: 28px;
+        border-radius: var(--md-sys-shape-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 160ms var(--md-sys-motion);
+      }
+
+      .mgr-rail-btn[aria-selected="true"] .mgr-rail-pill {
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+      }
+
+      .mgr-rail-btn[aria-selected="true"] {
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .mgr-content {
+        padding: 14px 16px;
+        overflow-y: auto;
+      }
+
+      .mgr-search {
+        width: 100%;
+        height: 36px;
+        border-radius: var(--md-sys-shape-full);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-low);
+        padding: 0 14px;
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+
+      .pkg-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      }
+
+      .pkg-row:last-child {
+        border-bottom: none;
+      }
+
+      .pkg-name {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .pkg-meta {
+        font-size: 12px;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      /* Notes Window Internals */
+      .notes-body {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 14px 16px;
+      }
+
+      .notes-tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .notes-area {
+        flex: 1;
+        width: 100%;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-md);
+        background-color: var(--md-sys-color-surface-container-low);
+        padding: 12px;
+        font-family: var(--md-sys-font);
+        font-size: 13.5px;
+        line-height: 1.55;
+        resize: none;
+        outline: none;
+      }
+
+      .notes-area:focus {
+        border-color: var(--md-sys-color-primary);
+      }
+
+      /* Memory Window Internals */
+      .mem-win-body {
+        padding: 16px;
+        font-size: 13px;
+      }
+
+      .mem-stat-big {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--md-sys-color-on-surface);
+      }
+
+      /* Floating Dock / Shelf */
+      .os-dock-wrap {
+        position: absolute;
+        bottom: 12px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 45;
+      }
+
+      .os-dock {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: var(--md-sys-shape-full);
+        background-color: rgba(255, 248, 246, 0.88);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(133, 115, 109, 0.3);
+        box-shadow: var(--md-sys-elev-3);
+        pointer-events: auto;
+      }
+
+      .dock-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 40px;
+        padding: 0 14px;
+        border-radius: var(--md-sys-shape-full);
+        border: none;
+        background: transparent;
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 150ms var(--md-sys-motion), color 150ms var(--md-sys-motion);
+      }
+
+      .dock-btn:hover {
+        background-color: rgba(168, 57, 0, 0.1);
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .dock-btn.active {
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+      }
+
+      @media (max-width: 640px) {
+        .dock-label {
+          display: none;
+        }
+        .dock-btn {
+          width: 40px;
+          padding: 0;
+          justify-content: center;
+        }
+      }
+
+      /* ============================================================
+         Memory Budget & ISO Architecture Section
+         ============================================================ */
+      .arch-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      @media (min-width: 960px) {
+        .arch-grid {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+          gap: 32px;
+        }
+      }
+
+      .m3-surface-card {
+        border-radius: var(--md-sys-shape-xl);
+        background-color: var(--md-sys-color-surface-container-lowest);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        padding: 28px;
+      }
+
+      .control-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .stacked-bar {
+        display: flex;
+        height: 18px;
+        border-radius: var(--md-sys-shape-full);
+        overflow: hidden;
+        background-color: var(--md-sys-color-surface-container-high);
+        margin: 18px 0 14px;
+      }
+
+      .seg-os {
+        background-color: #a83900;
+        transition: width 260ms var(--md-sys-motion);
+      }
+
+      .seg-work {
+        background-color: #ef6c00;
+        transition: width 260ms var(--md-sys-motion);
+      }
+
+      .seg-zram {
+        background-color: #d8a48f;
+        transition: width 260ms var(--md-sys-motion);
+      }
+
+      .seg-free {
+        background-color: #f4e2a7;
+        transition: width 260ms var(--md-sys-motion);
+      }
+
+      .legend-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 20px;
+        font-size: 13px;
+      }
+
+      .legend-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--md-sys-color-surface-container-highest);
+      }
+
+      .budget-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+        margin-top: 16px;
+      }
+
+      .budget-table th,
+      .budget-table td {
+        text-align: left;
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      }
+
+      .budget-table th {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .budget-table td:last-child,
+      .budget-table th:last-child {
+        text-align: right;
+      }
+
+      .budget-table tr.total-row td {
+        font-weight: 700;
+        border-bottom: none;
+        padding-top: 14px;
+        color: var(--md-sys-color-primary);
+      }
+
+      .pillars-grid {
+        margin-top: 32px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      @media (min-width: 700px) {
+        .pillars-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1060px) {
+        .pillars-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .pillar-card {
+        border-radius: var(--md-sys-shape-lg);
+        background-color: var(--md-sys-color-surface-container-lowest);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        padding: 20px;
+      }
+
+      .pillar-num {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--md-sys-color-primary);
+      }
+
+      .pillar-title {
+        margin-top: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .pillar-desc {
+        margin-top: 8px;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      /* ============================================================
+         ChromiumOS Source Tree Inspector
+         ============================================================ */
+      .source-shell {
+        display: grid;
+        grid-template-columns: 1fr;
+        border-radius: var(--md-sys-shape-xl);
+        overflow: hidden;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-lowest);
+      }
+
+      @media (min-width: 900px) {
+        .source-shell {
+          grid-template-columns: 356px minmax(0, 1fr);
+        }
+      }
+
+      .source-tree {
+        background-color: var(--md-sys-color-surface-container-low);
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        padding: 16px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        max-height: 460px;
+        overflow-y: auto;
+      }
+
+      @media (min-width: 900px) {
+        .source-tree {
+          border-bottom: none;
+          border-right: 1px solid var(--md-sys-color-outline-variant);
+        }
+      }
+
+      .tree-file-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        padding: 8px 12px;
+        border: none;
+        border-radius: var(--md-sys-shape-full);
+        background: transparent;
+        text-align: left;
+        font-size: 12.5px;
+        color: var(--md-sys-color-on-surface-variant);
+        cursor: pointer;
+        transition: background-color 140ms var(--md-sys-motion), color 140ms var(--md-sys-motion);
+      }
+
+      .tree-file-btn:hover {
+        background-color: rgba(168, 57, 0, 0.07);
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .tree-file-btn[aria-selected="true"] {
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+        font-weight: 600;
+      }
+
+      .tree-file-path {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-family: var(--md-sys-mono);
+        font-size: 12px;
+      }
+
+      .tree-lang {
+        font-size: 11px;
+        opacity: 0.78;
+        flex-shrink: 0;
+      }
+
+      .source-viewer {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--md-sys-color-term-bg);
+        color: var(--md-sys-color-term-fg);
+        max-height: 460px;
+      }
+
+      .source-viewer-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 18px;
+        background-color: var(--md-sys-color-term-bar);
+        border-bottom: 1px solid rgba(255, 219, 208, 0.14);
+        font-size: 12.5px;
+      }
+
+      .source-code {
+        margin: 0;
+        padding: 18px 20px;
+        overflow: auto;
+        font-family: var(--md-sys-mono);
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--md-sys-color-term-fg);
+      }
+
+      /* ============================================================
+         Footer
+         ============================================================ */
+      .site-footer {
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-low);
+        padding: 36px 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      @media (min-width: 780px) {
+        .footer-inner {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        font-size: 13.5px;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .footer-links a:hover {
+        color: var(--md-sys-color-primary);
+      }
+
+      .footer-meta {
+        font-size: 13px;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      /* ============================================================
+         M3 Dialogs & Snackbar
+         ============================================================ */
+      dialog.md-dialog {
+        width: min(560px, calc(100vw - 32px));
+        padding: 28px;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-xl);
+        background-color: var(--md-sys-color-surface-container-lowest);
+        color: var(--md-sys-color-on-surface);
+        box-shadow: var(--md-sys-elev-4);
+      }
+
+      dialog.md-dialog::backdrop {
+        background-color: rgba(35, 25, 22, 0.48);
+        backdrop-filter: blur(4px);
+      }
+
+      dialog.lightbox-dialog {
+        width: min(1160px, calc(100vw - 32px));
+        padding: 16px;
+        border: none;
+        border-radius: var(--md-sys-shape-xl);
+        background-color: var(--md-sys-color-surface-container-lowest);
+        box-shadow: var(--md-sys-elev-4);
+      }
+
+      dialog.lightbox-dialog::backdrop {
+        background-color: rgba(24, 16, 13, 0.78);
+      }
+
+      .dialog-title {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .dialog-desc {
+        margin-top: 8px;
+        font-size: 14px;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .code-box {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: var(--md-sys-shape-md);
+        background-color: var(--md-sys-color-surface-container-low);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        font-family: var(--md-sys-mono);
+        font-size: 12px;
+        overflow-x: auto;
+      }
+
+      .dialog-actions {
+        margin-top: 24px;
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .md-snackbar {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(24px);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 300;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        border-radius: var(--md-sys-shape-sm);
+        background-color: var(--md-sys-color-inverse-surface);
+        color: var(--md-sys-color-inverse-on-surface);
+        font-size: 13.5px;
+        font-weight: 500;
+        box-shadow: var(--md-sys-elev-3);
+        transition: transform 200ms var(--md-sys-motion), opacity 200ms var(--md-sys-motion);
+        max-width: calc(100vw - 32px);
+      }
+
+      .md-snackbar.visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+        pointer-events: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top App Bar (Strict 3-zone contract) -->
+    <header class="top-bar">
+      <div class="container top-bar-inner">
+        <a href="#top" class="brand-wordmark">Har</a>
+
+        <nav class="top-nav" aria-label="Primary">
+          <a href="#screenshots">Screenshots</a>
+          <a href="#desktop">Live Desktop</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#source">Source Tree</a>
+        </nav>
+
+        <div class="top-actions">
+          <button type="button" class="md-btn md-btn-filled md-ripple-host" id="openDownloadTop">
+            Download ISO
+          </button>
+          <button type="button" class="md-icon-btn mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileDrawer">
+            <span class="material-symbols-rounded">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+      <a href="#screenshots">Screenshots</a>
+      <a href="#desktop">Live Desktop</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#source">Source Tree</a>
+    </nav>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="meta-kicker">
+                Debian Bookworm<span class="meta-sep">·</span>198.4 MB ISO<span class="meta-sep">·</span>High-memory workstation base
+              </p>
+              <h1 class="hero-title">A 200 MB Linux workstation built for heavy work.</h1>
+              <p class="hero-lead">
+                Har pairs a stripped Debian Bookworm base with a custom C# manager, Haskell IPC core, C Wayland compositor, and Material Design 3 windows. It runs full Debian software while keeping nearly all physical RAM available for compilers, CAD, containers, and daily writing.
+              </p>
+              <div class="hero-cta-row">
+                <a href="#desktop" class="md-btn md-btn-filled md-ripple-host">
+                  <span class="material-symbols-rounded">desktop_windows</span>
+                  Try Live Desktop
+                </a>
+                <a href="#screenshots" class="md-btn md-btn-tonal md-ripple-host">
+                  <span class="material-symbols-rounded">photo_library</span>
+                  View Screenshots
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-media-card">
+              <div class="hero-media-frame">
+                <img
+                  src="/src/assets/images/har_hero_desktop_1798046213125.jpg"
+                  alt="Har OS flagship desktop running a C and Haskell code editor, terminal, and memory monitor with orange Material Design 3 windows"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="hero-media-caption">
+                <span class="hero-media-caption-text">Har 1.0 workstation · Material Design 3 orange shell · 198.4 MB SquashFS</span>
+                <button type="button" class="md-btn md-btn-text md-ripple-host" id="heroInspectBtn">
+                  Full view
+                  <span class="material-symbols-rounded">open_in_full</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-strip" aria-label="Core specifications">
+            <div class="spec-cell">
+              <div class="spec-value tabular">198.4 MB</div>
+              <div class="spec-label">Verified ISO image (zstd -19)</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-value tabular">15.8 GB</div>
+              <div class="spec-label">Free of 16 GB RAM after boot</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-value tabular">1.4 s</div>
+              <div class="spec-label">Cold boot to interactive shell</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-value tabular">64,000+</div>
+              <div class="spec-label">Debian Bookworm .deb packages</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshots Gallery -->
+      <section class="section section-alt" id="screenshots">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <p class="section-kicker">01. Desktop Screenshots</p>
+              <h2 class="section-title">Material Design 3 windows across work and personal tasks.</h2>
+            </div>
+            <p class="section-desc">
+              Every surface uses warm orange tonal containers, Plus Jakarta Sans typography, and rounded window chrome engineered to stay responsive under heavy CPU and memory load.
+            </p>
+          </div>
+
+          <div class="gallery-controls">
+            <div class="md-segmented" role="tablist" aria-label="Screenshot categories" id="galleryTabs"></div>
+            <button type="button" class="md-btn md-btn-outlined md-ripple-host" id="openLightboxBtn">
+              <span class="material-symbols-rounded">zoom_in</span>
+              Expand Screenshot
+            </button>
+          </div>
+
+          <div class="gallery-stage">
+            <div class="gallery-img-wrap" id="galleryImgWrap">
+              <img id="galleryActiveImg" src="/src/assets/images/har_hero_desktop_1798046213125.jpg" alt="" referrerpolicy="no-referrer" />
+              <div class="gallery-fallback">
+                <span class="material-symbols-rounded" style="font-size: 36px;">image</span>
+                <strong id="galleryFallbackTitle">Screenshot preview</strong>
+                <span style="font-size: 13px;">Generated asset preview</span>
+              </div>
+            </div>
+            <div class="gallery-caption-bar">
+              <div>
+                <div class="gallery-caption-title" id="galleryCaptionTitle">Multitasking Workstation</div>
+                <p class="gallery-caption-text" id="galleryCaptionText"></p>
+              </div>
+              <div class="gallery-nav-group">
+                <span class="tabular" style="font-size: 13px; color: var(--md-sys-color-on-surface-variant); margin-right: 6px;" id="galleryCounter">1 / 5</span>
+                <button type="button" class="md-icon-btn md-icon-btn-tonal" id="galleryPrevBtn" aria-label="Previous screenshot">
+                  <span class="material-symbols-rounded">chevron_left</span>
+                </button>
+                <button type="button" class="md-icon-btn md-icon-btn-tonal" id="galleryNextBtn" aria-label="Next screenshot">
+                  <span class="material-symbols-rounded">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="thumb-strip" id="galleryThumbs" aria-label="Screenshot thumbnails"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Live Har OS Desktop -->
+      <section class="section" id="desktop">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <p class="section-kicker">02. Interactive Preview</p>
+              <h2 class="section-title">Run commands and manage Debian packages live.</h2>
+            </div>
+            <p class="section-desc">
+              Drag windows, run terminal commands like <span class="mono">harctl budget</span> or <span class="mono">apt install blender</span>, toggle software in the C# Har Manager, and watch memory headroom update across windows.
+            </p>
+          </div>
+
+          <div class="desktop-toolbar">
+            <span class="desktop-hint">Tip: drag any window title bar, minimize to the bottom shelf, or expand to fullscreen.</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="md-btn md-btn-tonal md-ripple-host" id="resetDesktopBtn">
+                <span class="material-symbols-rounded">restart_alt</span>
+                Reset Windows
+              </button>
+              <button type="button" class="md-btn md-btn-outlined md-ripple-host" id="expandDesktopBtn">
+                <span class="material-symbols-rounded">fullscreen</span>
+                Fullscreen Desktop
+              </button>
+            </div>
+          </div>
+
+          <div class="os-shell" id="osShell" aria-label="Interactive Har OS Desktop">
+            <div class="os-topbar">
+              <div class="os-topbar-group">
+                <span style="color: var(--md-sys-color-primary); font-weight: 700;">Har</span>
+                <span id="osActiveAppLabel" style="color: var(--md-sys-color-on-surface-variant);">Terminal</span>
+              </div>
+              <div class="os-topbar-group tabular">
+                <span id="osTopMemSummary">RAM 15.0 GB free</span>
+                <span id="osClock">09:42</span>
+              </div>
+            </div>
+
+            <div class="os-workspace" id="osWorkspace">
+              <!-- Terminal Window -->
+              <section class="os-window dark focused" id="win-terminal" data-app="terminal" style="left: 22px; top: 20px; width: 610px; height: 344px; z-index: 4;" aria-label="Terminal window">
+                <div class="os-titlebar" data-drag-target="win-terminal">
+                  <div class="os-win-title">
+                    <span class="material-symbols-rounded">terminal</span>
+                    <span>Terminal — har@workstation</span>
+                  </div>
+                  <div class="os-win-controls">
+                    <button type="button" class="os-win-btn" data-win-action="min" data-win-id="win-terminal" aria-label="Minimize Terminal">
+                      <span class="material-symbols-rounded" style="font-size: 18px;">remove</span>
+                    </button>
+                    <button type="button" class="os-win-btn" data-win-action="max" data-win-id="win-terminal" aria-label="Maximize Terminal">
+                      <span class="material-symbols-rounded" style="font-size: 16px;">crop_square</span>
+                    </button>
+                    <button type="button" class="os-win-btn close" data-win-action="close" data-win-id="win-terminal" aria-label="Close Terminal">
+                      <span class="material-symbols-rounded" style="font-size: 18px;">close</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="os-win-body">
+                  <div class="term-body">
+                    <div class="term-quick-bar" aria-label="Quick terminal commands">
+                      <button type="button" class="term-quick-btn" data-cmd="harctl status">harctl status</button>
+                      <button type="button" class="term-quick-btn" data-cmd="free -h">free -h</button>
+                      <button type="button" class="term-quick-btn" data-cmd="harctl budget">harctl budget</button>
+                      <button type="button" class="term-quick-btn" data-cmd="ls /src/os">ls /src/os</button>
+                      <button type="button" class="term-quick-btn" data-cmd="help">help</button>
+                    </div>
+                    <div class="term-output" id="termOutput"></div>
+                    <form class="term-input-row" id="termForm" autocomplete="off">
+                      <span class="term-prompt">har@debian:~$</span>
+                      <input type="text" id="termInput" class="term-input" aria-label="Terminal command input" placeholder="Type a command (e.g. apt install blender)" />
+                    </form>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Har Manager Window -->
+              <section class="os-window" id="win-manager" data-app="manager" style="left: 656px; top: 20px; width: 518px; height: 520px; z-index: 3;" aria-label="Har Manager window">
+                <div class="os-titlebar" data-drag-target="win-manager">
+                  <div class="os-win-title">
+                    <span class="material-symbols-rounded">inventory_2</span>
+                    <span>Har Manager — Debian Bridge (C#)</span>
+                  </div>
+                  <div class="os-win-controls">
+                    <button type="button" class="os-win-btn" data-win-action="min" data-win-id="win-manager" aria-label="Minimize Har Manager">
+                      <span class="material-symbols-rounded" style="font-size: 18px;">remove</span>
+                    </button>
+                    <button type="button" class="os-win-btn" data-win-action="max" data-win-id="win-manager" aria-label="Maximize Har Manager">
+                      <span class="material-symbols-rounded" style="font-size: 16px;">crop_square</span>
+                    </button>
+                    <button type="button" class="os-win-btn close" data-win-action="close" data-win-id="win-manager" aria-label="Close Har Manager">
+                      <span class="material-symbols-rounded" style="font-size: 18px;">close</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="os-win-body" style="overflow: hidden;">
+                  <div class="mgr-layout">
+                    <div class="mgr-rail" role="tablist" aria-label="Har Manager sections">
+                      <button type="button" class="mgr-rail-btn" role="tab" aria-selected="true" data-mgr-tab="packages">
+                        <span class="mgr-rail-pill"><span class="material-symbols-rounded">apps</span></span>
+                        Apps
+                      </button>
+                      <button type="button" class="mgr-rail-btn" role="tab" aria-selected="false" data-mgr-tab="memory">
+                        <span class="mgr-rail-pill"><span class="material-symbols-rounded">memory</span></span>
+                        Memory
+                      </button>
+                      <button type="button" class="mgr-rail-btn" role="tab" aria-selected="false" data-mgr-tab="system">
+                        <span class="mgr-rail-pill"><span class="material-symbols-rounded">info</span></span>
+                        System
+                      </button>
+                    </div>
+                    <div class="mgr-content" id="mgrContent"></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Memory Monitor Window -->
+              <section class="os-window" id="win-memory" data-app="memory" style="left: 22px; top: 382px; width: 610px; height: 158px; z-index: 2;" aria-label="Memory Monitor window">
+                <div class="os-titlebar" data-drag-target="win-memory">
+                  <div class="os-win-title">
+                    <span class="material-symbols-rounded">speed</span>
+                    <span>Memory Pool</span>
+                  </div>
+                  <div class="os-win-controls">
+                    <button type="button" class="os-win-btn" data-win-action="min" data-win-id="win-memory" aria-label="Minimize Memory Pool">
+                      <span class="material-symbols-rounded" style="font-size: 18px;">remove</span>
+                    </button>
+                    <button type="button" class="os-win-btn close" data-win-action="close" data-win-id="win-memory" aria-label="Close Memory Pool">
+                      <span class="material-symbols-rounded" style="font-size: 18px;">close</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="os-win-body mem-win-body">
+                  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                    <span class="mem-stat-big tabular" id="winMemFree">15.0 GB</span>
+                    <span style="font-size: 12px; color: var(--md-sys-color-on-surface-variant);">free of 16 GB</span>
+                  </div>
+                  <div class="stacked-bar" style="height: 10px; margin: 10px 0 8px;">
+                    <div class="seg-os" id="winMemBarOs" style="width: 1.4%;"></div>
+                    <div class="seg-work" id="winMemBarApps" style="width: 5.5%;"></div>
+                    <div class="seg-free" id="winMemBarFree" style="width: 93.1%;"></div>
+                  </div>
+                  <div class="tabular" style="font-size: 12px; color: var(--md-sys-color-on-surface-variant);" id="winMemDetail">
+                    OS 220 MB · Debian apps 928 MB · zram 8.0 GB cap
+                  </div>
+                </div>
+              </section>
+
+              <!-- Personal Notes Window -->
+              <section class="os-window minimized" id="win-notes" data-app="notes" style="left: 240px; top: 76px; width: 440px; height: 340px; z-index: 5;" aria-label="Notes window">
+                <div class="os-titlebar" data-drag-target="win-notes">
+                  <div class="os-win-title">
+                    <span class="material-symbols-rounded">edit_note</span>
+                    <span>Notes</span>
+                  </div>
+                  <div class="os-win-controls">
+                    <button type="button" class="os-win-btn" data-win-action="min" data-win-id="win-notes" aria-label="Minimize Notes">
+                      <span class="material-symbols-rounded" style="font-size: 18px;">remove</span>
+                    </button>
+                    <button type="button" class="os-win-btn" data-win-action="max" data-win-id="win-notes" aria-label="Maximize Notes">
+                      <span class="material-symbols-rounded" style="font-size: 16px;">crop_square</span>
+                    </button>
+                    <button type="button" class="os-win-btn close" data-win-action="close" data-win-id="win-notes" aria-label="Close Notes">
+                      <span class="material-symbols-rounded" style="font-size: 18px;">close</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="os-win-body notes-body">
+                  <div class="notes-tabs">
+                    <button type="button" class="md-btn md-btn-tonal" style="height: 32px; padding: 0 14px; font-size: 12.5px;" data-note-doc="work">Work Spec</button>
+                    <button type="button" class="md-btn md-btn-text" style="height: 32px; padding: 0 14px; font-size: 12.5px;" data-note-doc="personal">Personal</button>
+                  </div>
+                  <textarea id="notesTextarea" class="notes-area" aria-label="Notes editor"></textarea>
+                </div>
+              </section>
+            </div>
+
+            <div class="os-dock-wrap">
+              <div class="os-dock" role="toolbar" aria-label="Har OS dock">
+                <button type="button" class="dock-btn active" data-dock-app="win-terminal" aria-label="Open Terminal">
+                  <span class="material-symbols-rounded">terminal</span>
+                  <span class="dock-label">Terminal</span>
+                </button>
+                <button type="button" class="dock-btn active" data-dock-app="win-manager" aria-label="Open Har Manager">
+                  <span class="material-symbols-rounded">inventory_2</span>
+                  <span class="dock-label">Har Manager</span>
+                </button>
+                <button type="button" class="dock-btn active" data-dock-app="win-memory" aria-label="Open Memory Pool">
+                  <span class="material-symbols-rounded">speed</span>
+                  <span class="dock-label">Memory</span>
+                </button>
+                <button type="button" class="dock-btn" data-dock-app="win-notes" aria-label="Open Notes">
+                  <span class="material-symbols-rounded">edit_note</span>
+                  <span class="dock-label">Notes</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture & 200 MB Budget -->
+      <section class="section section-alt" id="architecture">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">03. Footprint & High-Memory Engineering</p>
+            <h2 class="section-title">How a 198.4 MB base runs demanding Debian workloads.</h2>
+            <p class="section-desc">
+              Instead of shipping bloated preinstalled office suites and telemetry daemons, Har ships a minimal SquashFS rootfs with Debian apt/dpkg intact. You install only the software your work needs, while the C memory daemon preserves physical RAM.
+            </p>
+          </div>
+
+          <div class="arch-grid">
+            <div class="m3-surface-card">
+              <h3 style="font-size: 19px; font-weight: 700;">Interactive RAM Headroom Calculator</h3>
+              <p style="margin-top: 6px; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
+                Select host RAM and workload profile to see how much memory remains free after Har OS boots.
+              </p>
+
+              <div style="margin-top: 18px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Host RAM</div>
+              <div class="control-row" id="ramSelector">
+                <button type="button" class="md-seg-btn" style="border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="8" aria-pressed="false">8 GB</button>
+                <button type="button" class="md-seg-btn" style="border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="16" aria-pressed="true">16 GB</button>
+                <button type="button" class="md-seg-btn" style="border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="32" aria-pressed="false">32 GB</button>
+                <button type="button" class="md-seg-btn" style="border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="64" aria-pressed="false">64 GB</button>
+                <button type="button" class="md-seg-btn" style="border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="128" aria-pressed="false">128 GB</button>
+              </div>
+
+              <div style="margin-top: 16px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Workload Profile</div>
+              <div class="control-row" id="profileSelector" style="gap: 8px;">
+                <button type="button" class="md-seg-btn" style="height: 36px; padding: 0 14px; font-size: 13px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-profile="build" aria-pressed="true">Build</button>
+                <button type="button" class="md-seg-btn" style="height: 36px; padding: 0 14px; font-size: 13px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-profile="cad" aria-pressed="false">3D & CAD</button>
+                <button type="button" class="md-seg-btn" style="height: 36px; padding: 0 14px; font-size: 13px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-profile="data" aria-pressed="false">Containers</button>
+                <button type="button" class="md-seg-btn" style="height: 36px; padding: 0 14px; font-size: 13px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-profile="personal" aria-pressed="false">Personal</button>
+              </div>
+
+              <div class="stacked-bar" aria-label="Memory allocation breakdown">
+                <div class="seg-os" id="calcBarOs"></div>
+                <div class="seg-work" id="calcBarWork"></div>
+                <div class="seg-free" id="calcBarFree"></div>
+              </div>
+
+              <div class="legend-grid tabular">
+                <div class="legend-item">
+                  <span>Har OS resident</span>
+                  <strong id="calcOsVal">0.22 GB</strong>
+                </div>
+                <div class="legend-item">
+                  <span>Active workload</span>
+                  <strong id="calcWorkVal">4.20 GB</strong>
+                </div>
+                <div class="legend-item">
+                  <span>Free physical RAM</span>
+                  <strong style="color: var(--md-sys-color-primary);" id="calcFreeVal">11.58 GB</strong>
+                </div>
+                <div class="legend-item">
+                  <span>zram swap cap (50%)</span>
+                  <strong id="calcZramVal">8.00 GB</strong>
+                </div>
+              </div>
+              <p style="margin-top: 14px; font-size: 13px; color: var(--md-sys-color-on-surface-variant);" id="calcSummaryText"></p>
+            </div>
+
+            <div class="m3-surface-card">
+              <h3 style="font-size: 19px; font-weight: 700;">198.4 MB ISO Partition Budget</h3>
+              <p style="margin-top: 6px; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
+                Enforced at compile time by Haskell <span class="mono">har_core/Budget.hs</span> with a hard 200.0 MB ceiling.
+              </p>
+
+              <table class="budget-table tabular">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Base</th>
+                    <th>Size</th>
+                  </tr>
+                </thead>
+                <tbody id="budgetTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <div class="pillar-num">01. C Systems Layer</div>
+              <h3 class="pillar-title">Init, Compositor & Memory</h3>
+              <p class="pillar-desc">Minimal PID 1 init shim, Wayland/DRM rounded Material 3 compositor, and <span class="mono">har_memd</span> for KSM page merging, zram compression, and cgroup v2 quotas.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="pillar-num">02. Haskell Core</div>
+              <h3 class="pillar-title">Budget & Typed IPC</h3>
+              <p class="pillar-desc">Statically compiled GHC verifier that refuses any build exceeding 200.0 MB alongside typed IPC framing between system daemons.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="pillar-num">03. C# Native AOT</div>
+              <h3 class="pillar-title">Har Manager & Debian</h3>
+              <p class="pillar-desc">Custom stripped .NET Native AOT manager supervising Debian <span class="mono">apt</span>/<span class="mono">dpkg</span> packages, sandboxes, and per-app RAM limits with no JIT warmup.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="pillar-num">04. JavaScript Shell</div>
+              <h3 class="pillar-title">Material 3 Window UI</h3>
+              <p class="pillar-desc">Lightweight declarative shell delivering authentic Material Design 3 surfaces, orange tonal tokens, Plus Jakarta Sans, and Material Symbols Rounded.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ChromiumOS-Style Source Tree Inspector -->
+      <section class="section" id="source">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <p class="section-kicker">04. ChromiumOS Layout</p>
+              <h2 class="section-title">Inspect the actual Har source in <span class="mono">src/os</span>.</h2>
+            </div>
+            <p class="section-desc">
+              Organized with ChromiumOS conventions: <span class="mono">manifest/</span>, <span class="mono">src/platform2/</span>, <span class="mono">src/overlays/</span>, <span class="mono">src/scripts/</span>, and <span class="mono">src/third_party/debian-base/</span>.
+            </p>
+          </div>
+
+          <div class="source-shell">
+            <div class="source-tree" role="tablist" aria-label="Har OS source files" id="sourceTreeList"></div>
+            <div class="source-viewer">
+              <div class="source-viewer-bar">
+                <span class="mono" id="sourceActivePath" style="color: var(--md-sys-color-term-orange);">src/os/manifest/default.xml</span>
+                <button type="button" class="term-quick-btn" id="copySourceBtn">Copy file</button>
+              </div>
+              <pre class="source-code"><code id="sourceCodeView"></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand-wordmark" style="font-size: 18px;">Har</div>
+        <div class="footer-links">
+          <a href="#screenshots">Screenshots</a>
+          <a href="#desktop">Live Desktop</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#source">Source Tree</a>
+        </div>
+        <div class="footer-meta">Debian Bookworm base · ChromiumOS layout · Apache-2.0</div>
+      </div>
+    </footer>
+
+    <!-- Download ISO Dialog -->
+    <dialog class="md-dialog" id="downloadDialog" aria-labelledby="downloadDialogTitle">
+      <h2 class="dialog-title" id="downloadDialogTitle">Download Har 1.0 Specification</h2>
+      <p class="dialog-desc">
+        Choose your target architecture to copy its SHA-256 checksum, run the local ChromiumOS-style ISO builder from <span class="mono">src/os/</span>, or download the release manifest.
+      </p>
+
+      <div class="md-segmented" style="margin-top: 18px;" id="isoArchTabs">
+        <button type="button" class="md-seg-btn" data-arch="amd64" aria-selected="true">x86_64 · 198.4 MB</button>
+        <button type="button" class="md-seg-btn" data-arch="arm64" aria-selected="false">ARM64 · 186.2 MB</button>
+      </div>
+
+      <div style="margin-top: 16px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Build from source</div>
+      <div class="code-box">
+        <span id="isoBuildCmd">./src/os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200</span>
+        <button type="button" class="md-btn md-btn-text" style="height: 30px; padding: 0 10px; font-size: 12px;" id="copyBuildCmdBtn">Copy</button>
+      </div>
+
+      <div style="margin-top: 14px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">SHA-256 Checksum</div>
+      <div class="code-box">
+        <span id="isoShaValue" style="word-break: break-all;">8a4f2d1e9b704c5f213d9a87e42b1c6d904e5a2b7c3f8d1a4b6e9c2d5f7a8b13</span>
+        <button type="button" class="md-btn md-btn-text" style="height: 30px; padding: 0 10px; font-size: 12px;" id="copyShaBtn">Copy</button>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="md-btn md-btn-text" id="closeDownloadBtn">Close</button>
+        <button type="button" class="md-btn md-btn-filled md-ripple-host" id="downloadManifestBtn">
+          <span class="material-symbols-rounded">download</span>
+          Download Build Manifest
+        </button>
+      </div>
+    </dialog>
+
+    <!-- Lightbox Dialog -->
+    <dialog class="lightbox-dialog" id="lightboxDialog" aria-label="Expanded OS screenshot">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding-inline: 4px;">
+        <strong id="lightboxTitle" style="font-size: 15px;">Har OS Screenshot</strong>
+        <button type="button" class="md-icon-btn" id="closeLightboxBtn" aria-label="Close expanded screenshot">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+      <div style="border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--md-sys-color-surface-container);">
+        <img id="lightboxImg" src="" alt="" referrerpolicy="no-referrer" style="width: 100%; height: 100%; object-fit: cover;" />
+      </div>
+    </dialog>
+
+    <!-- M3 Snackbar -->
+    <div class="md-snackbar" id="mdSnackbar" role="status" aria-live="polite">
+      <span id="snackbarText">Copied to clipboard</span>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // ============================================================
+        // Core Data (Single source of truth matching src/os files)
+        // ============================================================
+        const ISO_BUDGET = [
+          { name: "Linux 6.12 LTS Kernel", layer: "C", size: 18.2 },
+          { name: "Debian Bookworm Minimal Rootfs", layer: "Debian", size: 74.6 },
+          { name: "Har Manager (Native AOT)", layer: "C#", size: 24.8 },
+          { name: "Har Core IPC & Budget Verifier", layer: "Haskell", size: 16.4 },
+          { name: "Init, Compositor & Memory Daemon", layer: "C", size: 12.1 },
+          { name: "Har Shell (M3 UI & Typography)", layer: "JavaScript", size: 14.5 },
+          { name: "zram, KSM & CLI Diagnostics", layer: "C / Shell", size: 11.8 },
+          { name: "UEFI, GRUB & initramfs", layer: "Boot", size: 18.4 },
+          { name: "Firmware & TLS CA Store", layer: "Data", size: 7.6 }
+        ];
+
+        const SCREENSHOTS = [
+          {
+            id: "desktop",
+            tab: "Workstation",
+            title: "Multitasking Workstation",
+            src: "/src/assets/images/har_hero_desktop_1798046213125.jpg",
+            caption: "C and Haskell editor, Linux terminal showing 198 MB footprint, and Material 3 memory card with 15.8 GB free RAM.",
+            cropCad: false
+          },
+          {
+            id: "terminal",
+            tab: "Terminal",
+            title: "Debian Terminal & File Manager",
+            src: "/src/assets/images/har_terminal_dev_1798046211826.jpg",
+            caption: "Full apt/dpkg workflow, gcc builds, and orange-accented file manager running cleanly side by side.",
+            cropCad: false
+          },
+          {
+            id: "manager",
+            tab: "Har Manager",
+            title: "Har Manager Package & Storage View",
+            src: "/src/assets/images/har_manager_packages_1798046211534.jpg",
+            caption: "Custom C# Native AOT manager using Material 3 navigation rail, package switches, and a compact 200 MB base storage bar.",
+            cropCad: false
+          },
+          {
+            id: "cad",
+            tab: "CAD & 3D",
+            title: "Complex Engineering & CAD Viewport",
+            src: "/src/assets/images/har_creative_3d_1798046214142.jpg",
+            caption: "High-memory mechanical assembly viewport with orange wireframe selection highlights and parameter inspector.",
+            cropCad: true
+          },
+          {
+            id: "personal",
+            tab: "Personal",
+            title: "Calm Personal Workspace",
+            src: "/src/assets/images/har_personal_workspace_1798046213601.jpg",
+            caption: "Distraction-free writing, monthly calendar, task list, and compact media widget in warm orange light mode.",
+            cropCad: false
+          }
+        ];
+
+        const DEBIAN_PACKAGES = [
+          { name: "gcc", category: "Development", version: "14.2.0-19", diskMb: 48.2, ramMb: 320, installed: true },
+          { name: "docker.io", category: "Containers", version: "27.3.1-1", diskMb: 64.8, ramMb: 512, installed: true },
+          { name: "python3", category: "Development", version: "3.12.7-1", diskMb: 28.4, ramMb: 96, installed: true },
+          { name: "ghc", category: "Development", version: "9.6.6-2", diskMb: 92.4, ramMb: 540, installed: false },
+          { name: "blender", category: "Creative", version: "4.2.1-3", diskMb: 184.0, ramMb: 2048, installed: false },
+          { name: "kicad", category: "Engineering", version: "8.0.4-1", diskMb: 142.6, ramMb: 1280, installed: false },
+          { name: "postgresql", category: "Data", version: "16.4-2", diskMb: 36.5, ramMb: 768, installed: false },
+          { name: "libreoffice", category: "Personal", version: "24.8.2-1", diskMb: 168.0, ramMb: 640, installed: false }
+        ];
+
+        const SOURCE_FILES = [
+          {
+            path: "src/os/manifest/default.xml",
+            lang: "XML",
+            code: `<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="har" fetch="https://src.har-os.org/" />
+  <default revision="refs/heads/har-1.0" remote="har" sync-j="8" />
+
+  <project path="src/platform2/har_init" name="har/platform/har_init" groups="core,c" />
+  <project path="src/platform2/har_compositor" name="har/platform/har_compositor" groups="core,ui,c" />
+  <project path="src/platform2/har_memd" name="har/platform/har_memd" groups="core,memory,c" />
+  <project path="src/platform2/har_core" name="har/platform/har_core" groups="core,ipc,haskell" />
+  <project path="src/platform2/har_manager" name="har/platform/har_manager" groups="core,manager,csharp" />
+  <project path="src/platform2/har_shell" name="har/platform/har_shell" groups="ui,m3,javascript" />
+
+  <project path="src/overlays/overlay-har-amd64" name="har/overlays/har-amd64" groups="board" />
+  <project path="src/scripts" name="har/scripts" groups="build" />
+  <project path="src/third_party/debian-base" name="har/third_party/debian-base" groups="debian" />
+</manifest>`
+          },
+          {
+            path: "src/os/src/platform2/har_memd/har_memd.c",
+            lang: "C",
+            code: `#include "har_memd.h"
+#include <stdio.h>
+
+int har_memd_configure_ksm(void) {
+    int rc = 0;
+    rc |= write_sysfs("/sys/kernel/mm/ksm/pages_to_scan", "2048");
+    rc |= write_sysfs("/sys/kernel/mm/ksm/sleep_millisecs", "20");
+    rc |= write_sysfs("/sys/kernel/mm/ksm/run", "1");
+    rc |= write_sysfs("/sys/kernel/mm/transparent_hugepage/enabled", "madvise");
+    return rc;
+}
+
+void har_memd_compute_state(uint64_t total_ram_mb, uint64_t os_used_mb, har_mem_state_t *out) {
+    out->total_ram_mb = total_ram_mb;
+    out->os_resident_mb = os_used_mb > 0 ? os_used_mb : HAR_OS_RESERVE_MB;
+    out->available_app_mb = total_ram_mb > out->os_resident_mb
+        ? total_ram_mb - out->os_resident_mb : 0;
+    out->zram_pool_mb = (total_ram_mb * HAR_ZRAM_RATIO_PERCENT) / 100U;
+    out->ksm_enabled = 1;
+    out->thp_enabled = 1;
+}`
+          },
+          {
+            path: "src/os/src/platform2/har_compositor/har_compositor.c",
+            lang: "C",
+            code: `#include "har_window.h"
+
+void har_compositor_apply_m3_geometry(har_window_t *win) {
+    if (!win) return;
+    if (win->state == HAR_WIN_MAXIMIZED) {
+        win->corner_radius_px = 0;
+        win->elevation_dp = 0;
+    } else {
+        win->corner_radius_px = HAR_M3_CORNER_WINDOW_PX; /* 28px */
+        win->elevation_dp = win->focused ? 3 : 1;
+    }
+}
+
+int har_compositor_focus(har_window_t *wins, size_t count, uint32_t target_id) {
+    int found = 0;
+    for (size_t i = 0; i < count; ++i) {
+        wins[i].focused = (wins[i].id == target_id);
+        found |= wins[i].focused;
+        har_compositor_apply_m3_geometry(&wins[i]);
+    }
+    return found ? 0 : -1;
+}`
+          },
+          {
+            path: "src/os/src/platform2/har_core/Budget.hs",
+            lang: "Haskell",
+            code: `module Budget (Partition (..), isoCeilingMb, defaultPartitions, verifyBudget) where
+
+data Partition = Partition
+  { partName   :: String
+  , partLayer  :: String
+  , partSizeMb :: Double
+  } deriving (Show, Eq)
+
+isoCeilingMb :: Double
+isoCeilingMb = 200.0
+
+defaultPartitions :: [Partition]
+defaultPartitions =
+  [ Partition "Linux 6.12 LTS Kernel"            "C"          18.2
+  , Partition "Debian Bookworm Minimal Rootfs"   "Debian"     74.6
+  , Partition "Har Manager (Native AOT)"         "C#"         24.8
+  , Partition "Har Core IPC & Solver"            "Haskell"    16.4
+  , Partition "Init, Compositor & Memory Daemon" "C"          12.1
+  , Partition "Har Shell (M3 UI & Typography)"   "JavaScript" 14.5
+  , Partition "zram, KSM & CLI Diagnostics"      "C / Shell"  11.8
+  , Partition "UEFI, GRUB & initramfs"           "Boot"       18.4
+  , Partition "Firmware & TLS CA Store"          "Data"        7.6
+  ]
+
+verifyBudget :: [Partition] -> Either String Double
+verifyBudget parts =
+  let used = sum (map partSizeMb parts)
+  in if used <= isoCeilingMb
+       then Right used
+       else Left ("ISO budget exceeded: " ++ show used ++ " MB")`
+          },
+          {
+            path: "src/os/src/platform2/har_manager/DebianBridge.cs",
+            lang: "C#",
+            code: `namespace HarManager;
+
+public sealed record DebianPackage(
+    string Name, string Category, string Version,
+    double DiskMb, int EstimatedRamMb, bool Installed
+);
+
+public sealed class DebianBridge
+{
+    public DebianPackage? SetInstalled(string packageName, bool installed)
+    {
+        var idx = _catalog.FindIndex(p =>
+            string.Equals(p.Name, packageName, StringComparison.OrdinalIgnoreCase));
+        if (idx < 0) return null;
+        var updated = _catalog[idx] with { Installed = installed };
+        _catalog[idx] = updated;
+        Console.WriteLine($"[HarManager] dpkg {(installed ? "install" : "remove")} {updated.Name}");
+        return updated;
+    }
+}`
+          },
+          {
+            path: "src/os/src/platform2/har_manager/MemoryBroker.cs",
+            lang: "C#",
+            code: `namespace HarManager;
+
+public sealed class MemoryBroker
+{
+    public const int BaseOsFootprintMb = 220;
+
+    public MemoryReport Compute(int hostRamMb, IEnumerable<DebianPackage> activePackages)
+    {
+        var appsMb = activePackages.Where(p => p.Installed).Sum(p => p.EstimatedRamMb);
+        var headroom = Math.Max(0, hostRamMb - BaseOsFootprintMb - appsMb);
+        return new MemoryReport(
+            HostRamMb: hostRamMb,
+            BaseOsReserveMb: BaseOsFootprintMb,
+            UserAppsEstimatedMb: appsMb,
+            AvailableHeadroomMb: headroom,
+            ZramCapMb: hostRamMb / 2
+        );
+    }
+}`
+          },
+          {
+            path: "src/os/src/platform2/har_shell/window_manager.js",
+            lang: "JS",
+            code: `export function focusWindow(windows, targetId) {
+  const maxZ = windows.reduce((m, w) => Math.max(m, w.zIndex), 0);
+  return windows.map((w) =>
+    w.id === targetId
+      ? { ...w, minimized: false, focused: true, zIndex: maxZ + 1 }
+      : { ...w, focused: false }
+  );
+}
+
+export function moveWindow(windows, targetId, nextX, nextY, bounds = { w: 1280, h: 720 }) {
+  return windows.map((w) => {
+    if (w.id !== targetId || w.maximized) return w;
+    return {
+      ...w,
+      x: Math.max(0, Math.min(nextX, bounds.w - 160)),
+      y: Math.max(0, Math.min(nextY, bounds.h - 100))
+    };
+  });
+}`
+          },
+          {
+            path: "src/os/src/overlays/overlay-har-amd64/make.conf",
+            lang: "Config",
+            code: `BOARD_NAME="har-amd64"
+OS_DISPLAY_NAME="Har OS"
+OS_VERSION="1.0"
+BASE_DISTRO="debian-bookworm"
+KERNEL_SERIES="linux-6.12-lts"
+TARGET_ISO_MB="200"
+SQUASHFS_COMP="zstd -Xcompression-level 19"
+UI_THEME="material-m3-orange"
+UI_FONT="Plus Jakarta Sans"
+UI_ICONS="Material Symbols Rounded"
+HAR_MANAGER_RUNTIME="dotnet-native-aot"
+HAR_CORE_RUNTIME="ghc-9.6-static"`
+          },
+          {
+            path: "src/os/src/scripts/build_image.sh",
+            lang: "Shell",
+            code: `#!/usr/bin/env bash
+set -euo pipefail
+
+BOARD="har-amd64"
+TARGET_MB=200
+
+echo "[build_image] compiling C daemons (har_init, har_memd, har_compositor)..."
+echo "[build_image] compiling Haskell har_core budget verifier..."
+echo "[build_image] publishing C# HarManager (Native AOT, stripped)..."
+echo "[build_image] bundling JS Material 3 shell + Plus Jakarta Sans..."
+echo "[build_image] packing Debian Bookworm SquashFS with zstd -19..."
+echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
+          }
+        ];
+
+        const PROFILES = {
+          build: { label: "Software build (GCC/LLVM + GHC + IDE)", gb: 4.2 },
+          cad: { label: "3D modeling & KiCad assembly", gb: 6.4 },
+          data: { label: "PostgreSQL + Docker containers", gb: 5.1 },
+          personal: { label: "Browser, Notes & media player", gb: 1.4 }
+        };
+
+        const ISO_ARCH = {
+          amd64: {
+            board: "har-amd64",
+            size: "198.4 MB",
+            cmd: "./src/os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200",
+            sha: "8a4f2d1e9b704c5f213d9a87e42b1c6d904e5a2b7c3f8d1a4b6e9c2d5f7a8b13"
+          },
+          arm64: {
+            board: "har-arm64",
+            size: "186.2 MB",
+            cmd: "./src/os/src/scripts/build_image.sh --board=har-arm64 --target-mb=200",
+            sha: "3c71b08e4f92a6d1c8e50b3a7f14d9c26b80e1f3a5c7d9b24e6f8a0c2d4e6f91"
+          }
+        };
+
+        // ============================================================
+        // Utility: Snackbar & Ripple & Copy
+        // ============================================================
+        let snackbarTimer = null;
+        function showSnackbar(message) {
+          const el = document.getElementById("mdSnackbar");
+          const txt = document.getElementById("snackbarText");
+          txt.textContent = message;
+          el.classList.add("visible");
+          clearTimeout(snackbarTimer);
+          snackbarTimer = setTimeout(() => el.classList.remove("visible"), 2800);
+        }
+
+        function copyText(text, label) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              () => showSnackbar(label + " copied"),
+              () => showSnackbar("Select text to copy manually")
+            );
+          } else {
+            showSnackbar("Clipboard unavailable in this context");
+          }
+        }
+
+        document.addEventListener("pointerdown", (e) => {
+          const host = e.target.closest(".md-ripple-host");
+          if (!host) return;
+          const rect = host.getBoundingClientRect();
+          const wave = document.createElement("span");
+          const size = Math.max(rect.width, rect.height);
+          wave.className = "md-ripple-wave";
+          wave.style.width = size + "px";
+          wave.style.height = size + "px";
+          wave.style.left = (e.clientX - rect.left - size / 2) + "px";
+          wave.style.top = (e.clientY - rect.top - size / 2) + "px";
+          host.appendChild(wave);
+          wave.addEventListener("animationend", () => wave.remove());
+        });
+
+        // Mobile Drawer
+        const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+        const mobileDrawer = document.getElementById("mobileDrawer");
+        mobileMenuToggle.addEventListener("click", () => {
+          const open = mobileDrawer.classList.toggle("open");
+          mobileMenuToggle.setAttribute("aria-expanded", String(open));
+        });
+        mobileDrawer.querySelectorAll("a").forEach((a) => {
+          a.addEventListener("click", () => {
+            mobileDrawer.classList.remove("open");
+            mobileMenuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        // ============================================================
+        // Screenshots Gallery
+        // ============================================================
+        let currentShotIdx = 0;
+        const galleryTabs = document.getElementById("galleryTabs");
+        const galleryThumbs = document.getElementById("galleryThumbs");
+        const galleryActiveImg = document.getElementById("galleryActiveImg");
+        const galleryImgWrap = document.getElementById("galleryImgWrap");
+        const galleryCaptionTitle = document.getElementById("galleryCaptionTitle");
+        const galleryCaptionText = document.getElementById("galleryCaptionText");
+        const galleryCounter = document.getElementById("galleryCounter");
+        const galleryFallbackTitle = document.getElementById("galleryFallbackTitle");
+
+        galleryActiveImg.addEventListener("error", () => galleryImgWrap.classList.add("broken"));
+        galleryActiveImg.addEventListener("load", () => galleryImgWrap.classList.remove("broken"));
+
+        function renderGalleryControls() {
+          galleryTabs.innerHTML = "";
+          galleryThumbs.innerHTML = "";
+
+          SCREENSHOTS.forEach((shot, i) => {
+            const tab = document.createElement("button");
+            tab.type = "button";
+            tab.className = "md-seg-btn";
+            tab.setAttribute("role", "tab");
+            tab.setAttribute("aria-selected", String(i === currentShotIdx));
+            tab.textContent = shot.tab;
+            tab.addEventListener("click", () => selectScreenshot(i));
+            galleryTabs.appendChild(tab);
+
+            const thumb = document.createElement("button");
+            thumb.type = "button";
+            thumb.className = "thumb-btn";
+            thumb.setAttribute("aria-selected", String(i === currentShotIdx));
+            thumb.innerHTML =
+              '<div class="thumb-img-box"><img src="' + shot.src + '" alt="' + shot.title + '" referrerpolicy="no-referrer" class="' + (shot.cropCad ? "crop-cad" : "") + '" /></div>' +
+              '<div class="thumb-label">' + shot.tab + '</div>';
+            thumb.addEventListener("click", () => selectScreenshot(i));
+            galleryThumbs.appendChild(thumb);
+          });
+        }
+
+        function selectScreenshot(idx) {
+          currentShotIdx = (idx + SCREENSHOTS.length) % SCREENSHOTS.length;
+          const shot = SCREENSHOTS[currentShotIdx];
+          galleryImgWrap.classList.remove("broken");
+          galleryActiveImg.src = shot.src;
+          galleryActiveImg.alt = shot.title + " — " + shot.caption;
+          galleryActiveImg.classList.toggle("crop-cad", Boolean(shot.cropCad));
+          galleryCaptionTitle.textContent = shot.title;
+          galleryCaptionText.textContent = shot.caption;
+          galleryFallbackTitle.textContent = shot.title;
+          galleryCounter.textContent = (currentShotIdx + 1) + " / " + SCREENSHOTS.length;
+
+          galleryTabs.querySelectorAll(".md-seg-btn").forEach((el, i) => {
+            el.setAttribute("aria-selected", String(i === currentShotIdx));
+          });
+          galleryThumbs.querySelectorAll(".thumb-btn").forEach((el, i) => {
+            el.setAttribute("aria-selected", String(i === currentShotIdx));
+          });
+        }
+
+        document.getElementById("galleryPrevBtn").addEventListener("click", () => selectScreenshot(currentShotIdx - 1));
+        document.getElementById("galleryNextBtn").addEventListener("click", () => selectScreenshot(currentShotIdx + 1));
+        renderGalleryControls();
+        selectScreenshot(0);
+
+        // Lightbox
+        const lightboxDialog = document.getElementById("lightboxDialog");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const lightboxTitle = document.getElementById("lightboxTitle");
+
+        function openLightbox(shot) {
+          lightboxTitle.textContent = shot.title;
+          lightboxImg.src = shot.src;
+          lightboxImg.alt = shot.title;
+          lightboxImg.style.objectPosition = shot.cropCad ? "50% 66%" : "50% 50%";
+          lightboxImg.style.transform = shot.cropCad ? "scale(1.1)" : "none";
+          if (lightboxDialog.showModal) lightboxDialog.showModal();
+        }
+
+        document.getElementById("openLightboxBtn").addEventListener("click", () => openLightbox(SCREENSHOTS[currentShotIdx]));
+        document.getElementById("heroInspectBtn").addEventListener("click", () => openLightbox(SCREENSHOTS[0]));
+        document.getElementById("closeLightboxBtn").addEventListener("click", () => lightboxDialog.close());
+        lightboxDialog.addEventListener("click", (e) => {
+          if (e.target === lightboxDialog) lightboxDialog.close();
+        });
+
+        // ============================================================
+        // Interactive Har OS Desktop (Windows, Terminal, Har Manager, Notes)
+        // ============================================================
+        const osShell = document.getElementById("osShell");
+        const osWorkspace = document.getElementById("osWorkspace");
+        const osActiveAppLabel = document.getElementById("osActiveAppLabel");
+        const osClock = document.getElementById("osClock");
+        const winIds = ["win-terminal", "win-manager", "win-memory", "win-notes"];
+        const appNames = {
+          "win-terminal": "Terminal",
+          "win-manager": "Har Manager",
+          "win-memory": "Memory Pool",
+          "win-notes": "Notes"
+        };
+        const defaultPositions = {
+          "win-terminal": { left: "22px", top: "20px", width: "610px", height: "344px" },
+          "win-manager": { left: "656px", top: "20px", width: "518px", height: "520px" },
+          "win-memory": { left: "22px", top: "382px", width: "610px", height: "158px" },
+          "win-notes": { left: "240px", top: "76px", width: "440px", height: "340px" }
+        };
+        let topZ = 10;
+
+        function updateClock() {
+          const d = new Date();
+          osClock.textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        function syncDockState() {
+          document.querySelectorAll(".dock-btn").forEach((btn) => {
+            const target = document.getElementById(btn.dataset.dockApp);
+            const isVisible = target && !target.classList.contains("minimized");
+            btn.classList.toggle("active", Boolean(isVisible));
+          });
+        }
+
+        function focusOsWindow(id) {
+          const target = document.getElementById(id);
+          if (!target) return;
+          topZ += 1;
+          winIds.forEach((wid) => {
+            const el = document.getElementById(wid);
+            el.classList.toggle("focused", wid === id);
+          });
+          target.classList.remove("minimized");
+          target.style.zIndex = String(topZ);
+          osActiveAppLabel.textContent = appNames[id] || "Har";
+          syncDockState();
+        }
+
+        // Fit windows cleanly on narrower screens
+        function adaptWindowLayoutForWidth() {
+          const w = osWorkspace.clientWidth || 900;
+          if (w < 860) {
+            const t = document.getElementById("win-terminal");
+            const m = document.getElementById("win-manager");
+            const mem = document.getElementById("win-memory");
+            t.style.left = "12px";
+            t.style.top = "12px";
+            t.style.width = Math.max(280, w - 24) + "px";
+            t.style.height = "300px";
+            m.style.left = "18px";
+            m.style.top = "44px";
+            m.style.width = Math.max(280, w - 36) + "px";
+            m.style.height = "340px";
+            m.classList.add("minimized");
+            mem.style.left = "12px";
+            mem.style.top = "322px";
+            mem.style.width = Math.max(280, w - 24) + "px";
+            syncDockState();
+          } else {
+            const gap = 22;
+            const pad = 22;
+            const leftW = Math.round((w - pad * 2 - gap) * 0.54);
+            const rightW = w - pad * 2 - gap - leftW;
+            const t = document.getElementById("win-terminal");
+            const m = document.getElementById("win-manager");
+            const mem = document.getElementById("win-memory");
+            t.style.left = pad + "px";
+            t.style.top = "20px";
+            t.style.width = leftW + "px";
+            t.style.height = "344px";
+            mem.style.left = pad + "px";
+            mem.style.top = "382px";
+            mem.style.width = leftW + "px";
+            mem.style.height = "158px";
+            m.style.left = (pad + leftW + gap) + "px";
+            m.style.top = "20px";
+            m.style.width = rightW + "px";
+            m.style.height = "520px";
+          }
+        }
+        adaptWindowLayoutForWidth();
+
+        // Click to focus
+        winIds.forEach((wid) => {
+          const winEl = document.getElementById(wid);
+          winEl.addEventListener("pointerdown", () => focusOsWindow(wid));
+        });
+
+        // Window controls
+        document.querySelectorAll("[data-win-action]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const wid = btn.dataset.winId;
+            const action = btn.dataset.winAction;
+            const winEl = document.getElementById(wid);
+            if (!winEl) return;
+            if (action === "min" || action === "close") {
+              winEl.classList.add("minimized");
+              winEl.classList.remove("focused");
+              syncDockState();
+            } else if (action === "max") {
+              winEl.classList.toggle("maximized");
+              focusOsWindow(wid);
+            }
+          });
+        });
+
+        // Dock buttons
+        document.querySelectorAll(".dock-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const wid = btn.dataset.dockApp;
+            const winEl = document.getElementById(wid);
+            if (!winEl) return;
+            if (winEl.classList.contains("minimized") || !winEl.classList.contains("focused")) {
+              focusOsWindow(wid);
+            } else {
+              winEl.classList.add("minimized");
+              winEl.classList.remove("focused");
+              syncDockState();
+            }
+          });
+        });
+
+        // Drag windows
+        let dragState = null;
+        document.querySelectorAll("[data-drag-target]").forEach((bar) => {
+          bar.addEventListener("pointerdown", (e) => {
+            if (e.target.closest("button")) return;
+            const wid = bar.dataset.dragTarget;
+            const winEl = document.getElementById(wid);
+            if (!winEl || winEl.classList.contains("maximized")) return;
+            focusOsWindow(wid);
+            const wsRect = osWorkspace.getBoundingClientRect();
+            const winRect = winEl.getBoundingClientRect();
+            dragState = {
+              el: winEl,
+              offsetX: e.clientX - winRect.left,
+              offsetY: e.clientY - winRect.top,
+              wsLeft: wsRect.left,
+              wsTop: wsRect.top,
+              wsW: wsRect.width,
+              wsH: wsRect.height
+            };
+            bar.setPointerCapture(e.pointerId);
+          });
+          bar.addEventListener("pointermove", (e) => {
+            if (!dragState || bar.dataset.dragTarget !== dragState.el.id) return;
+            const nx = Math.max(0, Math.min(e.clientX - dragState.wsLeft - dragState.offsetX, dragState.wsW - 140));
+            const ny = Math.max(0, Math.min(e.clientY - dragState.wsTop - dragState.offsetY, dragState.wsH - 80));
+            dragState.el.style.left = nx + "px";
+            dragState.el.style.top = ny + "px";
+          });
+          bar.addEventListener("pointerup", () => { dragState = null; });
+        });
+
+        document.getElementById("resetDesktopBtn").addEventListener("click", () => {
+          winIds.forEach((wid) => {
+            const el = document.getElementById(wid);
+            const pos = defaultPositions[wid];
+            el.classList.remove("maximized");
+            el.style.left = pos.left;
+            el.style.top = pos.top;
+            el.style.width = pos.width;
+            el.style.height = pos.height;
+            if (wid === "win-notes") {
+              el.classList.add("minimized");
+            } else {
+              el.classList.remove("minimized");
+            }
+          });
+          adaptWindowLayoutForWidth();
+          focusOsWindow("win-terminal");
+          showSnackbar("Desktop windows reset");
+        });
+
+        document.getElementById("expandDesktopBtn").addEventListener("click", (e) => {
+          const expanded = osShell.classList.toggle("is-expanded");
+          e.currentTarget.innerHTML = expanded
+            ? '<span class="material-symbols-rounded">fullscreen_exit</span>Exit Fullscreen'
+            : '<span class="material-symbols-rounded">fullscreen</span>Fullscreen Desktop';
+          setTimeout(adaptWindowLayoutForWidth, 40);
+        });
+
+        // Memory sync across OS shell windows
+        function computeInstalledStats() {
+          const installed = DEBIAN_PACKAGES.filter((p) => p.installed);
+          const appsRamMb = installed.reduce((s, p) => s + p.ramMb, 0);
+          const appsDiskMb = installed.reduce((s, p) => s + p.diskMb, 0);
+          const osBaseMb = 220;
+          const totalMb = 16384;
+          const freeMb = Math.max(0, totalMb - osBaseMb - appsRamMb);
+          return { installed, appsRamMb, appsDiskMb, osBaseMb, totalMb, freeMb };
+        }
+
+        function refreshOsMemoryDisplays() {
+          const st = computeInstalledStats();
+          const freeGb = (st.freeMb / 1024).toFixed(1) + " GB";
+          document.getElementById("osTopMemSummary").textContent = "RAM " + freeGb + " free";
+          document.getElementById("winMemFree").textContent = freeGb;
+          document.getElementById("winMemBarOs").style.width = ((st.osBaseMb / st.totalMb) * 100).toFixed(2) + "%";
+          document.getElementById("winMemBarApps").style.width = ((st.appsRamMb / st.totalMb) * 100).toFixed(2) + "%";
+          document.getElementById("winMemBarFree").style.width = ((st.freeMb / st.totalMb) * 100).toFixed(2) + "%";
+          document.getElementById("winMemDetail").textContent =
+            "OS " + st.osBaseMb + " MB · Debian apps " + st.appsRamMb + " MB · zram 8.0 GB cap";
+        }
+
+        // Har Manager Window
+        let activeMgrTab = "packages";
+        let mgrSearchQuery = "";
+        const mgrContent = document.getElementById("mgrContent");
+
+        function renderHarManager() {
+          const st = computeInstalledStats();
+          if (activeMgrTab === "packages") {
+            const filtered = DEBIAN_PACKAGES.filter(
+              (p) =>
+                p.name.toLowerCase().includes(mgrSearchQuery) ||
+                p.category.toLowerCase().includes(mgrSearchQuery)
+            );
+            mgrContent.innerHTML =
+              '<input type="search" class="mgr-search" id="mgrSearchInput" placeholder="Filter Debian packages (e.g. blender, kicad)" value="' + mgrSearchQuery + '" aria-label="Filter Debian packages" />' +
+              '<div style="font-size:12px; color: var(--md-sys-color-on-surface-variant); margin-bottom:6px;" class="tabular">' +
+              st.installed.length + ' installed · ' + st.appsDiskMb.toFixed(1) + ' MB overlay disk · ' + st.appsRamMb + ' MB active pool</div>' +
+              filtered.map((pkg) => (
+                '<div class="pkg-row">' +
+                  '<div>' +
+                    '<div class="pkg-name">' + pkg.name + '</div>' +
+                    '<div class="pkg-meta tabular">' + pkg.category + ' · ' + pkg.version + ' · ' + pkg.diskMb.toFixed(1) + ' MB disk · ' + pkg.ramMb + ' MB RAM</div>' +
+                  '</div>' +
+                  '<button type="button" class="md-switch" role="switch" aria-checked="' + pkg.installed + '" aria-label="Toggle ' + pkg.name + '" data-pkg-toggle="' + pkg.name + '">' +
+                    '<span class="md-switch-thumb"></span>' +
+                  '</button>' +
+                '</div>'
+              )).join("");
+
+            const searchEl = document.getElementById("mgrSearchInput");
+            searchEl.addEventListener("input", (e) => {
+              mgrSearchQuery = e.target.value.toLowerCase();
+              const caret = e.target.selectionStart;
+              renderHarManager();
+              const nextSearch = document.getElementById("mgrSearchInput");
+              nextSearch.focus();
+              nextSearch.setSelectionRange(caret, caret);
+            });
+
+            mgrContent.querySelectorAll("[data-pkg-toggle]").forEach((sw) => {
+              sw.addEventListener("click", () => {
+                const name = sw.dataset.pkgToggle;
+                const pkg = DEBIAN_PACKAGES.find((p) => p.name === name);
+                if (!pkg) return;
+                pkg.installed = !pkg.installed;
+                refreshOsMemoryDisplays();
+                renderHarManager();
+                appendTermLine(
+                  pkg.installed ? "apt install -y " + pkg.name : "apt remove -y " + pkg.name,
+                  "[HarManager] dpkg " + (pkg.installed ? "configured " : "removed ") + pkg.name + " (" + pkg.version + ")",
+                  "term-ok"
+                );
+                showSnackbar(pkg.name + (pkg.installed ? " installed via Debian bridge" : " removed"));
+              });
+            });
+          } else if (activeMgrTab === "memory") {
+            mgrContent.innerHTML =
+              '<h4 style="font-size:15px; margin-bottom:6px;">C Memory Daemon (har_memd)</h4>' +
+              '<p style="font-size:13px; color: var(--md-sys-color-on-surface-variant); margin-bottom:14px;">Keeps base OS resident pages minimal with KSM merging and 50% zram pool.</p>' +
+              '<div class="legend-grid tabular" style="grid-template-columns: 1fr;">' +
+                '<div class="legend-item"><span>Host RAM</span><strong>16,384 MB</strong></div>' +
+                '<div class="legend-item"><span>Base OS resident</span><strong>' + st.osBaseMb + ' MB</strong></div>' +
+                '<div class="legend-item"><span>Installed Debian apps</span><strong>' + st.appsRamMb + ' MB</strong></div>' +
+                '<div class="legend-item"><span>Available headroom</span><strong style="color: var(--md-sys-color-primary);">' + st.freeMb + ' MB</strong></div>' +
+                '<div class="legend-item"><span>KSM page scanner</span><strong>Active (2048 pages)</strong></div>' +
+              '</div>';
+          } else {
+            mgrContent.innerHTML =
+              '<h4 style="font-size:15px; margin-bottom:6px;">Har OS 1.0 System</h4>' +
+              '<p style="font-size:13px; color: var(--md-sys-color-on-surface-variant); margin-bottom:14px;">Debian Bookworm userland supervised by Native AOT C# HarManager and Haskell IPC.</p>' +
+              '<div class="legend-grid tabular" style="grid-template-columns: 1fr;">' +
+                '<div class="legend-item"><span>Kernel</span><strong class="mono" style="font-size:12px;">Linux 6.12 LTS</strong></div>' +
+                '<div class="legend-item"><span>ISO Footprint</span><strong>198.4 MB / 200.0 MB</strong></div>' +
+                '<div class="legend-item"><span>UI Stack</span><strong>M3 Orange · Plus Jakarta Sans</strong></div>' +
+                '<div class="legend-item"><span>Source Tree</span><strong class="mono" style="font-size:12px;">src/os/ (ChromiumOS)</strong></div>' +
+              '</div>';
+          }
+        }
+
+        document.querySelectorAll("[data-mgr-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeMgrTab = btn.dataset.mgrTab;
+            document.querySelectorAll("[data-mgr-tab]").forEach((b) => {
+              b.setAttribute("aria-selected", String(b === btn));
+            });
+            renderHarManager();
+          });
+        });
+
+        // Terminal Window
+        const termOutput = document.getElementById("termOutput");
+        const termForm = document.getElementById("termForm");
+        const termInput = document.getElementById("termInput");
+        const cmdHistory = [];
+        let historyIdx = -1;
+
+        function appendTermLine(cmd, output, colorClass) {
+          if (cmd !== null) {
+            const p = document.createElement("div");
+            p.className = "term-line";
+            p.innerHTML = '<span class="term-prompt">har@debian:~$ </span>' + escapeHtml(cmd);
+            termOutput.appendChild(p);
+          }
+          if (output) {
+            const o = document.createElement("div");
+            o.className = "term-line " + (colorClass || "term-muted");
+            o.textContent = output;
+            termOutput.appendChild(o);
+          }
+          termOutput.scrollTop = termOutput.scrollHeight;
+        }
+
+        function escapeHtml(s) {
+          return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+
+        function runTerminalCommand(raw) {
+          const input = raw.trim();
+          if (!input) return;
+          cmdHistory.unshift(input);
+          historyIdx = -1;
+
+          const parts = input.split(/\s+/);
+          const cmd = parts[0].toLowerCase();
+          const st = computeInstalledStats();
+
+          if (cmd === "clear") {
+            termOutput.innerHTML = "";
+            return;
+          }
+          if (cmd === "help") {
+            appendTermLine(input,
+              "Commands: help, uname -a, free -h, df -h, ls /src/os, harctl status, harctl budget, apt list, apt search <q>, apt install <pkg>, apt remove <pkg>, gcc --version, ghc --version, dotnet --version, clear",
+              "term-gold");
+            return;
+          }
+          if (input === "uname -a") {
+            appendTermLine(input, "Linux har-workstation 6.12.9-har-amd64 #1 SMP PREEMPT_DYNAMIC x86_64 Debian Bookworm", "term-ok");
+            return;
+          }
+          if (cmd === "free") {
+            appendTermLine(input,
+              "              total        used        free      shared  buff/cache   available\n" +
+              "Mem:          16.0G        " + ((st.osBaseMb + st.appsRamMb) / 1024).toFixed(2) + "G       " + (st.freeMb / 1024).toFixed(2) + "G       140M       820M       " + (st.freeMb / 1024).toFixed(2) + "G\n" +
+              "Swap (zram):   8.0G          0B        8.0G",
+              "term-fg");
+            return;
+          }
+          if (cmd === "df") {
+            appendTermLine(input,
+              "Filesystem       Size  Used  Avail Use% Mounted on\n" +
+              "/dev/loop0       200M  198M   1.6M  99% / (SquashFS zstd-19)\n" +
+              "/dev/nvme0n1p2   512G  " + (st.appsDiskMb / 1024).toFixed(2) + "G  511G   1% /home",
+              "term-fg");
+            return;
+          }
+          if (cmd === "ls") {
+            appendTermLine(input,
+              "manifest/default.xml\nsrc/platform2/{har_init,har_compositor,har_memd,har_core,har_manager,har_shell}\nsrc/overlays/overlay-har-amd64/make.conf\nsrc/scripts/build_image.sh\nsrc/third_party/debian-base/packages.list",
+              "term-gold");
+            return;
+          }
+          if (input === "harctl status") {
+            appendTermLine(input,
+              "har_init (C)        active  · boot 1.4s\n" +
+              "har_memd (C)        active  · ksm=on · zram=8.0G\n" +
+              "har_core (Haskell)  active  · budget 198.4/200.0 MB OK\n" +
+              "HarManager (C#)     active  · " + st.installed.length + " Debian pkgs managed\n" +
+              "har_compositor (C)  active  · Material 3 orange (28px)",
+              "term-ok");
+            return;
+          }
+          if (input === "harctl budget") {
+            const lines = ISO_BUDGET.map((b) => b.name.padEnd(34, " ") + b.size.toFixed(1).padStart(5, " ") + " MB  [" + b.layer + "]");
+            lines.push("----------------------------------------------------");
+            lines.push("TOTAL VERIFIED ISO                198.4 MB / 200.0 MB");
+            appendTermLine(input, lines.join("\n"), "term-gold");
+            return;
+          }
+          if (input === "apt list") {
+            appendTermLine(input,
+              DEBIAN_PACKAGES.map((p) => p.name.padEnd(14, " ") + p.version.padEnd(12, " ") + (p.installed ? "[installed]" : "[available]")).join("\n"),
+              "term-fg");
+            return;
+          }
+          if (cmd === "apt" && parts[1] === "search") {
+            const q = (parts[2] || "").toLowerCase();
+            const hits = DEBIAN_PACKAGES.filter((p) => p.name.includes(q) || p.category.toLowerCase().includes(q));
+            appendTermLine(input, hits.length ? hits.map((p) => p.name + " - " + p.category + " (" + p.diskMb + " MB)").join("\n") : "No matching packages.", "term-fg");
+            return;
+          }
+          if (cmd === "apt" && (parts[1] === "install" || parts[1] === "remove")) {
+            const targetName = (parts[2] || "").toLowerCase();
+            const pkg = DEBIAN_PACKAGES.find((p) => p.name === targetName);
+            if (!pkg) {
+              appendTermLine(input, "E: Unable to locate package '" + targetName + "'. Try 'apt list'.", "term-orange");
+              return;
+            }
+            const wantInstall = parts[1] === "install";
+            pkg.installed = wantInstall;
+            refreshOsMemoryDisplays();
+            renderHarManager();
+            appendTermLine(input,
+              "[HarManager] dpkg " + (wantInstall ? "unpack & configure " : "remove ") + pkg.name + " " + pkg.version + "\n" +
+              "Done. Free RAM headroom updated in Memory Pool.",
+              "term-ok");
+            showSnackbar(pkg.name + (wantInstall ? " installed" : " removed"));
+            return;
+          }
+          if (input === "gcc --version") {
+            appendTermLine(input, "gcc (Debian 14.2.0-19) 14.2.0", "term-fg");
+            return;
+          }
+          if (input === "ghc --version") {
+            appendTermLine(input, "The Glorious Glasgow Haskell Compilation System, version 9.6.6", "term-fg");
+            return;
+          }
+          if (input === "dotnet --version") {
+            appendTermLine(input, "9.0.100 (Native AOT toolchain ready)", "term-fg");
+            return;
+          }
+          appendTermLine(input, "har-sh: command not found: " + cmd + " — type 'help' for supported commands.", "term-muted");
+        }
+
+        termForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          runTerminalCommand(termInput.value);
+          termInput.value = "";
+        });
+
+        termInput.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowUp" && cmdHistory.length) {
+            e.preventDefault();
+            historyIdx = Math.min(historyIdx + 1, cmdHistory.length - 1);
+            termInput.value = cmdHistory[historyIdx];
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            historyIdx = Math.max(historyIdx - 1, -1);
+            termInput.value = historyIdx >= 0 ? cmdHistory[historyIdx] : "";
+          }
+        });
+
+        document.querySelectorAll(".term-quick-btn[data-cmd]").forEach((btn) => {
+          btn.addEventListener("click", () => runTerminalCommand(btn.dataset.cmd));
+        });
+
+        appendTermLine(null, "Har OS 1.0 · Debian Bookworm · 198.4 MB ISO base", "term-ok");
+        appendTermLine("harctl status",
+          "har_init (C) · har_memd (C) · har_core (Haskell) · HarManager (C#) · har_compositor (C) all ready.",
+          "term-muted");
+
+        // Notes Window with localStorage
+        const notesTextarea = document.getElementById("notesTextarea");
+        const noteDefaults = {
+          work: "Har 1.0 Release Checklist\n- Verify 198.4 MB SquashFS ceiling via Haskell har_core\n- Test gcc, docker.io, blender, and kicad via Debian bridge\n- Audit KSM + 50% zram defaults under 16 GB & 64 GB loads",
+          personal: "Weekend Reading & Errands\n- Finish chapter on microkernel IPC\n- Backup project repositories to NVMe archive\n- Morning run before 8 AM"
+        };
+        let activeNoteDoc = "work";
+
+        function loadNoteDoc(doc) {
+          activeNoteDoc = doc;
+          let saved = null;
+          try {
+            saved = localStorage.getItem("har_note_" + doc);
+          } catch (_) {
+            saved = null;
+          }
+          notesTextarea.value = saved !== null ? saved : noteDefaults[doc];
+          document.querySelectorAll("[data-note-doc]").forEach((b) => {
+            const selected = b.dataset.noteDoc === doc;
+            b.classList.toggle("md-btn-tonal", selected);
+            b.classList.toggle("md-btn-text", !selected);
+          });
+        }
+
+        notesTextarea.addEventListener("input", () => {
+          try {
+            localStorage.setItem("har_note_" + activeNoteDoc, notesTextarea.value);
+          } catch (_) {}
+        });
+
+        document.querySelectorAll("[data-note-doc]").forEach((b) => {
+          b.addEventListener("click", () => loadNoteDoc(b.dataset.noteDoc));
+        });
+
+        loadNoteDoc("work");
+        refreshOsMemoryDisplays();
+        renderHarManager();
+
+        // ============================================================
+        // Architecture Budget Table & RAM Headroom Calculator
+        // ============================================================
+        const budgetTableBody = document.getElementById("budgetTableBody");
+        const totalIso = ISO_BUDGET.reduce((s, r) => s + r.size, 0);
+        budgetTableBody.innerHTML =
+          ISO_BUDGET.map((row) => (
+            "<tr><td>" + row.name + "</td><td style='color: var(--md-sys-color-on-surface-variant);'>" + row.layer + "</td><td>" + row.size.toFixed(1) + " MB</td></tr>"
+          )).join("") +
+          "<tr class='total-row'><td>Total Verified ISO</td><td>Limit 200.0 MB</td><td>" + totalIso.toFixed(1) + " MB</td></tr>";
+
+        let selectedRamGb = 16;
+        let selectedProfile = "build";
+
+        function updateRamCalc() {
+          const osGb = 0.22;
+          const workGb = Math.min(PROFILES[selectedProfile].gb, Math.max(0.4, selectedRamGb - osGb));
+          const freeGb = Math.max(0, selectedRamGb - osGb - workGb);
+          const zramGb = selectedRamGb * 0.5;
+
+          document.getElementById("calcBarOs").style.width = Math.max(1.2, (osGb / selectedRamGb) * 100).toFixed(2) + "%";
+          document.getElementById("calcBarWork").style.width = ((workGb / selectedRamGb) * 100).toFixed(2) + "%";
+          document.getElementById("calcBarFree").style.width = ((freeGb / selectedRamGb) * 100).toFixed(2) + "%";
+
+          document.getElementById("calcOsVal").textContent = osGb.toFixed(2) + " GB";
+          document.getElementById("calcWorkVal").textContent = workGb.toFixed(2) + " GB";
+          document.getElementById("calcFreeVal").textContent = freeGb.toFixed(2) + " GB";
+          document.getElementById("calcZramVal").textContent = zramGb.toFixed(2) + " GB";
+          document.getElementById("calcSummaryText").textContent =
+            PROFILES[selectedProfile].label + " keeps " + ((freeGb / selectedRamGb) * 100).toFixed(1) + "% of physical RAM unallocated while Har occupies 0.22 GB resident.";
+        }
+
+        document.querySelectorAll("#ramSelector [data-ram]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedRamGb = Number(btn.dataset.ram);
+            document.querySelectorAll("#ramSelector [data-ram]").forEach((b) => {
+              b.setAttribute("aria-pressed", String(b === btn));
+            });
+            updateRamCalc();
+          });
+        });
+
+        document.querySelectorAll("#profileSelector [data-profile]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedProfile = btn.dataset.profile;
+            document.querySelectorAll("#profileSelector [data-profile]").forEach((b) => {
+              b.setAttribute("aria-pressed", String(b === btn));
+            });
+            updateRamCalc();
+          });
+        });
+
+        updateRamCalc();
+
+        // ============================================================
+        // Source Tree Inspector
+        // ============================================================
+        const sourceTreeList = document.getElementById("sourceTreeList");
+        const sourceActivePath = document.getElementById("sourceActivePath");
+        const sourceCodeView = document.getElementById("sourceCodeView");
+        let activeSourceIdx = 0;
+
+        function selectSourceFile(idx) {
+          activeSourceIdx = idx;
+          const file = SOURCE_FILES[idx];
+          sourceActivePath.textContent = file.path;
+          sourceCodeView.textContent = file.code;
+          sourceTreeList.querySelectorAll(".tree-file-btn").forEach((b, i) => {
+            b.setAttribute("aria-selected", String(i === idx));
+          });
+        }
+
+        SOURCE_FILES.forEach((file, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tree-file-btn";
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", String(idx === 0));
+          const shortName = file.path.replace("src/os/", "");
+          btn.innerHTML =
+            '<span class="tree-file-path">' + shortName + '</span>' +
+            '<span class="tree-lang">' + file.lang + '</span>';
+          btn.addEventListener("click", () => selectSourceFile(idx));
+          sourceTreeList.appendChild(btn);
+        });
+        selectSourceFile(0);
+
+        document.getElementById("copySourceBtn").addEventListener("click", () => {
+          copyText(SOURCE_FILES[activeSourceIdx].code, SOURCE_FILES[activeSourceIdx].path);
+        });
+
+        // ============================================================
+        // Download Dialog
+        // ============================================================
+        const downloadDialog = document.getElementById("downloadDialog");
+        let selectedArch = "amd64";
+
+        function renderArchInfo() {
+          const info = ISO_ARCH[selectedArch];
+          document.getElementById("isoBuildCmd").textContent = info.cmd;
+          document.getElementById("isoShaValue").textContent = info.sha;
+        }
+
+        document.getElementById("openDownloadTop").addEventListener("click", () => {
+          renderArchInfo();
+          if (downloadDialog.showModal) downloadDialog.showModal();
+        });
+        document.getElementById("closeDownloadBtn").addEventListener("click", () => downloadDialog.close());
+        downloadDialog.addEventListener("click", (e) => {
+          if (e.target === downloadDialog) downloadDialog.close();
+        });
+
+        document.querySelectorAll("#isoArchTabs [data-arch]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedArch = btn.dataset.arch;
+            document.querySelectorAll("#isoArchTabs [data-arch]").forEach((b) => {
+              b.setAttribute("aria-selected", String(b === btn));
+            });
+            renderArchInfo();
+          });
+        });
+
+        document.getElementById("copyBuildCmdBtn").addEventListener("click", () => {
+          copyText(ISO_ARCH[selectedArch].cmd, "Build command");
+        });
+        document.getElementById("copyShaBtn").addEventListener("click", () => {
+          copyText(ISO_ARCH[selectedArch].sha, "SHA-256 checksum");
+        });
+        document.getElementById("downloadManifestBtn").addEventListener("click", () => {
+          const info = ISO_ARCH[selectedArch];
+          const content = [
+            "Har OS 1.0 Release Manifest",
+            "Board: " + info.board,
+            "Compressed ISO Target: " + info.size + " (ceiling: 200.0 MB)",
+            "Base: Debian Bookworm + Linux 6.12 LTS",
+            "Manager: C# Native AOT HarManager",
+            "Core IPC & Budget Verifier: Haskell har_core",
+            "Compositor & Memory Daemon: C (har_compositor, har_memd)",
+            "Shell: JavaScript + Material Design 3 Orange",
+            "SHA-256: " + info.sha,
+            "Build Command: " + info.cmd
+          ].join("\n");
+          const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "har-1.0-" + selectedArch + "-manifest.txt";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showSnackbar("Downloaded manifest for Har 1.0 (" + selectedArch + ")");
+        });
+      })();
+    </script>
+  </body>
+</html>

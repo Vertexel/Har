@@ -1,0 +1,13 @@
+cabal-version:      3.0
+name:               har-core
+version:            1.0.0
+synopsis:           Har OS typed IPC broker and 200 MB ISO budget verifier
+license:            Apache-2.0
+build-type:         Simple
+
+executable har-core
+    main-is:          Main.hs
+    other-modules:    Budget, Ipc
+    build-depends:    base >= 4.17 && < 5
+    default-language: Haskell2010
+    ghc-options:      -O2 -Wall -rtsopts -threaded

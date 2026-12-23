@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="har" fetch="https://src.har-os.org/" />
+  <default revision="refs/heads/har-1.0" remote="har" sync-j="8" />
+
+  <!-- Core Har OS platform services (C, Haskell, C#, JavaScript) -->
+  <project path="src/platform2/har_init" name="har/platform/har_init" groups="core,c" />
+  <project path="src/platform2/har_compositor" name="har/platform/har_compositor" groups="core,ui,c" />
+  <project path="src/platform2/har_memd" name="har/platform/har_memd" groups="core,memory,c" />
+  <project path="src/platform2/har_core" name="har/platform/har_core" groups="core,ipc,haskell" />
+  <project path="src/platform2/har_manager" name="har/platform/har_manager" groups="core,manager,csharp" />
+  <project path="src/platform2/har_shell" name="har/platform/har_shell" groups="ui,m3,javascript" />
+
+  <!-- Board overlays & ChromiumOS-style build tooling -->
+  <project path="src/overlays/overlay-har-amd64" name="har/overlays/har-amd64" groups="board" />
+  <project path="src/scripts" name="har/scripts" groups="build" />
+
+  <!-- Upstream Debian Bookworm base & Linux 6.12 LTS -->
+  <project path="src/third_party/debian-base" name="har/third_party/debian-base" groups="debian" />
+</manifest>
