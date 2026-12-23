@@ -5,10 +5,12 @@ Support Tier: Tier 2
 Board: har-lite-s390x
 Minimum RAM: 1024 MB (Recommended: 2048 MB)
 Base Resident RAM: ~118 MB (zram: 100%, KSM: off)
+Auto-Update Policy: Enabled (automatically installs 1 day / 86,400 s after outdated version detected)
+Built-in Creative Apps: None (excluded from Har Lite)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-lite-1.0-s390x.iso
-ISO Exact Size: 475136 bytes (464.0 KiB)
-ISO SHA-256: 14fc889a85818ccb7d79559649ce73bd2a6daf3c82f37eb4db12b13cac454ba7
+ISO Exact Size: 499712 bytes (488.0 KiB)
+ISO SHA-256: 737ff78a1208ec25f967cbeb02922392e8ebafb4f30cd0d544b3124e3fdba002
 Target Bootable Debian SquashFS: 143.2 MB / 160.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: LinuxONE & IBM Z mainframe guests

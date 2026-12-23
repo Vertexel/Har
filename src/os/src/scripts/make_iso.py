@@ -345,6 +345,7 @@ def build_variant(edition: dict, arch: dict, out_dir: Path, bin_dir: Path | None
     root = Node(name="", is_dir=True)
     add_dir_from_disk(root, Path("src/os"), "os")
 
+    builtin_apps = "" if ed_id == "har-lite" else "gdevelop-4 blender-2.33"
     # Board overlay profile inside ISO
     board_conf = "\n".join([
         f'BOARD_NAME="{board}"',
@@ -357,6 +358,9 @@ def build_variant(edition: dict, arch: dict, out_dir: Path, bin_dir: Path | None
         f'KSM_DEFAULT="{edition["ksm_default"]}"',
         f'TARGET_ISO_MB="{edition["ceiling_mb"]}"',
         f'TARGET_EST_MB="{target_mb}"',
+        'HAR_AUTO_UPDATE="enabled"',
+        'HAR_AUTO_UPDATE_GRACE_SECONDS="86400"',
+        f'BUILTIN_APPS="{builtin_apps}"',
         "",
     ])
     root.children.append(Node(name="BOARD.CONF", is_dir=False, data=board_conf.encode("utf-8")))
@@ -414,6 +418,8 @@ BOARD.CONF, INSTALL.md, and SHA256SUMS (plus compiled x86_64 C daemons on amd64)
         f"Board: {board}",
         f"Minimum RAM: {edition['min_ram_mb']} MB (Recommended: {edition['rec_ram_mb']} MB)",
         f"Base Resident RAM: ~{edition['os_resident_mb']} MB (zram: {edition['zram_percent']}%, KSM: {edition['ksm_default']})",
+        "Auto-Update Policy: Enabled (automatically installs 1 day / 86,400 s after outdated version detected)",
+        f"Built-in Creative Apps: {'None (excluded from Har Lite)' if ed_id == 'har-lite' else 'GDevelop 4 (15.4 MB) + Blender 2.33 (4.2 MB)'}",
         "Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image",
         f"ISO Filename: {iso_name}",
         f"ISO Exact Size: {iso_size} bytes ({iso_size / 1024:.1f} KiB)",

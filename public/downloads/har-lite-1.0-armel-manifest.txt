@@ -5,10 +5,12 @@ Support Tier: Lite
 Board: har-lite-armel
 Minimum RAM: 1024 MB (Recommended: 2048 MB)
 Base Resident RAM: ~118 MB (zram: 100%, KSM: off)
+Auto-Update Policy: Enabled (automatically installs 1 day / 86,400 s after outdated version detected)
+Built-in Creative Apps: None (excluded from Har Lite)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-lite-1.0-armel.iso
-ISO Exact Size: 475136 bytes (464.0 KiB)
-ISO SHA-256: 1e3b72bcf4a3145904edb97159b4e909eb959c46697940b59e0834faa11b4dbc
+ISO Exact Size: 499712 bytes (488.0 KiB)
+ISO SHA-256: d615118f784576ab158e0e6b7dec286d4ea76455ff396c5023aa0c0fd129567a
 Target Bootable Debian SquashFS: 128.6 MB / 160.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: ARMv5TE soft-float embedded boards

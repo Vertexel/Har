@@ -5,10 +5,12 @@ Support Tier: Tier 2
 Board: har-ppc64el
 Minimum RAM: 4096 MB (Recommended: 16384 MB)
 Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
+Auto-Update Policy: Enabled (automatically installs 1 day / 86,400 s after outdated version detected)
+Built-in Creative Apps: GDevelop 4 (15.4 MB) + Blender 2.33 (4.2 MB)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-1.0-ppc64el.iso
-ISO Exact Size: 475136 bytes (464.0 KiB)
-ISO SHA-256: 2e5e0f9cc523cdb019f2a53284217a1be5e281ecd7c599cf058e6820d9418844
+ISO Exact Size: 499712 bytes (488.0 KiB)
+ISO SHA-256: 52c2d6846d68f650a2b9d9b5b284163ec53ef7d9cd9e165dd4495848610cba89
 Target Bootable Debian SquashFS: 193.6 MB / 200.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: IBM POWER8/9/10 little-endian servers

@@ -24,15 +24,17 @@ liteCeilingMb = 160.0
 
 defaultPartitions :: [Partition]
 defaultPartitions =
-  [ Partition "Linux 6.12 LTS Kernel"            "C"          18.2
-  , Partition "Debian Bookworm Minimal Rootfs"   "Debian"     74.6
-  , Partition "Har Manager (Native AOT)"         "C#"         24.8
-  , Partition "Har Core IPC & Budget Verifier"   "Haskell"    16.4
-  , Partition "Init, Compositor & Memory Daemon" "C"          12.1
-  , Partition "Har Shell (M3 UI & Typography)"   "JavaScript" 14.5
-  , Partition "zram, KSM & CLI Diagnostics"      "C / Shell"  11.8
-  , Partition "UEFI, GRUB & initramfs"           "Boot"       18.4
-  , Partition "Firmware & TLS CA Store"          "Data"        7.6
+  [ Partition "Linux 6.12 LTS Kernel"                 "C"          16.8
+  , Partition "Debian Bookworm Minimal Rootfs"        "Debian"     66.6
+  , Partition "Har Manager (Native AOT)"              "C#"         21.4
+  , Partition "Har Core IPC & Budget Verifier"        "Haskell"    14.2
+  , Partition "Init, Compositor, Updater & Memd"      "C"          11.2
+  , Partition "Har Shell (M3 UI & Typography)"        "JavaScript" 12.6
+  , Partition "GDevelop 4 Built-in (zstd -19)"        "C++ / App"  15.4
+  , Partition "Blender 2.33 Built-in (Stripped)"      "C / App"     4.2
+  , Partition "zram, KSM & CLI Diagnostics"           "C / Shell"  10.8
+  , Partition "UEFI, GRUB & initramfs"                "Boot"       17.6
+  , Partition "Firmware & TLS CA Store"               "Data"        7.6
   ]
 
 -- Har Lite (1,024 MB minimum RAM) — exact sum: 148.6 MB <= 160.0 MB

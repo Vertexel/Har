@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Blender 2.33
+GenericName=3D Creation Suite
+Comment=Built-in classic 3D modeling, animation, and rendering suite (Har OS non-lite edition)
+Exec=/usr/bin/blender-2.33
+Icon=/usr/share/har/branding/har_logo.png
+Terminal=false
+Categories=Graphics;3DGraphics;
+X-Har-Edition=har-non-lite
+X-Har-SquashFS-MB=4.2

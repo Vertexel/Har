@@ -5,10 +5,12 @@ Support Tier: Tier 1
 Board: har-lite-amd64
 Minimum RAM: 1024 MB (Recommended: 2048 MB)
 Base Resident RAM: ~118 MB (zram: 100%, KSM: off)
+Auto-Update Policy: Enabled (automatically installs 1 day / 86,400 s after outdated version detected)
+Built-in Creative Apps: None (excluded from Har Lite)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-lite-1.0-amd64.iso
-ISO Exact Size: 532480 bytes (520.0 KiB)
-ISO SHA-256: 7aba2d2b7b63fa3140ed30180d37ffe4b00818a61e7e43575858423e2c9c810f
+ISO Exact Size: 573440 bytes (560.0 KiB)
+ISO SHA-256: 53e87b000fd5d9685a3a871c2a3b45ad3c7f776c964232376e3a0c1abe3a81eb
 Target Bootable Debian SquashFS: 148.6 MB / 160.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: Intel & AMD PCs, workstations, QEMU/VirtualBox

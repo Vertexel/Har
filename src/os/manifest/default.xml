@@ -7,12 +7,18 @@
   <project path="src/platform2/har_init" name="har/platform/har_init" groups="core,c" />
   <project path="src/platform2/har_compositor" name="har/platform/har_compositor" groups="core,ui,c" />
   <project path="src/platform2/har_memd" name="har/platform/har_memd" groups="core,memory,c" />
+  <project path="src/platform2/har_updater" name="har/platform/har_updater" groups="core,updates,c" />
   <project path="src/platform2/har_core" name="har/platform/har_core" groups="core,ipc,haskell" />
   <project path="src/platform2/har_manager" name="har/platform/har_manager" groups="core,manager,csharp" />
   <project path="src/platform2/har_shell" name="har/platform/har_shell" groups="ui,m3,javascript" />
 
+  <!-- Built-in creative & game dev apps (non-lite Har OS only) -->
+  <project path="src/third_party/gdevelop-4" name="har/third_party/gdevelop-4" groups="builtin,non-lite" />
+  <project path="src/third_party/blender-2.33" name="har/third_party/blender-2.33" groups="builtin,non-lite" />
+
   <!-- Board overlays & ChromiumOS-style build tooling -->
   <project path="src/overlays/overlay-har-amd64" name="har/overlays/har-amd64" groups="board" />
+  <project path="src/overlays/overlay-har-lite" name="har/overlays/har-lite" groups="board,lite" />
   <project path="src/scripts" name="har/scripts" groups="build" />
 
   <!-- Upstream Debian Bookworm base & Linux 6.12 LTS -->

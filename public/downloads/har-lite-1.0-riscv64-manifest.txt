@@ -5,10 +5,12 @@ Support Tier: Tier 2
 Board: har-lite-riscv64
 Minimum RAM: 1024 MB (Recommended: 2048 MB)
 Base Resident RAM: ~118 MB (zram: 100%, KSM: off)
+Auto-Update Policy: Enabled (automatically installs 1 day / 86,400 s after outdated version detected)
+Built-in Creative Apps: None (excluded from Har Lite)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-lite-1.0-riscv64.iso
-ISO Exact Size: 475136 bytes (464.0 KiB)
-ISO SHA-256: 11b367f32e9177cb5f7ecabc1147e5c78b6c8e9e62cd6ce5a495f92ad77350a5
+ISO Exact Size: 499712 bytes (488.0 KiB)
+ISO SHA-256: 920588b3729f9180ca54c95e47537f2270c606f373c3e9eef3131a09c9b660ea
 Target Bootable Debian SquashFS: 142.0 MB / 160.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: VisionFive 2, SiFive Unmatched, QEMU RISC-V

@@ -5,10 +5,12 @@ Support Tier: Tier 1
 Board: har-amd64
 Minimum RAM: 4096 MB (Recommended: 16384 MB)
 Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
+Auto-Update Policy: Enabled (automatically installs 1 day / 86,400 s after outdated version detected)
+Built-in Creative Apps: GDevelop 4 (15.4 MB) + Blender 2.33 (4.2 MB)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-1.0-amd64.iso
-ISO Exact Size: 532480 bytes (520.0 KiB)
-ISO SHA-256: 5f998d7817e772b3cc75b6fe2a633b8fb1ec0d5b8897b3ded022149c0f68bd96
+ISO Exact Size: 573440 bytes (560.0 KiB)
+ISO SHA-256: 5016fdeb6b8f0454ec4c8f0cc38be32d9b87278b3ac830cc6db39d4be8db9df8
 Target Bootable Debian SquashFS: 198.4 MB / 200.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: Intel & AMD PCs, workstations, QEMU/VirtualBox

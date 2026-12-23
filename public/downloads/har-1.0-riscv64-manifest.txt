@@ -5,10 +5,12 @@ Support Tier: Tier 2
 Board: har-riscv64
 Minimum RAM: 4096 MB (Recommended: 16384 MB)
 Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
+Auto-Update Policy: Enabled (automatically installs 1 day / 86,400 s after outdated version detected)
+Built-in Creative Apps: GDevelop 4 (15.4 MB) + Blender 2.33 (4.2 MB)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-1.0-riscv64.iso
-ISO Exact Size: 475136 bytes (464.0 KiB)
-ISO SHA-256: 1fc08c1e022b92ca12076fca964bf9f73b6138cc5c20e617e4e3a0e64b2c313b
+ISO Exact Size: 499712 bytes (488.0 KiB)
+ISO SHA-256: 4461cf99b650e96635b2a0c8b56af4c8b1e8d434aa7295ac30c545ee671b170c
 Target Bootable Debian SquashFS: 189.4 MB / 200.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: VisionFive 2, SiFive Unmatched, QEMU RISC-V

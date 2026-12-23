@@ -5,10 +5,12 @@ Support Tier: Tier 2
 Board: har-lite-armhf
 Minimum RAM: 1024 MB (Recommended: 2048 MB)
 Base Resident RAM: ~118 MB (zram: 100%, KSM: off)
+Auto-Update Policy: Enabled (automatically installs 1 day / 86,400 s after outdated version detected)
+Built-in Creative Apps: None (excluded from Har Lite)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-lite-1.0-armhf.iso
-ISO Exact Size: 475136 bytes (464.0 KiB)
-ISO SHA-256: dd17d97e72bed6e421efd6c543befaf139dbde6f464f44e94b41de5a5a7ccf3d
+ISO Exact Size: 499712 bytes (488.0 KiB)
+ISO SHA-256: 1bc5985f51b297943065a382e37a950c3ce49478fd615a7d3582a91af8a60ea2
 Target Bootable Debian SquashFS: 132.4 MB / 160.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: Raspberry Pi 2/3, ARMv7-A hard-float SBCs

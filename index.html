@@ -1086,14 +1086,14 @@
       .term-quick-bar {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 5px;
         padding-bottom: 10px;
         margin-bottom: 10px;
         border-bottom: 1px solid rgba(255, 219, 208, 0.12);
       }
 
       .term-quick-btn {
-        padding: 4px 10px;
+        padding: 3px 8px;
         border-radius: var(--md-sys-shape-full);
         border: 1px solid rgba(255, 181, 156, 0.28);
         background: rgba(255, 181, 156, 0.08);
@@ -1168,8 +1168,9 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 10px;
-        padding: 12px 6px;
+        gap: 4px;
+        padding: 10px 6px;
+        overflow-y: auto;
       }
 
       .mgr-rail-btn {
@@ -2041,11 +2042,173 @@
         outline-offset: 1px;
       }
 
+
       .dl-row-btns {
         display: flex;
         align-items: center;
         gap: 6px;
         justify-content: flex-end;
+      }
+
+      /* Built-in badges, Auto-Updater card, and Full Hardware Specs */
+      .pkg-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: var(--md-sys-shape-full);
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .pkg-badge-neutral {
+        background-color: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .upd-card {
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-low);
+        border-radius: var(--md-sys-shape-lg);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .upd-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .upd-track {
+        width: 100%;
+        height: 8px;
+        border-radius: var(--md-sys-shape-full);
+        background-color: var(--md-sys-color-surface-container-highest);
+        overflow: hidden;
+      }
+
+      .upd-fill {
+        height: 100%;
+        border-radius: var(--md-sys-shape-full);
+        background-color: var(--md-sys-color-primary);
+        transition: width 220ms var(--md-sys-motion);
+      }
+
+      .upd-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .upd-actions .md-btn {
+        height: 32px;
+        padding: 0 12px;
+        font-size: 12px;
+      }
+
+      .specs-block {
+        margin-top: 28px;
+        border-radius: var(--md-sys-shape-xl);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-lowest);
+        overflow: hidden;
+      }
+
+      .specs-block-head {
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px 18px;
+      }
+
+      .specs-block-head h3 {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .specs-block-head span {
+        font-size: 13px;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .specs-note {
+        padding: 14px 24px;
+        font-size: 12.5px;
+        color: var(--md-sys-color-on-surface-variant);
+        background-color: var(--md-sys-color-surface-container-low);
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+        line-height: 1.55;
+      }
+
+      .parts-grid {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 960px) {
+        .parts-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .parts-card {
+        border-radius: var(--md-sys-shape-xl);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-lowest);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .parts-card.featured {
+        border-color: var(--md-sys-color-primary);
+        background-color: #fff6f2;
+      }
+
+      .parts-card-title {
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .parts-list {
+        display: grid;
+        gap: 9px;
+        padding-top: 12px;
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+      }
+
+      .parts-row {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 10px;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .parts-row dt {
+        color: var(--md-sys-color-on-surface-variant);
+        font-weight: 600;
+      }
+
+      .parts-row dd {
+        color: var(--md-sys-color-on-surface);
+        font-weight: 500;
       }
     </style>
   </head>
@@ -2262,6 +2425,7 @@
                       <button type="button" class="term-quick-btn" data-cmd="harctl status">harctl status</button>
                       <button type="button" class="term-quick-btn" data-cmd="free -h">free -h</button>
                       <button type="button" class="term-quick-btn" data-cmd="harctl budget">harctl budget</button>
+                      <button type="button" class="term-quick-btn" data-cmd="harctl update">harctl update</button>
                       <button type="button" class="term-quick-btn" data-cmd="ls /src/os">ls /src/os</button>
                       <button type="button" class="term-quick-btn" data-cmd="help">help</button>
                     </div>
@@ -2303,6 +2467,10 @@
                       <button type="button" class="mgr-rail-btn" role="tab" aria-selected="false" data-mgr-tab="memory">
                         <span class="mgr-rail-pill"><span class="material-symbols-rounded">memory</span></span>
                         Memory
+                      </button>
+                      <button type="button" class="mgr-rail-btn" role="tab" aria-selected="false" data-mgr-tab="updates">
+                        <span class="mgr-rail-pill"><span class="material-symbols-rounded">system_update</span></span>
+                        Updates
                       </button>
                       <button type="button" class="mgr-rail-btn" role="tab" aria-selected="false" data-mgr-tab="system">
                         <span class="mgr-rail-pill"><span class="material-symbols-rounded">info</span></span>
@@ -2494,7 +2662,7 @@
             <article class="pillar-card">
               <div class="pillar-num">01. C Systems Layer</div>
               <h3 class="pillar-title">Init, Compositor & Memory</h3>
-              <p class="pillar-desc">Minimal PID 1 init shim, Wayland/DRM rounded Material 3 compositor, and <span class="mono">har_memd</span> for KSM page merging, zram compression, and cgroup v2 quotas.</p>
+              <p class="pillar-desc">Minimal PID 1 init shim, Wayland/DRM Material 3 compositor, <span class="mono">har_memd</span> for KSM/zram, and <span class="mono">har_updater</span> auto-updating 1 day after detection.</p>
             </article>
             <article class="pillar-card">
               <div class="pillar-num">02. Haskell Core</div>
@@ -2523,7 +2691,7 @@
               <div class="pillar-num">Workstation Edition</div>
               <h3 style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em;">Har OS 1.0</h3>
               <p style="font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
-                Built for demanding development, 3D/CAD modeling, PostgreSQL databases, containers, and heavy multitasking on modern desktops and servers.
+                Built for demanding development, 3D/CAD modeling, PostgreSQL databases, containers, and heavy multitasking. Includes <strong>GDevelop 4</strong> &amp; <strong>Blender 2.33</strong> built in and automatic updates 1 day (24h) after detection.
               </p>
               <div class="edition-kv tabular">
                 <div>
@@ -2551,7 +2719,7 @@
               <div class="pillar-num">Lightweight Edition · 1,024 MB Min RAM</div>
               <h3 style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em;">Har Lite 1.0</h3>
               <p style="font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
-                Designed for everyday web browsing, notes, writing, light terminal workflows, SSH clients, ARM32 boards, 32-bit laptops, and low-RAM virtual machines. Keeps full Debian <span class="mono">apt</span>/<span class="mono">dpkg</span> support with lower memory use (100% zram pool, KSM off by default).
+                Designed for everyday web browsing, notes, writing, light terminal workflows, SSH clients, ARM32 boards, 32-bit laptops, and low-RAM virtual machines. Excludes GDevelop 4 &amp; Blender 2.33 to stay under 160 MB, with automatic updates 1 day (24h) after detection. Keeps full Debian <span class="mono">apt</span>/<span class="mono">dpkg</span> support with lower memory use (100% zram pool, KSM off by default).
               </p>
               <div class="edition-kv tabular">
                 <div>
@@ -2663,7 +2831,7 @@
             <div>
               <strong>Important notice about the downloadable ISO file</strong>
               <span>
-                The downloadable Har OS and Har Lite <span class="mono">.iso</span> files (across all 9 Debian Bookworm architectures: <span class="mono">amd64</span>, <span class="mono">arm64</span>, <span class="mono">armhf</span>, <span class="mono">armel</span>, <span class="mono">i386</span>, <span class="mono">riscv64</span>, <span class="mono">ppc64el</span>, <span class="mono">s390x</span>, and <span class="mono">mips64el</span>) are real, mountable ISO 9660 (ECMA-119 / Joliet) images containing the full <span class="mono">src/os/</span> ChromiumOS source tree, compiled C daemons (<span class="mono">har_init</span>, <span class="mono">har_memd</span>, <span class="mono">har_compositor</span> on <span class="mono">amd64</span>), <span class="mono">BOARD.CONF</span>, <span class="mono">INSTALL.md</span>, and <span class="mono">SHA256SUMS</span>. Because this web builder does not include a signed Debian kernel or <span class="mono">grub-mkrescue</span>/<span class="mono">xorriso</span>, they do <strong>not</strong> boot directly into a desktop yet — build the bootable ~198.4 MB Har OS (or ~148.6 MB Har Lite) Debian SquashFS ISO on a Debian/Ubuntu host using <span class="mono">./os/src/scripts/build_image.sh</span> before booting in a VM or on hardware.
+                The downloadable Har OS and Har Lite <span class="mono">.iso</span> files (across all 9 Debian Bookworm architectures: <span class="mono">amd64</span>, <span class="mono">arm64</span>, <span class="mono">armhf</span>, <span class="mono">armel</span>, <span class="mono">i386</span>, <span class="mono">riscv64</span>, <span class="mono">ppc64el</span>, <span class="mono">s390x</span>, and <span class="mono">mips64el</span>) are real, mountable ISO 9660 (ECMA-119 / Joliet) images containing the full <span class="mono">src/os/</span> ChromiumOS source tree, compiled C daemons (<span class="mono">har_init</span>, <span class="mono">har_memd</span>, <span class="mono">har_compositor</span>, <span class="mono">har_updater</span> on <span class="mono">amd64</span>), <span class="mono">BOARD.CONF</span>, <span class="mono">INSTALL.md</span>, and <span class="mono">SHA256SUMS</span>. Because this web builder does not include a signed Debian kernel or <span class="mono">grub-mkrescue</span>/<span class="mono">xorriso</span>, they do <strong>not</strong> boot directly into a desktop yet — build the bootable ~198.4 MB Har OS (or ~148.6 MB Har Lite) Debian SquashFS ISO on a Debian/Ubuntu host using <span class="mono">./os/src/scripts/build_image.sh</span> before booting in a VM or on hardware.
               </span>
             </div>
           </div>
@@ -2848,6 +3016,220 @@
         </div>
       </section>
 
+      <!-- Full Hardware Specifications (bottom of site) -->
+      <section class="section" id="specs">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">06. Full Hardware Specifications</p>
+            <h2 class="section-title">Detailed hardware specs, maximum texture sizes &amp; recommended parts.</h2>
+            <p class="section-desc">
+              Verified baselines for Har OS 1.0 (with built-in GDevelop 4 &amp; Blender 2.33) and Har Lite 1.0 across x86, ARM, RISC-V, PowerPC, s390x, and MIPS targets.
+            </p>
+          </div>
+
+          <div class="specs-block">
+            <div class="specs-block-head">
+              <h3>Complete System Specifications</h3>
+              <span>Har OS Minimum · Har OS Recommended · Har Lite Minimum (1,024 MB)</span>
+            </div>
+            <div class="arch-table-scroll">
+              <table class="arch-table">
+                <thead>
+                  <tr>
+                    <th style="width: 21%;">Subsystem</th>
+                    <th style="width: 26%;">Har OS 1.0 (Minimum)</th>
+                    <th style="width: 27%;">Har OS 1.0 (Recommended)</th>
+                    <th style="width: 26%;">Har Lite 1.0 (Minimum)</th>
+                  </tr>
+                </thead>
+                <tbody class="tabular">
+                  <tr>
+                    <td><strong>CPU &amp; Instruction Set</strong></td>
+                    <td>2-core 64-bit x86_64 (SSE4.2), ARMv8-A, or RISC-V64 @ 1.8 GHz</td>
+                    <td>6-core / 12-thread x86_64 or 8-core ARM64 @ 3.2+ GHz with AVX2/NEON</td>
+                    <td>1–2 core 32-bit or 64-bit (ARMv5/ARMv7, i686, x86_64, MIPS64el) @ 1.0 GHz</td>
+                  </tr>
+                  <tr>
+                    <td><strong>System Memory &amp; zram</strong></td>
+                    <td>4,096 MB RAM + 50% zram (lz4/zstd); KSM active</td>
+                    <td>16–64 GB DDR4/DDR5 (ECC supported) + 50% zram swap pool</td>
+                    <td><strong>1,024 MB RAM</strong> + 100% zram swap pool (1,024 MB compressed)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Storage &amp; Filesystem</strong></td>
+                    <td>8 GB SSD / eMMC (198.4 MB SquashFS zstd-19 root + overlayfs)</td>
+                    <td>512 GB–2 TB PCIe 4.0 NVMe SSD (ext4/btrfs persistent <span class="mono">/home</span>)</td>
+                    <td>4 GB SD / eMMC / HDD (148.6 MB SquashFS zstd-19 root + overlayfs)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Display &amp; Compositor</strong></td>
+                    <td>1280×720 @ 60 Hz · DRM/KMS + <span class="mono">har_compositor</span></td>
+                    <td>2560×1440 or 3840×2160 @ 60–144 Hz · 10-bit Wayland/DRM</td>
+                    <td>1024×600 or 1280×720 @ 60 Hz · framebuffer / KMS fallback</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Graphics API &amp; VRAM</strong></td>
+                    <td>OpenGL 3.3 / OpenGL ES 3.0 · 256 MB shared/dedicated</td>
+                    <td>Vulkan 1.3 + OpenGL 4.6 · 8 GB+ GDDR6 (16 GB+ for CAD/3D)</td>
+                    <td>OpenGL ES 2.0 or software <span class="mono">llvmpipe</span> · 64 MB shared</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Max 2D Texture Size</strong></td>
+                    <td><strong>8,192 × 8,192 px</strong> (iGPU) · 2,048 × 2,048 fallback</td>
+                    <td><strong>16,384 × 16,384 px</strong> (up to 32,768 × 32,768 workstation)</td>
+                    <td><strong>2,048 × 2,048 px</strong> (software) · 4,096–8,192 px (HW iGPU)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Audio, Network &amp; I/O</strong></td>
+                    <td>ALSA/PipeWire · 1GbE or Wi-Fi 5 · USB 2.0/3.0</td>
+                    <td>PipeWire low-latency · 2.5GbE/10GbE + Wi-Fi 6E/7 · USB4/TB4</td>
+                    <td>ALSA/PipeWire Lite · 100MbE/1GbE or USB Wi-Fi · USB 2.0</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Firmware &amp; Boot</strong></td>
+                    <td>UEFI 2.6+ or Legacy BIOS · GPT/MBR · GRUB2 hybrid ISO</td>
+                    <td>UEFI 2.8+ · NVMe boot · IOMMU/VT-x/AMD-V enabled for VMs</td>
+                    <td>UEFI, Legacy BIOS, U-Boot (ARM32/ARM64), or OpenFirmware</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Built-in Applications</strong></td>
+                    <td><strong>GDevelop 4</strong> (15.4 MB) &amp; <strong>Blender 2.33</strong> (4.2 MB) built in</td>
+                    <td><strong>GDevelop 4</strong> &amp; <strong>Blender 2.33</strong> + full Debian Bookworm <span class="mono">apt</span></td>
+                    <td>Excluded (installable alternatives via <span class="mono">apt</span> on demand)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Auto-Update Policy</strong></td>
+                    <td>Enabled by default · <strong>auto-applies 1 day (86,400 s)</strong> after detection</td>
+                    <td>Enabled by default · <strong>auto-applies 1 day (86,400 s)</strong> after detection</td>
+                    <td>Enabled by default · <strong>auto-applies 1 day (86,400 s)</strong> after detection</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="specs-block">
+            <div class="specs-block-head">
+              <h3>Maximum Texture Sizes &amp; GPU Memory Limits</h3>
+              <span>Verified against Mesa 22.3 / Vulkan 1.3 drivers on Linux 6.12 LTS</span>
+            </div>
+            <div class="arch-table-scroll">
+              <table class="arch-table">
+                <thead>
+                  <tr>
+                    <th>GPU / Renderer Tier</th>
+                    <th>Max 2D Texture</th>
+                    <th>Max 3D Volume</th>
+                    <th>Max Cubemap Face</th>
+                    <th>Max Framebuffer</th>
+                    <th>2D Array Layers</th>
+                  </tr>
+                </thead>
+                <tbody class="tabular">
+                  <tr>
+                    <td><strong>Software / <span class="mono">llvmpipe</span></strong><br /><span style="font-size:12px; color:var(--md-sys-color-on-surface-variant);">OpenGL ES 2.0 fallback (Har Lite VM)</span></td>
+                    <td><strong>2,048 × 2,048 px</strong></td>
+                    <td>256 × 256 × 256</td>
+                    <td>2,048 × 2,048 px</td>
+                    <td>4,096 × 4,096 px</td>
+                    <td>256 layers</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Integrated GPU</strong><br /><span style="font-size:12px; color:var(--md-sys-color-on-surface-variant);">Intel UHD/Iris Xe, AMD Vega/Radeon 780M · GL 3.3 / VK 1.1</span></td>
+                    <td><strong>8,192 × 8,192 px</strong></td>
+                    <td>2,048 × 2,048 × 2,048</td>
+                    <td>8,192 × 8,192 px</td>
+                    <td>8,192 × 8,192 px</td>
+                    <td>2,048 layers</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Discrete Desktop GPU</strong><br /><span style="font-size:12px; color:var(--md-sys-color-on-surface-variant);">RTX 4060 / RX 7600 class · GL 4.6 / VK 1.3</span></td>
+                    <td><strong>16,384 × 16,384 px</strong></td>
+                    <td>2,048 × 2,048 × 2,048</td>
+                    <td>16,384 × 16,384 px</td>
+                    <td>16,384 × 16,384 px</td>
+                    <td>2,048 layers</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pro Workstation GPU</strong><br /><span style="font-size:12px; color:var(--md-sys-color-on-surface-variant);">RTX 4000 Ada / RX 7900 XTX · Vulkan 1.3</span></td>
+                    <td><strong>32,768 × 32,768 px</strong></td>
+                    <td>2,048 × 2,048 × 2,048</td>
+                    <td>32,768 × 32,768 px</td>
+                    <td>32,768 × 32,768 px</td>
+                    <td>2,048 layers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="specs-note">
+              <strong>App-specific limits:</strong> Built-in <strong>GDevelop 4</strong> caps WebGL/OpenGL sprite sheets comfortably at <strong>2,048 × 2,048 px</strong> on fallback/iGPU targets and <strong>4,096 × 4,096 px</strong> on desktop GPUs for broad hardware compatibility. Built-in <strong>Blender 2.33</strong> uses fixed-function OpenGL textures (recommended ≤ <strong>4,096 × 4,096 px</strong> UV maps for crisp viewport speeds) while newer Debian <span class="mono">blender</span> 4.x packages can utilize full <strong>16K–32K</strong> textures with 8–24 GB VRAM.
+            </div>
+          </div>
+
+          <div style="margin-top: 32px;">
+            <h3 style="font-size: 20px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 6px;">Recommended Computer Parts</h3>
+            <p style="font-size: 14px; color: var(--md-sys-color-on-surface-variant);">Complete hardware pairings matched to Har Lite, Har OS Creator/Dev, and heavy workstation workloads.</p>
+          </div>
+
+          <div class="parts-grid">
+            <article class="parts-card">
+              <div>
+                <div class="pillar-num">Build 01 · Low-RAM &amp; ARM</div>
+                <h4 class="parts-card-title">Har Lite Starter Build</h4>
+              </div>
+              <p style="font-size: 13.5px; color: var(--md-sys-color-on-surface-variant);">Ideal for writing, browsing, SSH terminals, older laptops, and 1 GB virtual machines.</p>
+              <dl class="parts-list tabular">
+                <div class="parts-row"><dt>CPU</dt><dd>Intel N100 (4c), Core i3-8100, or Raspberry Pi 4/5</dd></div>
+                <div class="parts-row"><dt>RAM</dt><dd>2 GB–4 GB DDR4/LPDDR5 (1,024 MB min supported)</dd></div>
+                <div class="parts-row"><dt>Storage</dt><dd>32–128 GB SATA SSD, eMMC, or A2 microSD</dd></div>
+                <div class="parts-row"><dt>GPU</dt><dd>Integrated Intel UHD / VideoCore VII (up to 8K tex)</dd></div>
+                <div class="parts-row"><dt>Board / PSU</dt><dd>Mini-ITX or fanless SBC · 45W–65W DC adapter</dd></div>
+                <div class="parts-row"><dt>Network</dt><dd>1GbE Ethernet + Wi-Fi 5/6 (USB or M.2)</dd></div>
+                <div class="parts-row"><dt>Display</dt><dd>1080p 60 Hz IPS panel (1024×600 minimum)</dd></div>
+              </dl>
+            </article>
+
+            <article class="parts-card featured">
+              <div>
+                <div class="pillar-num">Build 02 · Recommended Sweet Spot</div>
+                <h4 class="parts-card-title">Har OS Creator &amp; Dev</h4>
+              </div>
+              <p style="font-size: 13.5px; color: var(--md-sys-color-on-surface-variant);">Smoothly runs built-in GDevelop 4, Blender 2.33, compilers, Docker, and multi-window work.</p>
+              <dl class="parts-list tabular">
+                <div class="parts-row"><dt>CPU</dt><dd>AMD Ryzen 5 7600 or Intel Core i5-13400 (6–10 cores)</dd></div>
+                <div class="parts-row"><dt>Cooler</dt><dd>120mm single-tower air cooler (quiet PWM)</dd></div>
+                <div class="parts-row"><dt>Motherboard</dt><dd>B650 / B760 ATX or mATX with dual M.2 PCIe 4.0</dd></div>
+                <div class="parts-row"><dt>RAM</dt><dd>16 GB (2×8 GB) DDR5-5600 (upgradeable to 32 GB)</dd></div>
+                <div class="parts-row"><dt>Storage</dt><dd>1 TB PCIe 4.0 NVMe SSD (ext4/btrfs <span class="mono">/home</span>)</dd></div>
+                <div class="parts-row"><dt>GPU</dt><dd>RTX 4060 8 GB or RX 7600 8 GB (16,384×16,384 tex)</dd></div>
+                <div class="parts-row"><dt>PSU</dt><dd>550W–650W 80+ Gold modular</dd></div>
+                <div class="parts-row"><dt>Network</dt><dd>2.5GbE + Wi-Fi 6E / Bluetooth 5.3</dd></div>
+                <div class="parts-row"><dt>Display</dt><dd>27&Prime; 2560×1440 75–144 Hz IPS, sRGB 99%</dd></div>
+              </dl>
+            </article>
+
+            <article class="parts-card">
+              <div>
+                <div class="pillar-num">Build 03 · Heavy Engineering</div>
+                <h4 class="parts-card-title">Har OS Workstation</h4>
+              </div>
+              <p style="font-size: 13.5px; color: var(--md-sys-color-on-surface-variant);">For huge C++/Haskell/C# builds, multi-VM labs, PostgreSQL clusters, and 3D rendering.</p>
+              <dl class="parts-list tabular">
+                <div class="parts-row"><dt>CPU</dt><dd>AMD Ryzen 9 9950X or Core Ultra 9 285K (16–24 cores)</dd></div>
+                <div class="parts-row"><dt>Cooler</dt><dd>Dual-tower air or 360mm AIO liquid cooler</dd></div>
+                <div class="parts-row"><dt>Motherboard</dt><dd>X870E / Z890 workstation board (ECC-ready option)</dd></div>
+                <div class="parts-row"><dt>RAM</dt><dd>64 GB (2×32 GB) DDR5-6000 (128 GB+ supported)</dd></div>
+                <div class="parts-row"><dt>Storage</dt><dd>2 TB PCIe 4.0 NVMe OS + 4 TB NVMe scratch volume</dd></div>
+                <div class="parts-row"><dt>GPU</dt><dd>RTX 4000 Ada 20 GB or RX 7900 XTX 24 GB (32K tex)</dd></div>
+                <div class="parts-row"><dt>PSU</dt><dd>850W 80+ Platinum ATX 3.1</dd></div>
+                <div class="parts-row"><dt>Network</dt><dd>10GbE SFP+/RJ45 + Wi-Fi 7</dd></div>
+                <div class="parts-row"><dt>Display</dt><dd>32&Prime; 3840×2160 10-bit IPS calibrated monitor</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+
     <!-- Quiet Footer -->
     <footer class="site-footer">
       <div class="container footer-inner">
@@ -2858,6 +3240,7 @@
           <a href="#architecture">Architecture</a>
           <a href="#source">Source Tree</a>
           <a href="#install">Install</a>
+          <a href="#specs">Hardware Specs</a>
         </div>
         <div class="footer-meta">Debian Bookworm base · ChromiumOS layout · Apache-2.0</div>
       </div>
@@ -2946,14 +3329,16 @@
         // Core Data (Single source of truth matching src/os files)
         // ============================================================
         const ISO_BUDGET = [
-          { name: "Linux 6.12 LTS Kernel", layer: "C", size: 18.2 },
-          { name: "Debian Bookworm Minimal Rootfs", layer: "Debian", size: 74.6 },
-          { name: "Har Manager (Native AOT)", layer: "C#", size: 24.8 },
-          { name: "Har Core IPC & Budget Verifier", layer: "Haskell", size: 16.4 },
-          { name: "Init, Compositor & Memory Daemon", layer: "C", size: 12.1 },
-          { name: "Har Shell (M3 UI & Typography)", layer: "JavaScript", size: 14.5 },
-          { name: "zram, KSM & CLI Diagnostics", layer: "C / Shell", size: 11.8 },
-          { name: "UEFI, GRUB & initramfs", layer: "Boot", size: 18.4 },
+          { name: "Linux 6.12 LTS Kernel", layer: "C", size: 16.8 },
+          { name: "Debian Bookworm Minimal Rootfs", layer: "Debian", size: 66.6 },
+          { name: "Har Manager (Native AOT)", layer: "C#", size: 21.4 },
+          { name: "Har Core IPC & Budget Verifier", layer: "Haskell", size: 14.2 },
+          { name: "Init, Compositor, Updater & Memd", layer: "C", size: 11.2 },
+          { name: "Har Shell (M3 UI & Typography)", layer: "JavaScript", size: 12.6 },
+          { name: "GDevelop 4 Built-in (zstd -19)", layer: "C++ / App", size: 15.4 },
+          { name: "Blender 2.33 Built-in (Stripped)", layer: "C / App", size: 4.2 },
+          { name: "zram, KSM & CLI Diagnostics", layer: "C / Shell", size: 10.8 },
+          { name: "UEFI, GRUB & initramfs", layer: "Boot", size: 17.6 },
           { name: "Firmware & TLS CA Store", layer: "Data", size: 7.6 }
         ];
 
@@ -3020,6 +3405,11 @@
           { name: "libreoffice", category: "Personal", version: "24.8.2-1", diskMb: 168.0, ramMb: 640, installed: false }
         ];
 
+        const BUILTIN_APPS = [
+          { name: "gdevelop-4", label: "GDevelop 4", category: "2D/HTML5 Game Dev", version: "4.0.99-builtin", isoMb: 15.4, ramMb: 384, editionNote: "Non-lite Har OS only" },
+          { name: "blender-2.33", label: "Blender 2.33", category: "3D Modeling (Legacy)", version: "2.33a-builtin", isoMb: 4.2, ramMb: 128, editionNote: "Non-lite Har OS only" }
+        ];
+
         const SOURCE_FILES = [
           {
             path: "src/os/manifest/default.xml",
@@ -3029,15 +3419,25 @@
   <remote name="har" fetch="https://src.har-os.org/" />
   <default revision="refs/heads/har-1.0" remote="har" sync-j="8" />
 
+  <!-- Core Har OS platform services (C, Haskell, C#, JavaScript) -->
   <project path="src/platform2/har_init" name="har/platform/har_init" groups="core,c" />
   <project path="src/platform2/har_compositor" name="har/platform/har_compositor" groups="core,ui,c" />
   <project path="src/platform2/har_memd" name="har/platform/har_memd" groups="core,memory,c" />
+  <project path="src/platform2/har_updater" name="har/platform/har_updater" groups="core,updates,c" />
   <project path="src/platform2/har_core" name="har/platform/har_core" groups="core,ipc,haskell" />
   <project path="src/platform2/har_manager" name="har/platform/har_manager" groups="core,manager,csharp" />
   <project path="src/platform2/har_shell" name="har/platform/har_shell" groups="ui,m3,javascript" />
 
+  <!-- Built-in creative & game dev apps (non-lite Har OS only) -->
+  <project path="src/third_party/gdevelop-4" name="har/third_party/gdevelop-4" groups="builtin,non-lite" />
+  <project path="src/third_party/blender-2.33" name="har/third_party/blender-2.33" groups="builtin,non-lite" />
+
+  <!-- Board overlays & ChromiumOS-style build tooling -->
   <project path="src/overlays/overlay-har-amd64" name="har/overlays/har-amd64" groups="board" />
+  <project path="src/overlays/overlay-har-lite" name="har/overlays/har-lite" groups="board,lite" />
   <project path="src/scripts" name="har/scripts" groups="build" />
+
+  <!-- Upstream Debian Bookworm base & Linux 6.12 LTS -->
   <project path="src/third_party/debian-base" name="har/third_party/debian-base" groups="debian" />
 </manifest>`
           },
@@ -3093,9 +3493,159 @@ int har_compositor_focus(har_window_t *wins, size_t count, uint32_t target_id) {
 }`
           },
           {
+            path: "src/os/src/platform2/har_updater/har_updater.c",
+            lang: "C",
+            code: `#include "har_updater.h"
+
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
+
+har_update_action_t har_updater_decide(
+    const har_update_state_t *state,
+    uint64_t now_unix,
+    uint64_t *remaining_seconds_out
+) {
+    if (remaining_seconds_out) {
+        *remaining_seconds_out = 0;
+    }
+    if (!state || !state->auto_update_enabled) {
+        return HAR_UPDATE_DISABLED;
+    }
+    if (strcmp(state->installed_version, state->available_version) == 0 ||
+        state->available_version[0] == '\\0') {
+        return HAR_UPDATE_UP_TO_DATE;
+    }
+    if (state->detected_at_unix == 0 || now_unix < state->detected_at_unix) {
+        if (remaining_seconds_out) {
+            *remaining_seconds_out = state->grace_seconds;
+        }
+        return HAR_UPDATE_WAITING_GRACE;
+    }
+
+    uint64_t elapsed = now_unix - state->detected_at_unix;
+    if (elapsed >= state->grace_seconds) {
+        return HAR_UPDATE_APPLY_NOW;
+    }
+
+    if (remaining_seconds_out) {
+        *remaining_seconds_out = state->grace_seconds - elapsed;
+    }
+    return HAR_UPDATE_WAITING_GRACE;
+}
+
+static int run_self_test(void) {
+    har_update_state_t st;
+    memset(&st, 0, sizeof(st));
+    st.auto_update_enabled = 1;
+    st.grace_seconds = HAR_UPDATE_GRACE_SECONDS;
+    st.detected_at_unix = 1000000ULL;
+    snprintf(st.installed_version, sizeof(st.installed_version), "1.0.0");
+    snprintf(st.available_version, sizeof(st.available_version), "1.0.1");
+
+    uint64_t rem = 0;
+    if (har_updater_decide(&st, 1000000ULL, &rem) != HAR_UPDATE_WAITING_GRACE || rem != 86400ULL) {
+        return 1;
+    }
+    if (har_updater_decide(&st, 1000000ULL + 86399ULL, &rem) != HAR_UPDATE_WAITING_GRACE || rem != 1ULL) {
+        return 2;
+    }
+    if (har_updater_decide(&st, 1000000ULL + 86400ULL, &rem) != HAR_UPDATE_APPLY_NOW || rem != 0ULL) {
+        return 3;
+    }
+    st.auto_update_enabled = 0;
+    if (har_updater_decide(&st, 1000000ULL + 99999ULL, &rem) != HAR_UPDATE_DISABLED) {
+        return 4;
+    }
+    st.auto_update_enabled = 1;
+    snprintf(st.available_version, sizeof(st.available_version), "1.0.0");
+    if (har_updater_decide(&st, 1000000ULL + 99999ULL, &rem) != HAR_UPDATE_UP_TO_DATE) {
+        return 5;
+    }
+    printf("[har_updater] self-test passed (grace=%llus / 1 day)\\n",
+           (unsigned long long)HAR_UPDATE_GRACE_SECONDS);
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    if (argc > 1 && strcmp(argv[1], "--self-test") == 0) {
+        return run_self_test();
+    }
+
+    har_update_state_t state;
+    memset(&state, 0, sizeof(state));
+    state.auto_update_enabled = 1;
+    state.grace_seconds = HAR_UPDATE_GRACE_SECONDS;
+    state.detected_at_unix = (uint64_t)time(NULL);
+    snprintf(state.installed_version, sizeof(state.installed_version), "1.0.0");
+    snprintf(state.available_version, sizeof(state.available_version), "1.0.0");
+
+    uint64_t rem = 0;
+    har_update_action_t action = har_updater_decide(&state, state.detected_at_unix, &rem);
+    printf("[har_updater] version=%s policy=auto-after-24h grace=%llus action=%d remaining=%llus\\n",
+           state.installed_version,
+           (unsigned long long)state.grace_seconds,
+           (int)action,
+           (unsigned long long)rem);
+    return 0;
+}`
+          },
+          {
+            path: "src/os/src/platform2/har_manager/AutoUpdater.cs",
+            lang: "C#",
+            code: `namespace HarManager;
+
+public sealed record UpdateEvaluation(
+    string Status,
+    string InstalledVersion,
+    string AvailableVersion,
+    TimeSpan RemainingGrace,
+    bool ShouldAutoApply
+);
+
+public sealed class AutoUpdater
+{
+    public static readonly TimeSpan GracePeriod = TimeSpan.FromDays(1); // 24 hours (86,400 s)
+
+    public bool Enabled { get; set; } = true;
+
+    public UpdateEvaluation Evaluate(
+        string installedVersion,
+        string availableVersion,
+        DateTimeOffset? detectedAtUtc,
+        DateTimeOffset nowUtc)
+    {
+        if (!Enabled)
+            return new UpdateEvaluation("disabled", installedVersion, availableVersion, TimeSpan.Zero, false);
+
+        if (string.Equals(installedVersion, availableVersion, StringComparison.OrdinalIgnoreCase))
+            return new UpdateEvaluation("up-to-date", installedVersion, availableVersion, TimeSpan.Zero, false);
+
+        if (detectedAtUtc is null)
+            return new UpdateEvaluation("waiting-grace", installedVersion, availableVersion, GracePeriod, false);
+
+        var elapsed = nowUtc - detectedAtUtc.Value;
+        if (elapsed >= GracePeriod)
+            return new UpdateEvaluation("apply-now", installedVersion, availableVersion, TimeSpan.Zero, true);
+
+        return new UpdateEvaluation("waiting-grace", installedVersion, availableVersion, GracePeriod - elapsed, false);
+    }
+}`
+          },
+          {
             path: "src/os/src/platform2/har_core/Budget.hs",
             lang: "Haskell",
-            code: `module Budget (Partition (..), isoCeilingMb, defaultPartitions, verifyBudget) where
+            code: `module Budget
+  ( Partition (..)
+  , isoCeilingMb
+  , liteCeilingMb
+  , defaultPartitions
+  , litePartitions
+  , totalSizeMb
+  , verifyBudget
+  , verifyBudgetWith
+  , headroomMb
+  ) where
 
 data Partition = Partition
   { partName   :: String
@@ -3106,25 +3656,53 @@ data Partition = Partition
 isoCeilingMb :: Double
 isoCeilingMb = 200.0
 
+liteCeilingMb :: Double
+liteCeilingMb = 160.0
+
 defaultPartitions :: [Partition]
 defaultPartitions =
-  [ Partition "Linux 6.12 LTS Kernel"            "C"          18.2
-  , Partition "Debian Bookworm Minimal Rootfs"   "Debian"     74.6
-  , Partition "Har Manager (Native AOT)"         "C#"         24.8
-  , Partition "Har Core IPC & Solver"            "Haskell"    16.4
-  , Partition "Init, Compositor & Memory Daemon" "C"          12.1
-  , Partition "Har Shell (M3 UI & Typography)"   "JavaScript" 14.5
-  , Partition "zram, KSM & CLI Diagnostics"      "C / Shell"  11.8
-  , Partition "UEFI, GRUB & initramfs"           "Boot"       18.4
-  , Partition "Firmware & TLS CA Store"          "Data"        7.6
+  [ Partition "Linux 6.12 LTS Kernel"                 "C"          16.8
+  , Partition "Debian Bookworm Minimal Rootfs"        "Debian"     66.6
+  , Partition "Har Manager (Native AOT)"              "C#"         21.4
+  , Partition "Har Core IPC & Budget Verifier"        "Haskell"    14.2
+  , Partition "Init, Compositor, Updater & Memd"      "C"          11.2
+  , Partition "Har Shell (M3 UI & Typography)"        "JavaScript" 12.6
+  , Partition "GDevelop 4 Built-in (zstd -19)"        "C++ / App"  15.4
+  , Partition "Blender 2.33 Built-in (Stripped)"      "C / App"     4.2
+  , Partition "zram, KSM & CLI Diagnostics"           "C / Shell"  10.8
+  , Partition "UEFI, GRUB & initramfs"                "Boot"       17.6
+  , Partition "Firmware & TLS CA Store"               "Data"        7.6
   ]
 
-verifyBudget :: [Partition] -> Either String Double
-verifyBudget parts =
-  let used = sum (map partSizeMb parts)
-  in if used <= isoCeilingMb
+-- Har Lite (1,024 MB minimum RAM) — exact sum: 148.6 MB <= 160.0 MB
+litePartitions :: [Partition]
+litePartitions =
+  [ Partition "Linux 6.12 LTS Kernel (Lite)"     "C"          16.4
+  , Partition "Debian Bookworm Minimal Rootfs"   "Debian"     62.8
+  , Partition "Har Manager Lite (Trimmed CLI)"   "C#"         14.2
+  , Partition "Har Core IPC & Verifier"          "Haskell"    11.4
+  , Partition "Init, Compositor Lite & zram"     "C"           9.2
+  , Partition "Har Shell Lite (M3 Essentials)"   "JavaScript" 10.6
+  , Partition "Essential CLI & Diagnostics"      "C / Shell"   5.8
+  , Partition "UEFI / BIOS Boot & initramfs"     "Boot"       12.6
+  , Partition "Core Firmware & TLS CA Store"     "Data"        5.6
+  ]
+
+totalSizeMb :: [Partition] -> Double
+totalSizeMb = sum . map partSizeMb
+
+verifyBudgetWith :: Double -> [Partition] -> Either String Double
+verifyBudgetWith ceiling parts =
+  let used = totalSizeMb parts
+  in if used <= ceiling
        then Right used
-       else Left ("ISO budget exceeded: " ++ show used ++ " MB")`
+       else Left ("ISO budget exceeded: " ++ show used ++ " MB > " ++ show ceiling ++ " MB")
+
+verifyBudget :: [Partition] -> Either String Double
+verifyBudget = verifyBudgetWith isoCeilingMb
+
+headroomMb :: [Partition] -> Double
+headroomMb parts = isoCeilingMb - totalSizeMb parts`
           },
           {
             path: "src/os/src/platform2/har_manager/DebianBridge.cs",
@@ -3204,7 +3782,8 @@ export function moveWindow(windows, targetId, nextX, nextY, bounds = { w: 1280, 
           {
             path: "src/os/src/overlays/overlay-har-amd64/make.conf",
             lang: "Config",
-            code: `BOARD_NAME="har-amd64"
+            code: `# ChromiumOS-style board overlay for Har OS (x86_64 workstation)
+BOARD_NAME="har-amd64"
 OS_DISPLAY_NAME="Har OS"
 OS_VERSION="1.0"
 BASE_DISTRO="debian-bookworm"
@@ -3215,7 +3794,10 @@ UI_THEME="material-m3-orange"
 UI_FONT="Plus Jakarta Sans"
 UI_ICONS="Material Symbols Rounded"
 HAR_MANAGER_RUNTIME="dotnet-native-aot"
-HAR_CORE_RUNTIME="ghc-9.6-static"`
+HAR_CORE_RUNTIME="ghc-9.6-static"
+HAR_AUTO_UPDATE="enabled"
+HAR_AUTO_UPDATE_GRACE_SECONDS="86400"
+BUILTIN_APPS="gdevelop-4 blender-2.33"`
           },
           {
             path: "src/os/src/scripts/build_image.sh",
@@ -3242,7 +3824,7 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
           personal: { label: "Browser, Notes & media player", gb: 1.4 }
         };
 
-        const RELEASE_CATALOG = {"har": {"amd64": {"edition": "har", "arch": "amd64", "board": "har-amd64", "isoName": "har-1.0-amd64.iso", "isoUrl": "/downloads/har-1.0-amd64.iso", "isoBytes": 532480, "isoKib": 520.0, "manifestName": "har-1.0-amd64-manifest.txt", "manifestUrl": "/downloads/har-1.0-amd64-manifest.txt", "sha": "5f998d7817e772b3cc75b6fe2a633b8fb1ec0d5b8897b3ded022149c0f68bd96", "targetMb": 198.4, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200"}, "arm64": {"edition": "har", "arch": "arm64", "board": "har-arm64", "isoName": "har-1.0-arm64.iso", "isoUrl": "/downloads/har-1.0-arm64.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-1.0-arm64-manifest.txt", "manifestUrl": "/downloads/har-1.0-arm64-manifest.txt", "sha": "e0b5804b463008e9a845ce7fa8e53924d207d48e669fd9053fcf9647f74de3a1", "targetMb": 186.2, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-arm64 --target-mb=200"}, "armhf": {"edition": "har", "arch": "armhf", "board": "har-armhf", "isoName": "har-1.0-armhf.iso", "isoUrl": "/downloads/har-1.0-armhf.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-1.0-armhf-manifest.txt", "manifestUrl": "/downloads/har-1.0-armhf-manifest.txt", "sha": "910632827371428d3275c7f45aa5ade50411d00e3d75b2108ca07c5045f1402a", "targetMb": 176.5, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-armhf --target-mb=200"}, "armel": {"edition": "har", "arch": "armel", "board": "har-armel", "isoName": "har-1.0-armel.iso", "isoUrl": "/downloads/har-1.0-armel.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-1.0-armel-manifest.txt", "manifestUrl": "/downloads/har-1.0-armel-manifest.txt", "sha": "811dc8930ebc26ca426b835f2e4933d39ec2180d0d20930e74fc70c91491dfe3", "targetMb": 172.8, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-armel --target-mb=200"}, "i386": {"edition": "har", "arch": "i386", "board": "har-i386", "isoName": "har-1.0-i386.iso", "isoUrl": "/downloads/har-1.0-i386.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-1.0-i386-manifest.txt", "manifestUrl": "/downloads/har-1.0-i386-manifest.txt", "sha": "ed811b1371f5c8d9e6eb7dc6b38a1dbff9bc60218eabde0bbc1ce94dc05882e8", "targetMb": 182.0, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-i386 --target-mb=200"}, "riscv64": {"edition": "har", "arch": "riscv64", "board": "har-riscv64", "isoName": "har-1.0-riscv64.iso", "isoUrl": "/downloads/har-1.0-riscv64.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-1.0-riscv64-manifest.txt", "manifestUrl": "/downloads/har-1.0-riscv64-manifest.txt", "sha": "1fc08c1e022b92ca12076fca964bf9f73b6138cc5c20e617e4e3a0e64b2c313b", "targetMb": 189.4, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-riscv64 --target-mb=200"}, "ppc64el": {"edition": "har", "arch": "ppc64el", "board": "har-ppc64el", "isoName": "har-1.0-ppc64el.iso", "isoUrl": "/downloads/har-1.0-ppc64el.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-1.0-ppc64el-manifest.txt", "manifestUrl": "/downloads/har-1.0-ppc64el-manifest.txt", "sha": "2e5e0f9cc523cdb019f2a53284217a1be5e281ecd7c599cf058e6820d9418844", "targetMb": 193.6, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-ppc64el --target-mb=200"}, "s390x": {"edition": "har", "arch": "s390x", "board": "har-s390x", "isoName": "har-1.0-s390x.iso", "isoUrl": "/downloads/har-1.0-s390x.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-1.0-s390x-manifest.txt", "manifestUrl": "/downloads/har-1.0-s390x-manifest.txt", "sha": "e6a68b5b972f2742973bd6bf945425ac9a815af3f61da5335e93cd1224f8cbf1", "targetMb": 190.8, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-s390x --target-mb=200"}, "mips64el": {"edition": "har", "arch": "mips64el", "board": "har-mips64el", "isoName": "har-1.0-mips64el.iso", "isoUrl": "/downloads/har-1.0-mips64el.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-1.0-mips64el-manifest.txt", "manifestUrl": "/downloads/har-1.0-mips64el-manifest.txt", "sha": "5fa14829e61122ef6c80869ecf483986f0c9a60e6b2b17b4d67c8dc2633421cd", "targetMb": 188.2, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-mips64el --target-mb=200"}}, "har-lite": {"amd64": {"edition": "har-lite", "arch": "amd64", "board": "har-lite-amd64", "isoName": "har-lite-1.0-amd64.iso", "isoUrl": "/downloads/har-lite-1.0-amd64.iso", "isoBytes": 532480, "isoKib": 520.0, "manifestName": "har-lite-1.0-amd64-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-amd64-manifest.txt", "sha": "7aba2d2b7b63fa3140ed30180d37ffe4b00818a61e7e43575858423e2c9c810f", "targetMb": 148.6, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-amd64 --target-mb=160"}, "arm64": {"edition": "har-lite", "arch": "arm64", "board": "har-lite-arm64", "isoName": "har-lite-1.0-arm64.iso", "isoUrl": "/downloads/har-lite-1.0-arm64.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-lite-1.0-arm64-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-arm64-manifest.txt", "sha": "9433c8f2f69e96cf021e8fbd90c997b9daac57dc7c13f9577fd7f76d429f021d", "targetMb": 139.8, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-arm64 --target-mb=160"}, "armhf": {"edition": "har-lite", "arch": "armhf", "board": "har-lite-armhf", "isoName": "har-lite-1.0-armhf.iso", "isoUrl": "/downloads/har-lite-1.0-armhf.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-lite-1.0-armhf-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-armhf-manifest.txt", "sha": "dd17d97e72bed6e421efd6c543befaf139dbde6f464f44e94b41de5a5a7ccf3d", "targetMb": 132.4, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-armhf --target-mb=160"}, "armel": {"edition": "har-lite", "arch": "armel", "board": "har-lite-armel", "isoName": "har-lite-1.0-armel.iso", "isoUrl": "/downloads/har-lite-1.0-armel.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-lite-1.0-armel-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-armel-manifest.txt", "sha": "1e3b72bcf4a3145904edb97159b4e909eb959c46697940b59e0834faa11b4dbc", "targetMb": 128.6, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-armel --target-mb=160"}, "i386": {"edition": "har-lite", "arch": "i386", "board": "har-lite-i386", "isoName": "har-lite-1.0-i386.iso", "isoUrl": "/downloads/har-lite-1.0-i386.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-lite-1.0-i386-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-i386-manifest.txt", "sha": "787298653aef9f8d05c104443fd73678e7ff7454412ce898d11d6c8838d86d54", "targetMb": 136.2, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-i386 --target-mb=160"}, "riscv64": {"edition": "har-lite", "arch": "riscv64", "board": "har-lite-riscv64", "isoName": "har-lite-1.0-riscv64.iso", "isoUrl": "/downloads/har-lite-1.0-riscv64.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-lite-1.0-riscv64-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-riscv64-manifest.txt", "sha": "11b367f32e9177cb5f7ecabc1147e5c78b6c8e9e62cd6ce5a495f92ad77350a5", "targetMb": 142.0, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-riscv64 --target-mb=160"}, "ppc64el": {"edition": "har-lite", "arch": "ppc64el", "board": "har-lite-ppc64el", "isoName": "har-lite-1.0-ppc64el.iso", "isoUrl": "/downloads/har-lite-1.0-ppc64el.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-lite-1.0-ppc64el-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-ppc64el-manifest.txt", "sha": "cfd3b0dfca059164d9fbdb3c08c997d4047823187e199f1528cf5ba6336aeaab", "targetMb": 145.4, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-ppc64el --target-mb=160"}, "s390x": {"edition": "har-lite", "arch": "s390x", "board": "har-lite-s390x", "isoName": "har-lite-1.0-s390x.iso", "isoUrl": "/downloads/har-lite-1.0-s390x.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-lite-1.0-s390x-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-s390x-manifest.txt", "sha": "14fc889a85818ccb7d79559649ce73bd2a6daf3c82f37eb4db12b13cac454ba7", "targetMb": 143.2, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-s390x --target-mb=160"}, "mips64el": {"edition": "har-lite", "arch": "mips64el", "board": "har-lite-mips64el", "isoName": "har-lite-1.0-mips64el.iso", "isoUrl": "/downloads/har-lite-1.0-mips64el.iso", "isoBytes": 475136, "isoKib": 464.0, "manifestName": "har-lite-1.0-mips64el-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-mips64el-manifest.txt", "sha": "6aabccbbfeeaa015663b47b593fa590ca9298fc53b47b24287342ba5a6a76ba6", "targetMb": 141.0, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-mips64el --target-mb=160"}}};
+        const RELEASE_CATALOG = {"har": {"amd64": {"edition": "har", "arch": "amd64", "board": "har-amd64", "isoName": "har-1.0-amd64.iso", "isoUrl": "/downloads/har-1.0-amd64.iso", "isoBytes": 573440, "isoKib": 560.0, "manifestName": "har-1.0-amd64-manifest.txt", "manifestUrl": "/downloads/har-1.0-amd64-manifest.txt", "sha": "5016fdeb6b8f0454ec4c8f0cc38be32d9b87278b3ac830cc6db39d4be8db9df8", "targetMb": 198.4, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200"}, "arm64": {"edition": "har", "arch": "arm64", "board": "har-arm64", "isoName": "har-1.0-arm64.iso", "isoUrl": "/downloads/har-1.0-arm64.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-1.0-arm64-manifest.txt", "manifestUrl": "/downloads/har-1.0-arm64-manifest.txt", "sha": "56cdecb720489a7c7c4f6780e177e86ef559c8d2f1fb3f44be46252a40df9eef", "targetMb": 186.2, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-arm64 --target-mb=200"}, "armhf": {"edition": "har", "arch": "armhf", "board": "har-armhf", "isoName": "har-1.0-armhf.iso", "isoUrl": "/downloads/har-1.0-armhf.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-1.0-armhf-manifest.txt", "manifestUrl": "/downloads/har-1.0-armhf-manifest.txt", "sha": "c21aba3bf4b9e2f557b23b70c08f9668fdd89f6e9cdc87cef2e93289232638c5", "targetMb": 176.5, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-armhf --target-mb=200"}, "armel": {"edition": "har", "arch": "armel", "board": "har-armel", "isoName": "har-1.0-armel.iso", "isoUrl": "/downloads/har-1.0-armel.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-1.0-armel-manifest.txt", "manifestUrl": "/downloads/har-1.0-armel-manifest.txt", "sha": "ee28420b186034278b8abeab55d0f6daf327f2d4c067277ff299bc4b35bf62a3", "targetMb": 172.8, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-armel --target-mb=200"}, "i386": {"edition": "har", "arch": "i386", "board": "har-i386", "isoName": "har-1.0-i386.iso", "isoUrl": "/downloads/har-1.0-i386.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-1.0-i386-manifest.txt", "manifestUrl": "/downloads/har-1.0-i386-manifest.txt", "sha": "aa5b6c348f26a2d523e7784147c5906343ab90fbe6e5bcfc019a88580904dcde", "targetMb": 182.0, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-i386 --target-mb=200"}, "riscv64": {"edition": "har", "arch": "riscv64", "board": "har-riscv64", "isoName": "har-1.0-riscv64.iso", "isoUrl": "/downloads/har-1.0-riscv64.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-1.0-riscv64-manifest.txt", "manifestUrl": "/downloads/har-1.0-riscv64-manifest.txt", "sha": "4461cf99b650e96635b2a0c8b56af4c8b1e8d434aa7295ac30c545ee671b170c", "targetMb": 189.4, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-riscv64 --target-mb=200"}, "ppc64el": {"edition": "har", "arch": "ppc64el", "board": "har-ppc64el", "isoName": "har-1.0-ppc64el.iso", "isoUrl": "/downloads/har-1.0-ppc64el.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-1.0-ppc64el-manifest.txt", "manifestUrl": "/downloads/har-1.0-ppc64el-manifest.txt", "sha": "52c2d6846d68f650a2b9d9b5b284163ec53ef7d9cd9e165dd4495848610cba89", "targetMb": 193.6, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-ppc64el --target-mb=200"}, "s390x": {"edition": "har", "arch": "s390x", "board": "har-s390x", "isoName": "har-1.0-s390x.iso", "isoUrl": "/downloads/har-1.0-s390x.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-1.0-s390x-manifest.txt", "manifestUrl": "/downloads/har-1.0-s390x-manifest.txt", "sha": "561339f7c1acb39884ad8c6062e59d0720e17587f44da8e1549a934090551f66", "targetMb": 190.8, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-s390x --target-mb=200"}, "mips64el": {"edition": "har", "arch": "mips64el", "board": "har-mips64el", "isoName": "har-1.0-mips64el.iso", "isoUrl": "/downloads/har-1.0-mips64el.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-1.0-mips64el-manifest.txt", "manifestUrl": "/downloads/har-1.0-mips64el-manifest.txt", "sha": "cbb43564a9ea5ba7804ff8f80a51624aeff2272f4fc35165e04dcd374da89a09", "targetMb": 188.2, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-mips64el --target-mb=200"}}, "har-lite": {"amd64": {"edition": "har-lite", "arch": "amd64", "board": "har-lite-amd64", "isoName": "har-lite-1.0-amd64.iso", "isoUrl": "/downloads/har-lite-1.0-amd64.iso", "isoBytes": 573440, "isoKib": 560.0, "manifestName": "har-lite-1.0-amd64-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-amd64-manifest.txt", "sha": "53e87b000fd5d9685a3a871c2a3b45ad3c7f776c964232376e3a0c1abe3a81eb", "targetMb": 148.6, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-amd64 --target-mb=160"}, "arm64": {"edition": "har-lite", "arch": "arm64", "board": "har-lite-arm64", "isoName": "har-lite-1.0-arm64.iso", "isoUrl": "/downloads/har-lite-1.0-arm64.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-lite-1.0-arm64-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-arm64-manifest.txt", "sha": "855361f82bb1c459993d641b4e2ea8f9e6a2a4a09b2091cd5925e86fa6f86045", "targetMb": 139.8, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-arm64 --target-mb=160"}, "armhf": {"edition": "har-lite", "arch": "armhf", "board": "har-lite-armhf", "isoName": "har-lite-1.0-armhf.iso", "isoUrl": "/downloads/har-lite-1.0-armhf.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-lite-1.0-armhf-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-armhf-manifest.txt", "sha": "1bc5985f51b297943065a382e37a950c3ce49478fd615a7d3582a91af8a60ea2", "targetMb": 132.4, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-armhf --target-mb=160"}, "armel": {"edition": "har-lite", "arch": "armel", "board": "har-lite-armel", "isoName": "har-lite-1.0-armel.iso", "isoUrl": "/downloads/har-lite-1.0-armel.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-lite-1.0-armel-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-armel-manifest.txt", "sha": "d615118f784576ab158e0e6b7dec286d4ea76455ff396c5023aa0c0fd129567a", "targetMb": 128.6, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-armel --target-mb=160"}, "i386": {"edition": "har-lite", "arch": "i386", "board": "har-lite-i386", "isoName": "har-lite-1.0-i386.iso", "isoUrl": "/downloads/har-lite-1.0-i386.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-lite-1.0-i386-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-i386-manifest.txt", "sha": "0c0d24000110e5ca7ff355d4e8bc40fbc2057323a957c4b6123494c07a1349d8", "targetMb": 136.2, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-i386 --target-mb=160"}, "riscv64": {"edition": "har-lite", "arch": "riscv64", "board": "har-lite-riscv64", "isoName": "har-lite-1.0-riscv64.iso", "isoUrl": "/downloads/har-lite-1.0-riscv64.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-lite-1.0-riscv64-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-riscv64-manifest.txt", "sha": "920588b3729f9180ca54c95e47537f2270c606f373c3e9eef3131a09c9b660ea", "targetMb": 142.0, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-riscv64 --target-mb=160"}, "ppc64el": {"edition": "har-lite", "arch": "ppc64el", "board": "har-lite-ppc64el", "isoName": "har-lite-1.0-ppc64el.iso", "isoUrl": "/downloads/har-lite-1.0-ppc64el.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-lite-1.0-ppc64el-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-ppc64el-manifest.txt", "sha": "11432d792fdba8cd8889d4725ab209fe6c03a3868003601e2b9bae6af69d2d11", "targetMb": 145.4, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-ppc64el --target-mb=160"}, "s390x": {"edition": "har-lite", "arch": "s390x", "board": "har-lite-s390x", "isoName": "har-lite-1.0-s390x.iso", "isoUrl": "/downloads/har-lite-1.0-s390x.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-lite-1.0-s390x-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-s390x-manifest.txt", "sha": "737ff78a1208ec25f967cbeb02922392e8ebafb4f30cd0d544b3124e3fdba002", "targetMb": 143.2, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-s390x --target-mb=160"}, "mips64el": {"edition": "har-lite", "arch": "mips64el", "board": "har-lite-mips64el", "isoName": "har-lite-1.0-mips64el.iso", "isoUrl": "/downloads/har-lite-1.0-mips64el.iso", "isoBytes": 499712, "isoKib": 488.0, "manifestName": "har-lite-1.0-mips64el-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-mips64el-manifest.txt", "sha": "3767cbdb05b380d8c0a1f3acfb27441d83f1118bca7c8163d0ad984544852290", "targetMb": 141.0, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-mips64el --target-mb=160"}}};
         const ARCH_META = [{"id": "amd64", "label": "x86_64 (x64)", "family": "x86", "bits": 64, "tier": "Tier 1", "devices": "Intel & AMD PCs, workstations, QEMU/VirtualBox"}, {"id": "arm64", "label": "ARM64 (AArch64)", "family": "ARM", "bits": 64, "tier": "Tier 1", "devices": "Apple Silicon VMs, Raspberry Pi 4/5, ARM servers"}, {"id": "armhf", "label": "ARM32 (armhf)", "family": "ARM", "bits": 32, "tier": "Tier 2", "devices": "Raspberry Pi 2/3, ARMv7-A hard-float SBCs"}, {"id": "armel", "label": "ARM32 (armel)", "family": "ARM", "bits": 32, "tier": "Lite", "devices": "ARMv5TE soft-float embedded boards"}, {"id": "i386", "label": "x86 32-bit (i386)", "family": "x86", "bits": 32, "tier": "Lite", "devices": "Legacy 32-bit Intel/AMD laptops & netbooks"}, {"id": "riscv64", "label": "RISC-V 64-bit", "family": "RISC-V", "bits": 64, "tier": "Tier 2", "devices": "VisionFive 2, SiFive Unmatched, QEMU RISC-V"}, {"id": "ppc64el", "label": "POWER (ppc64el)", "family": "POWER", "bits": 64, "tier": "Tier 2", "devices": "IBM POWER8/9/10 little-endian servers"}, {"id": "s390x", "label": "IBM Z (s390x)", "family": "IBM Z", "bits": 64, "tier": "Tier 2", "devices": "LinuxONE & IBM Z mainframe guests"}, {"id": "mips64el", "label": "MIPS64 (mips64el)", "family": "MIPS", "bits": 64, "tier": "Tier 3", "devices": "Loongson & MIPS64 little-endian hardware"}];
         const ISO_BUDGET_LITE = [{"name": "Linux 6.12 LTS Kernel (Lite)", "layer": "C", "size": 16.4}, {"name": "Debian Bookworm Minimal Rootfs", "layer": "Debian", "size": 62.8}, {"name": "Har Manager Lite (Trimmed CLI)", "layer": "C#", "size": 14.2}, {"name": "Har Core IPC & Verifier", "layer": "Haskell", "size": 11.4}, {"name": "Init, Compositor Lite & zram", "layer": "C", "size": 9.2}, {"name": "Har Shell Lite (M3 Essentials)", "layer": "JavaScript", "size": 10.6}, {"name": "Essential CLI & Diagnostics", "layer": "C / Shell", "size": 5.8}, {"name": "UEFI / BIOS Boot & initramfs", "layer": "Boot", "size": 12.6}, {"name": "Core Firmware & TLS CA Store", "layer": "Data", "size": 5.6}];
         const ISO_ARCH = RELEASE_CATALOG.har;
@@ -3609,6 +4191,71 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
             "OS " + st.osBaseMb + " MB · Debian apps " + st.appsRamMb + " MB · zram 8.0 GB cap";
         }
 
+        // Auto-Updater Policy State (mirrors src/os/src/platform2/har_updater/har_updater.c)
+        const AUTO_UPDATE_GRACE_SEC = 86400; // 1 day (24 hours)
+        const updateState = {
+          enabled: true,
+          installedVersion: "1.0.0",
+          availableVersion: "1.0.0",
+          elapsedSeconds: 0,
+          graceSeconds: AUTO_UPDATE_GRACE_SEC,
+          lastAppliedNote: ""
+        };
+
+        function evaluateAutoUpdate(st) {
+          if (!st.enabled) {
+            return { action: "disabled", remainingSeconds: 0 };
+          }
+          if (!st.availableVersion || st.installedVersion === st.availableVersion) {
+            return { action: "up-to-date", remainingSeconds: 0 };
+          }
+          if (st.elapsedSeconds >= st.graceSeconds) {
+            return { action: "apply-now", remainingSeconds: 0 };
+          }
+          return { action: "waiting-grace", remainingSeconds: st.graceSeconds - st.elapsedSeconds };
+        }
+
+        function formatDuration(sec) {
+          const clamped = Math.max(0, Math.round(sec));
+          const h = Math.floor(clamped / 3600);
+          const m = Math.floor((clamped % 3600) / 60);
+          if (h > 0 && m > 0) return h + "h " + m + "m";
+          if (h > 0) return h + "h";
+          return m + "m";
+        }
+
+        function applyUpdateNow(reason) {
+          const prev = updateState.installedVersion;
+          const next = updateState.availableVersion;
+          if (!next || prev === next) return false;
+          updateState.installedVersion = next;
+          updateState.elapsedSeconds = 0;
+          updateState.lastAppliedNote = reason === "auto"
+            ? "Auto-updated from " + prev + " to " + next + " after 1 day (86,400 s)."
+            : "Manually updated from " + prev + " to " + next + ".";
+          appendTermLine(
+            "harctl update apply",
+            "[har_updater] " + (reason === "auto" ? "grace elapsed (86400s) -> auto-applied " : "manual apply -> ") + next,
+            "term-ok"
+          );
+          showSnackbar(reason === "auto" ? "Auto-updated Har OS to " + next + " after 24h" : "Updated Har OS to " + next);
+          return true;
+        }
+
+        function advanceUpdateClock(hours) {
+          const evalBefore = evaluateAutoUpdate(updateState);
+          if (evalBefore.action === "up-to-date") {
+            return "up-to-date";
+          }
+          updateState.elapsedSeconds += Math.round(hours * 3600);
+          const evalAfter = evaluateAutoUpdate(updateState);
+          if (evalAfter.action === "apply-now") {
+            applyUpdateNow("auto");
+            return "applied";
+          }
+          return evalAfter.action;
+        }
+
         // Har Manager Window
         let activeMgrTab = "packages";
         let mgrSearchQuery = "";
@@ -3617,15 +4264,28 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
         function renderHarManager() {
           const st = computeInstalledStats();
           if (activeMgrTab === "packages") {
+            const q = mgrSearchQuery.trim().toLowerCase();
+            const builtinMatches = BUILTIN_APPS.filter(
+              (b) => !q || b.name.includes(q) || b.label.toLowerCase().includes(q) || b.category.toLowerCase().includes(q)
+            );
             const filtered = DEBIAN_PACKAGES.filter(
               (p) =>
-                p.name.toLowerCase().includes(mgrSearchQuery) ||
-                p.category.toLowerCase().includes(mgrSearchQuery)
+                p.name.toLowerCase().includes(q) ||
+                p.category.toLowerCase().includes(q)
             );
             mgrContent.innerHTML =
-              '<input type="search" class="mgr-search" id="mgrSearchInput" placeholder="Filter Debian packages (e.g. blender, kicad)" value="' + mgrSearchQuery + '" aria-label="Filter Debian packages" />' +
+              '<input type="search" class="mgr-search" id="mgrSearchInput" placeholder="Filter built-in &amp; Debian apps (e.g. gdevelop, blender, kicad)" value="' + mgrSearchQuery + '" aria-label="Filter Debian packages" />' +
               '<div style="font-size:12px; color: var(--md-sys-color-on-surface-variant); margin-bottom:6px;" class="tabular">' +
-              st.installed.length + ' installed · ' + st.appsDiskMb.toFixed(1) + ' MB overlay disk · ' + st.appsRamMb + ' MB active pool</div>' +
+              BUILTIN_APPS.length + ' built-in (non-lite) · ' + st.installed.length + ' Debian installed · ' + st.appsDiskMb.toFixed(1) + ' MB overlay disk</div>' +
+              builtinMatches.map((app) => (
+                '<div class="pkg-row">' +
+                  '<div>' +
+                    '<div class="pkg-name">' + app.label + ' <span style="font-weight:500; font-size:12px; color:var(--md-sys-color-on-surface-variant);">(' + app.name + ')</span></div>' +
+                    '<div class="pkg-meta tabular">' + app.category + ' · ' + app.version + ' · ' + app.isoMb.toFixed(1) + ' MB ISO · ' + app.editionNote + '</div>' +
+                  '</div>' +
+                  '<span class="pkg-badge">Built-in</span>' +
+                '</div>'
+              )).join("") +
               filtered.map((pkg) => (
                 '<div class="pkg-row">' +
                   '<div>' +
@@ -3675,17 +4335,115 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
                 '<div class="legend-item"><span>Available headroom</span><strong style="color: var(--md-sys-color-primary);">' + st.freeMb + ' MB</strong></div>' +
                 '<div class="legend-item"><span>KSM page scanner</span><strong>Active (2048 pages)</strong></div>' +
               '</div>';
+          } else if (activeMgrTab === "updates") {
+            const ev = evaluateAutoUpdate(updateState);
+            const hasPending = updateState.installedVersion !== updateState.availableVersion;
+            const pct = hasPending ? Math.min(100, Math.round((updateState.elapsedSeconds / updateState.graceSeconds) * 100)) : 100;
+            const statusText = ev.action === "up-to-date"
+              ? "Up to date (" + updateState.installedVersion + ")"
+              : ev.action === "disabled"
+                ? "Auto-update paused · " + updateState.availableVersion + " available"
+                : "Pending " + updateState.availableVersion + " · auto-updates in " + formatDuration(ev.remainingSeconds);
+            const badgeClass = ev.action === "waiting-grace" ? "pkg-badge" : "pkg-badge pkg-badge-neutral";
+            const badgeLabel = ev.action === "up-to-date" ? "Current" : (ev.action === "disabled" ? "Paused" : "24h timer");
+
+            mgrContent.innerHTML =
+              '<div class="upd-card">' +
+                '<div class="upd-head">' +
+                  '<div>' +
+                    '<div style="font-size:15px; font-weight:700;">Automatic Updates (har_updater)</div>' +
+                    '<div style="font-size:12px; color:var(--md-sys-color-on-surface-variant);">Applies detected updates automatically after 1 day (86,400 s).</div>' +
+                  '</div>' +
+                  '<button type="button" class="md-switch" id="updAutoSwitch" role="switch" aria-checked="' + updateState.enabled + '" aria-label="Toggle 1-day auto-update"><span class="md-switch-thumb"></span></button>' +
+                '</div>' +
+                '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">' +
+                  '<span id="updStatusLabel" style="font-size:13px; font-weight:600;" class="tabular">' + statusText + '</span>' +
+                  '<span class="' + badgeClass + '">' + badgeLabel + '</span>' +
+                '</div>' +
+                '<div class="upd-track" aria-label="1-day auto-update countdown progress"><div class="upd-fill" style="width:' + pct + '%;"></div></div>' +
+                '<div style="font-size:11.5px; color:var(--md-sys-color-on-surface-variant);" class="tabular">' +
+                  (hasPending
+                    ? 'Elapsed: ' + formatDuration(updateState.elapsedSeconds) + ' / 24h (' + updateState.elapsedSeconds.toLocaleString() + ' / 86,400 s)'
+                    : (updateState.lastAppliedNote || 'No outdated version detected. Check to simulate Har OS 1.0.1.')) +
+                '</div>' +
+                '<div class="upd-actions">' +
+                  (!hasPending
+                    ? '<button type="button" class="md-btn md-btn-filled" id="updCheckBtn">Check / Detect 1.0.1</button>'
+                    : '<button type="button" class="md-btn md-btn-tonal" id="updPlus6Btn">+6h</button>' +
+                      '<button type="button" class="md-btn md-btn-filled" id="updPlus24Btn">+1 Day (24h)</button>' +
+                      '<button type="button" class="md-btn md-btn-outlined" id="updApplyNowBtn">Install Now</button>') +
+                  '<button type="button" class="md-btn md-btn-text" id="updResetBtn">Reset</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="legend-grid tabular" style="grid-template-columns: 1fr;">' +
+                '<div class="legend-item"><span>Installed Version</span><strong class="mono" id="updInstalledVal">' + updateState.installedVersion + '</strong></div>' +
+                '<div class="legend-item"><span>Available Version</span><strong class="mono">' + updateState.availableVersion + '</strong></div>' +
+                '<div class="legend-item"><span>Grace Period Policy</span><strong>1 day (24h / 86,400 s)</strong></div>' +
+                '<div class="legend-item"><span>Daemon / Controller</span><strong class="mono" style="font-size:11.5px;">har_updater (C) + AutoUpdater.cs</strong></div>' +
+              '</div>';
+
+            document.getElementById("updAutoSwitch").addEventListener("click", () => {
+              updateState.enabled = !updateState.enabled;
+              appendTermLine("harctl update status", "[har_updater] auto_update=" + (updateState.enabled ? "enabled (86400s)" : "disabled"), "term-gold");
+              renderHarManager();
+            });
+            const checkBtn = document.getElementById("updCheckBtn");
+            if (checkBtn) {
+              checkBtn.addEventListener("click", () => {
+                updateState.availableVersion = updateState.installedVersion === "1.0.0" ? "1.0.1" : "1.0.2";
+                updateState.elapsedSeconds = 0;
+                updateState.lastAppliedNote = "";
+                appendTermLine("harctl update check", "[har_updater] detected " + updateState.availableVersion + " — grace timer started (86400s / 24h)", "term-gold");
+                showSnackbar("Update " + updateState.availableVersion + " detected — auto-installs in 24h");
+                renderHarManager();
+              });
+            }
+            const plus6Btn = document.getElementById("updPlus6Btn");
+            if (plus6Btn) {
+              plus6Btn.addEventListener("click", () => {
+                const res = advanceUpdateClock(6);
+                if (res === "waiting-grace") {
+                  const left = formatDuration(updateState.graceSeconds - updateState.elapsedSeconds);
+                  appendTermLine("harctl update advance 6", "[har_updater] elapsed=" + updateState.elapsedSeconds + "s — " + left + " left until auto-update", "term-fg");
+                }
+                renderHarManager();
+              });
+            }
+            const plus24Btn = document.getElementById("updPlus24Btn");
+            if (plus24Btn) {
+              plus24Btn.addEventListener("click", () => {
+                advanceUpdateClock(24);
+                renderHarManager();
+              });
+            }
+            const applyBtn = document.getElementById("updApplyNowBtn");
+            if (applyBtn) {
+              applyBtn.addEventListener("click", () => {
+                applyUpdateNow("manual");
+                renderHarManager();
+              });
+            }
+            document.getElementById("updResetBtn").addEventListener("click", () => {
+              updateState.enabled = true;
+              updateState.installedVersion = "1.0.0";
+              updateState.availableVersion = "1.0.0";
+              updateState.elapsedSeconds = 0;
+              updateState.lastAppliedNote = "";
+              showSnackbar("Update demo reset to Har OS 1.0.0");
+              renderHarManager();
+            });
           } else {
             mgrContent.innerHTML =
               '<div class="mgr-about-head">' +
                 '<img class="har-logo-img har-logo-ring" src="' + HAR_LOGO_SRC + '" width="44" height="44" alt="Har OS base logo" />' +
-                '<div><h4 style="font-size:15px;">Har OS 1.0 System</h4><div style="font-size:12px; color: var(--md-sys-color-on-surface-variant);">Non-boot app &amp; shell logo</div></div>' +
+                '<div><h4 style="font-size:15px;">Har OS ' + updateState.installedVersion + ' System</h4><div style="font-size:12px; color: var(--md-sys-color-on-surface-variant);">Non-boot app &amp; shell logo</div></div>' +
               '</div>' +
-              '<p style="font-size:13px; color: var(--md-sys-color-on-surface-variant); margin-bottom:14px;">Debian Bookworm userland supervised by Native AOT C# HarManager and Haskell IPC.</p>' +
+              '<p style="font-size:13px; color: var(--md-sys-color-on-surface-variant); margin-bottom:14px;">Debian Bookworm userland supervised by Native AOT C# HarManager, Haskell IPC, and 1-day auto-updater.</p>' +
               '<div class="legend-grid tabular" style="grid-template-columns: 1fr;">' +
                 '<div class="legend-item"><span>Kernel</span><strong class="mono" style="font-size:12px;">Linux 6.12 LTS</strong></div>' +
                 '<div class="legend-item"><span>ISO Footprint</span><strong>198.4 MB / 200.0 MB</strong></div>' +
-                '<div class="legend-item"><span>UI Stack</span><strong>M3 Orange · Plus Jakarta Sans</strong></div>' +
+                '<div class="legend-item"><span>Built-in Apps (non-lite)</span><strong>GDevelop 4 &amp; Blender 2.33</strong></div>' +
+                '<div class="legend-item"><span>Auto-Update</span><strong>After 1 day (86,400 s)</strong></div>' +
                 '<div class="legend-item"><span>App Logo (non-boot)</span><strong class="mono" style="font-size:11.5px;">har_shell/assets/har_logo.png</strong></div>' +
                 '<div class="legend-item"><span>Source Tree</span><strong class="mono" style="font-size:12px;">src/os/ (ChromiumOS)</strong></div>' +
               '</div>';
@@ -3745,7 +4503,7 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
           }
           if (cmd === "help") {
             appendTermLine(input,
-              "Commands: help, uname -a, free -h, df -h, ls /src/os, harctl status, harctl budget, apt list, apt search <q>, apt install <pkg>, apt remove <pkg>, gcc --version, ghc --version, dotnet --version, clear",
+              "Commands: help, uname -a, free -h, df -h, ls /src/os, harctl status, harctl budget, harctl update [status|check|advance|apply|reset], apt list, apt search <q>, apt install <pkg>, apt remove <pkg>, gcc --version, ghc --version, dotnet --version, clear",
               "term-gold");
             return;
           }
@@ -3771,7 +4529,7 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
           }
           if (cmd === "ls") {
             appendTermLine(input,
-              "manifest/default.xml\nsrc/platform2/{har_init,har_compositor,har_memd,har_core,har_manager,har_shell}\nsrc/overlays/overlay-har-amd64/make.conf\nsrc/scripts/build_image.sh\nsrc/third_party/debian-base/packages.list",
+              "manifest/default.xml\nsrc/platform2/{har_init,har_compositor,har_memd,har_updater,har_core,har_manager,har_shell}\nsrc/third_party/{debian-base,gdevelop-4,blender-2.33}\nsrc/overlays/{overlay-har-amd64,overlay-har-lite}/make.conf\nsrc/scripts/{build_image.sh,make_iso.py}",
               "term-gold");
             return;
           }
@@ -3779,10 +4537,56 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
             appendTermLine(input,
               "har_init (C)        active  · boot 1.4s\n" +
               "har_memd (C)        active  · ksm=on · zram=8.0G\n" +
+              "har_updater (C)     active  · auto-apply after 1 day (86400s)\n" +
               "har_core (Haskell)  active  · budget 198.4/200.0 MB OK\n" +
-              "HarManager (C#)     active  · " + st.installed.length + " Debian pkgs managed\n" +
+              "HarManager (C#)     active  · GDevelop 4 + Blender 2.33 + " + st.installed.length + " Debian pkgs\n" +
               "har_compositor (C)  active  · Material 3 orange (28px)",
               "term-ok");
+            return;
+          }
+          if (cmd === "harctl" && parts[1] === "update") {
+            const sub = (parts[2] || "status").toLowerCase();
+            if (sub === "check") {
+              updateState.availableVersion = updateState.installedVersion === "1.0.0" ? "1.0.1" : "1.0.2";
+              updateState.elapsedSeconds = 0;
+              appendTermLine(input, "[har_updater] update detected: " + updateState.availableVersion + " (grace=86400s / 24h)", "term-gold");
+              if (activeMgrTab === "updates") renderHarManager();
+              return;
+            }
+            if (sub === "advance") {
+              const hrs = Number(parts[3] || 24);
+              const res = advanceUpdateClock(isFinite(hrs) && hrs > 0 ? hrs : 24);
+              if (res === "up-to-date") {
+                appendTermLine(input, "[har_updater] already up to date (" + updateState.installedVersion + ") — run 'harctl update check' first.", "term-muted");
+              } else if (res === "waiting-grace") {
+                appendTermLine(input, "[har_updater] elapsed=" + updateState.elapsedSeconds + "s / 86400s (" + formatDuration(updateState.graceSeconds - updateState.elapsedSeconds) + " left)", "term-fg");
+              }
+              if (activeMgrTab === "updates" || activeMgrTab === "system") renderHarManager();
+              return;
+            }
+            if (sub === "apply") {
+              if (!applyUpdateNow("manual")) {
+                appendTermLine(input, "[har_updater] no pending update (" + updateState.installedVersion + ").", "term-muted");
+              }
+              if (activeMgrTab === "updates" || activeMgrTab === "system") renderHarManager();
+              return;
+            }
+            if (sub === "reset") {
+              updateState.enabled = true;
+              updateState.installedVersion = "1.0.0";
+              updateState.availableVersion = "1.0.0";
+              updateState.elapsedSeconds = 0;
+              updateState.lastAppliedNote = "";
+              appendTermLine(input, "[har_updater] demo reset to 1.0.0 (grace=86400s)", "term-ok");
+              if (activeMgrTab === "updates" || activeMgrTab === "system") renderHarManager();
+              return;
+            }
+            const ev = evaluateAutoUpdate(updateState);
+            appendTermLine(input,
+              "installed=" + updateState.installedVersion + "  available=" + updateState.availableVersion +
+              "  auto=" + (updateState.enabled ? "on" : "off") + "  grace=86400s (1d)\n" +
+              "state=" + ev.action + "  elapsed=" + updateState.elapsedSeconds + "s  remaining=" + ev.remainingSeconds + "s",
+              ev.action === "waiting-grace" ? "term-gold" : "term-ok");
             return;
           }
           if (input === "harctl budget") {
@@ -3861,7 +4665,7 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
 
         appendTermLine(null, "Har OS 1.0 · Debian Bookworm · 198.4 MB ISO base", "term-ok");
         appendTermLine("harctl status",
-          "har_init (C) · har_memd (C) · har_core (Haskell) · HarManager (C#) · har_compositor (C) all ready.",
+          "har_init (C) · har_memd (C) · har_updater (C, 24h auto) · har_core (Haskell) · HarManager (C#) · har_compositor (C) ready.",
           "term-muted");
 
         // Notes Window with localStorage

@@ -14,14 +14,16 @@ It follows the **ChromiumOS** workspace layout (`manifest/`, `src/platform2/`, `
 
 | Component | Language / Base | Compressed Size |
 |---|---|---:|
-| Linux 6.12 LTS kernel (stripped workstation profile) | C | 18.2 MB |
-| Debian Bookworm minimal rootfs (glibc, apt, coreutils) | Debian | 74.6 MB |
-| Har Manager (Native AOT daemon & CLI) | C# (.NET 9 AOT) | 24.8 MB |
-| Har Core (IPC broker & budget verifier) | Haskell (GHC) | 16.4 MB |
-| Har Init, Compositor & Memory Daemon | C (musl/glibc) | 12.1 MB |
-| Har Shell (M3 window UI, Plus Jakarta Sans, Symbols) | JavaScript / HTML | 14.5 MB |
-| zram / KSM / container & CLI diagnostics | C / Shell | 11.8 MB |
-| UEFI bootloader, GRUB & initramfs | Boot | 18.4 MB |
+| Linux 6.12 LTS kernel (stripped workstation profile) | C | 16.8 MB |
+| Debian Bookworm minimal rootfs (glibc, apt, coreutils) | Debian | 66.6 MB |
+| Har Manager (Native AOT daemon & CLI) | C# (.NET 9 AOT) | 21.4 MB |
+| Har Core (IPC broker & budget verifier) | Haskell (GHC) | 14.2 MB |
+| Har Init, Compositor, Updater & Memory Daemon | C (musl/glibc) | 11.2 MB |
+| Har Shell (M3 window UI, Plus Jakarta Sans, Symbols) | JavaScript / HTML | 12.6 MB |
+| GDevelop 4 built-in (non-lite only, zstd -19) | C++ / App | 15.4 MB |
+| Blender 2.33 built-in (non-lite only, stripped) | C / App | 4.2 MB |
+| zram / KSM / container & CLI diagnostics | C / Shell | 10.8 MB |
+| UEFI bootloader, GRUB & initramfs | Boot | 17.6 MB |
 | Essential firmware & TLS CA store | Data | 7.6 MB |
 | **Total ISO** | | **198.4 MB** |
 
@@ -31,6 +33,16 @@ It follows the **ChromiumOS** workspace layout (`manifest/`, `src/platform2/`, `
 ./src/scripts/build_packages.sh --board=har-amd64
 ./src/scripts/build_image.sh --board=har-amd64 --target-mb=200
 ```
+
+## Auto-Update (24-Hour Grace Period)
+
+- `src/platform2/har_updater/har_updater.c` and `src/platform2/har_manager/AutoUpdater.cs` detect outdated versions and automatically apply verified updates after **1 day (86,400 seconds)** unless manually applied sooner or disabled.
+
+## Built-in Apps (Non-Lite Har OS Only)
+
+- **GDevelop 4** (`15.4 MB` compressed) — 2D/HTML5/native game creator.
+- **Blender 2.33** (`4.2 MB` stripped) — classic 3D modeling, animation, and rendering suite.
+- Both are excluded from **Har Lite** (`1,024 MB` min RAM, `148.6 MB` target ISO).
 
 ## Branding (Non-Boot Only)
 

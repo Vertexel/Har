@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=GDevelop 4
+GenericName=2D Game Engine
+Comment=Built-in visual 2D/HTML5/native game creator (Har OS non-lite edition)
+Exec=/usr/bin/gdevelop4
+Icon=/usr/share/har/branding/har_logo.png
+Terminal=false
+Categories=Development;Game;IDE;
+X-Har-Edition=har-non-lite
+X-Har-SquashFS-MB=15.4

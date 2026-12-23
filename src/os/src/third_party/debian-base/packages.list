@@ -11,7 +11,11 @@ bubblewrap
 wayland-libs
 har-init
 har-memd
+har-updater
 har-compositor
 har-core
 har-manager-aot
 har-shell-m3
+# Built into non-lite Har OS only (excluded from Har Lite)
+gdevelop-4-builtin
+blender-2.33-builtin

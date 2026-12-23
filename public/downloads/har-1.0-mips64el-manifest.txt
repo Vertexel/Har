@@ -5,10 +5,12 @@ Support Tier: Tier 3
 Board: har-mips64el
 Minimum RAM: 4096 MB (Recommended: 16384 MB)
 Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
+Auto-Update Policy: Enabled (automatically installs 1 day / 86,400 s after outdated version detected)
+Built-in Creative Apps: GDevelop 4 (15.4 MB) + Blender 2.33 (4.2 MB)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-1.0-mips64el.iso
-ISO Exact Size: 475136 bytes (464.0 KiB)
-ISO SHA-256: 5fa14829e61122ef6c80869ecf483986f0c9a60e6b2b17b4d67c8dc2633421cd
+ISO Exact Size: 499712 bytes (488.0 KiB)
+ISO SHA-256: cbb43564a9ea5ba7804ff8f80a51624aeff2272f4fc35165e04dcd374da89a09
 Target Bootable Debian SquashFS: 188.2 MB / 200.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
 Target Hardware: Loongson & MIPS64 little-endian hardware
