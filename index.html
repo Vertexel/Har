@@ -1719,6 +1719,176 @@
         transform: translateX(-50%) translateY(0);
         pointer-events: auto;
       }
+
+      /* ============================================================
+         Installation Guide & M3 Warning Callouts
+         ============================================================ */
+      .md-callout {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 20px;
+        border-radius: var(--md-sys-shape-lg);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .md-callout-warn {
+        background-color: #ffede7;
+        border-color: #d9a18e;
+        color: #4f1804;
+      }
+
+      .md-callout-danger {
+        background-color: #fdecea;
+        border-color: #d89b94;
+        color: #5c1310;
+      }
+
+      .md-callout-info {
+        background-color: var(--md-sys-color-surface-container-low);
+        border-color: var(--md-sys-color-outline-variant);
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .md-callout .material-symbols-rounded {
+        margin-top: 2px;
+        font-size: 22px;
+      }
+
+      .md-callout-warn .material-symbols-rounded {
+        color: #a83900;
+      }
+
+      .md-callout-danger .material-symbols-rounded {
+        color: #b3261e;
+      }
+
+      .md-callout > div > strong {
+        display: block;
+        margin-bottom: 4px;
+        font-weight: 700;
+      }
+
+      .install-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 24px 0 22px;
+      }
+
+      .install-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 960px) {
+        .install-grid {
+          grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+          gap: 28px;
+        }
+      }
+
+      .install-panel {
+        display: none;
+      }
+
+      .install-panel.active {
+        display: block;
+      }
+
+      .step-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .step-item {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+      }
+
+      .step-num {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13.5px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .step-title {
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--md-sys-color-on-surface);
+        margin-bottom: 4px;
+      }
+
+      .step-desc {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .cmd-block {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px 10px 14px;
+        border-radius: var(--md-sys-shape-md);
+        background-color: var(--md-sys-color-term-bg);
+        color: var(--md-sys-color-term-fg);
+        font-family: var(--md-sys-mono);
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-x: auto;
+      }
+
+      .cmd-block code {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .warning-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .dl-action-strip {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .dialog-dl-meta {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: var(--md-sys-shape-md);
+        background-color: var(--md-sys-color-surface-container-low);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        font-size: 12.5px;
+        color: var(--md-sys-color-on-surface-variant);
+        line-height: 1.5;
+      }
     </style>
   </head>
   <body>
@@ -1732,6 +1902,7 @@
           <a href="#desktop">Live Desktop</a>
           <a href="#architecture">Architecture</a>
           <a href="#source">Source Tree</a>
+          <a href="#install">Install</a>
         </nav>
 
         <div class="top-actions">
@@ -1750,6 +1921,7 @@
       <a href="#desktop">Live Desktop</a>
       <a href="#architecture">Architecture</a>
       <a href="#source">Source Tree</a>
+      <a href="#install">Install</a>
     </nav>
 
     <main id="top">
@@ -2202,6 +2374,206 @@
       </section>
     </main>
 
+
+      <!-- Installation Guide: Virtual Machine & Physical Computer -->
+      <section class="section section-alt" id="install">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <p class="section-kicker">05. Installation & Safety Guide</p>
+              <h2 class="section-title">Install Har on a virtual machine or physical PC.</h2>
+            </div>
+            <p class="section-desc">
+              Always verify the SHA-256 checksum first and test inside a virtual machine before partitioning or overwriting a physical drive.
+            </p>
+          </div>
+
+          <div class="md-callout md-callout-warn" role="note">
+            <span class="material-symbols-rounded icon-filled">warning</span>
+            <div>
+              <strong>Important notice about the downloadable ISO file</strong>
+              <span>
+                The downloadable <span class="mono">har-1.0-amd64.iso</span> and <span class="mono">har-1.0-arm64.iso</span> files are real, mountable ISO 9660 (ECMA-119 / Joliet) images containing the full <span class="mono">src/os/</span> ChromiumOS source tree, compiled C daemons (<span class="mono">har_init</span>, <span class="mono">har_memd</span>, <span class="mono">har_compositor</span> on x86_64), <span class="mono">INSTALL.md</span>, and <span class="mono">SHA256SUMS</span>. Because this web builder does not include a signed Debian kernel or <span class="mono">grub-mkrescue</span>/<span class="mono">xorriso</span>, they do <strong>not</strong> boot directly into a desktop yet — build the bootable ~198.4 MB Debian SquashFS ISO on a Debian/Ubuntu host using <span class="mono">./os/src/scripts/build_image.sh</span> before booting in a VM or on hardware.
+              </span>
+            </div>
+          </div>
+
+          <div class="install-toolbar">
+            <div class="md-segmented" role="tablist" aria-label="Installation target" id="installTabs">
+              <button type="button" class="md-seg-btn" role="tab" data-install-tab="vm" aria-selected="true">
+                <span class="material-symbols-rounded" style="font-size: 18px;">deployed_code</span>
+                Virtual Machine
+              </button>
+              <button type="button" class="md-seg-btn" role="tab" data-install-tab="baremetal" aria-selected="false">
+                <span class="material-symbols-rounded" style="font-size: 18px;">usb</span>
+                Actual Computer
+              </button>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="md-btn md-btn-filled md-ripple-host" href="/downloads/har-1.0-amd64.iso" download="har-1.0-amd64.iso">
+                <span class="material-symbols-rounded">download</span>
+                Download ISO (x86_64)
+              </a>
+              <a class="md-btn md-btn-tonal md-ripple-host" href="/downloads/har-1.0-amd64-manifest.txt" download="har-1.0-amd64-manifest.txt">
+                <span class="material-symbols-rounded">description</span>
+                Download Manifest
+              </a>
+            </div>
+          </div>
+
+          <!-- Virtual Machine Panel -->
+          <div class="install-panel active" id="panel-vm" role="tabpanel">
+            <div class="install-grid">
+              <div class="m3-surface-card">
+                <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 18px;">QEMU, VirtualBox & VMware Setup</h3>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <span class="step-num">1</span>
+                    <div>
+                      <div class="step-title">Download & verify the ISO checksum</div>
+                      <p class="step-desc">Save <span class="mono">har-1.0-amd64.iso</span> and <span class="mono">har-1.0-amd64-manifest.txt</span> to the same folder and verify the hash before mounting.</p>
+                      <div class="cmd-block">
+                        <code>sha256sum har-1.0-amd64.iso</code>
+                        <button type="button" class="term-quick-btn" data-copy-cmd="sha256sum har-1.0-amd64.iso">Copy</button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">2</span>
+                    <div>
+                      <div class="step-title">Mount the ISO to extract or inspect <span class="mono">os/</span></div>
+                      <p class="step-desc">On Linux, loop-mount the real ISO 9660 image to access the ChromiumOS source tree, compiled C daemons, and build script (on Windows/macOS, double-click the <span class="mono">.iso</span>).</p>
+                      <div class="cmd-block">
+                        <code>sudo mkdir -p /mnt/har &amp;&amp; sudo mount -o loop har-1.0-amd64.iso /mnt/har &amp;&amp; ls /mnt/har</code>
+                        <button type="button" class="term-quick-btn" data-copy-cmd="sudo mkdir -p /mnt/har && sudo mount -o loop har-1.0-amd64.iso /mnt/har && ls /mnt/har">Copy</button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">3</span>
+                    <div>
+                      <div class="step-title">Configure your Virtual Machine</div>
+                      <p class="step-desc">Select <strong>Linux / Debian 12 (64-bit)</strong>. Assign at least <strong>2 vCPUs</strong>, <strong>4–16 GB RAM</strong> (matching your workload), a <strong>20 GB dynamic virtual disk</strong>, <strong>VirtIO graphics</strong>, and enable <strong>EFI firmware</strong>.</p>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">4</span>
+                    <div>
+                      <div class="step-title">Boot the built bootable ISO with QEMU / KVM</div>
+                      <p class="step-desc">After compiling the bootable Debian SquashFS image with <span class="mono">build_image.sh</span> on a Debian host, attach it as the optical drive and boot:</p>
+                      <div class="cmd-block">
+                        <code>qemu-system-x86_64 -enable-kvm -m 8192 -smp 4 -cpu host -cdrom har-1.0-amd64.iso -boot d -vga virtio</code>
+                        <button type="button" class="term-quick-btn" data-copy-cmd="qemu-system-x86_64 -enable-kvm -m 8192 -smp 4 -cpu host -cdrom har-1.0-amd64.iso -boot d -vga virtio">Copy</button>
+                      </div>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="warning-stack">
+                <div class="md-callout md-callout-info">
+                  <span class="material-symbols-rounded">memory</span>
+                  <div>
+                    <strong>Recommended VM Resources</strong>
+                    <span>2+ vCPU cores · 4 GB minimum (8–16 GB recommended for GCC, Blender, or Docker) · 20 GB+ QCOW2/VDI storage · Bridged or NAT networking.</span>
+                  </div>
+                </div>
+                <div class="md-callout md-callout-warn">
+                  <span class="material-symbols-rounded icon-filled">history</span>
+                  <div>
+                    <strong>Take a Snapshot First</strong>
+                    <span>Always create a clean VM snapshot before installing Debian packages, changing kernel parameters, or testing disk partitioning inside Har.</span>
+                  </div>
+                </div>
+                <div class="md-callout md-callout-warn">
+                  <span class="material-symbols-rounded icon-filled">verified_user</span>
+                  <div>
+                    <strong>EFI & Nested Virtualization</strong>
+                    <span>Enable EFI in VirtualBox/VMware settings for UEFI builds. If running Docker or KVM inside the guest VM, enable nested virtualization on the host CPU.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actual Computer (Bare Metal) Panel -->
+          <div class="install-panel" id="panel-baremetal" role="tabpanel">
+            <div class="install-grid">
+              <div class="m3-surface-card">
+                <h3 style="font-size: 19px; font-weight: 700; margin-bottom: 18px;">Physical Computer (USB Bare-Metal) Setup</h3>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <span class="step-num">1</span>
+                    <div>
+                      <div class="step-title">Back up your computer & recovery keys</div>
+                      <p class="step-desc">Save all personal files to an external drive or cloud backup. Record BitLocker (Windows), FileVault (macOS), or LUKS (Linux) recovery keys before touching any boot menu or partition table.</p>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">2</span>
+                    <div>
+                      <div class="step-title">Verify the ISO integrity</div>
+                      <p class="step-desc">Confirm the downloaded ISO matches the exact SHA-256 listed in the manifest. Never write a corrupted or mismatched ISO to hardware.</p>
+                      <div class="cmd-block">
+                        <code>sha256sum har-1.0-amd64.iso &amp;&amp; grep SHA-256 har-1.0-amd64-manifest.txt</code>
+                        <button type="button" class="term-quick-btn" data-copy-cmd="sha256sum har-1.0-amd64.iso && grep SHA-256 har-1.0-amd64-manifest.txt">Copy</button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">3</span>
+                    <div>
+                      <div class="step-title">Identify your USB flash drive carefully</div>
+                      <p class="step-desc">Plug in a spare 4 GB+ USB drive and list disks to confirm its exact identifier (for example <span class="mono">/dev/sdb</span>, <strong>never</strong> your internal <span class="mono">/dev/nvme0n1</span> or <span class="mono">/dev/sda</span> OS drive).</p>
+                      <div class="cmd-block">
+                        <code>lsblk -o NAME,SIZE,TYPE,TRAN,MODEL</code>
+                        <button type="button" class="term-quick-btn" data-copy-cmd="lsblk -o NAME,SIZE,TYPE,TRAN,MODEL">Copy</button>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">4</span>
+                    <div>
+                      <div class="step-title">Flash the bootable ISO to USB & test in Live Mode</div>
+                      <p class="step-desc">On Linux, write the bootable ISO built via <span class="mono">build_image.sh</span> (replace <span class="mono">sdX</span> with your verified USB drive). On Windows/macOS, use Rufus (DD mode) or BalenaEtcher. Reboot, press your UEFI boot key (<span class="mono">F12</span>/<span class="mono">F10</span>/<span class="mono">Esc</span>/<span class="mono">Del</span>), verify Wi-Fi, GPU, and NVMe in Live Mode first.</p>
+                      <div class="cmd-block">
+                        <code>sudo dd if=har-1.0-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code>
+                        <button type="button" class="term-quick-btn" data-copy-cmd="sudo dd if=har-1.0-amd64.iso of=/dev/sdX bs=4M status=progress conv=fsync">Copy</button>
+                      </div>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="warning-stack">
+                <div class="md-callout md-callout-danger">
+                  <span class="material-symbols-rounded icon-filled">dangerous</span>
+                  <div>
+                    <strong>Permanent Data Loss Warning</strong>
+                    <span>Running <span class="mono">dd</span> or formatting a disk destroys every file on the target device with no undo prompt. Selecting the wrong <span class="mono">/dev/sdX</span> or <span class="mono">nvme</span> path will permanently wipe your current operating system and personal data.</span>
+                  </div>
+                </div>
+                <div class="md-callout md-callout-danger">
+                  <span class="material-symbols-rounded icon-filled">security</span>
+                  <div>
+                    <strong>Secure Boot & Unsigned Kernels</strong>
+                    <span>Custom stripped Linux kernels are unsigned by default. Your PC may refuse to boot unless you disable Secure Boot in UEFI settings or enroll your own Machine Owner Key (MOK). Re-enable BitLocker awareness before changing Secure Boot.</span>
+                  </div>
+                </div>
+                <div class="md-callout md-callout-warn">
+                  <span class="material-symbols-rounded icon-filled">warning</span>
+                  <div>
+                    <strong>Hardware Drivers & Dual-Boot Risk</strong>
+                    <span>Test Wi-Fi, Bluetooth, audio, and GPU acceleration in Live Mode before wiping an existing OS. If dual-booting, Windows or macOS updates can overwrite EFI boot entries — keep a separate OS recovery USB on hand.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     <!-- Quiet Footer -->
     <footer class="site-footer">
       <div class="container footer-inner">
@@ -2211,6 +2583,7 @@
           <a href="#desktop">Live Desktop</a>
           <a href="#architecture">Architecture</a>
           <a href="#source">Source Tree</a>
+          <a href="#install">Install</a>
         </div>
         <div class="footer-meta">Debian Bookworm base · ChromiumOS layout · Apache-2.0</div>
       </div>
@@ -2218,34 +2591,48 @@
 
     <!-- Download ISO Dialog -->
     <dialog class="md-dialog" id="downloadDialog" aria-labelledby="downloadDialogTitle">
-      <h2 class="dialog-title" id="downloadDialogTitle">Download Har 1.0 Specification</h2>
+      <h2 class="dialog-title" id="downloadDialogTitle">Download Har 1.0 ISO & Manifest</h2>
       <p class="dialog-desc">
-        Choose your target architecture to copy its SHA-256 checksum, run the local ChromiumOS-style ISO builder from <span class="mono">src/os/</span>, or download the release manifest.
+        Download the real ISO 9660 image built from <span class="mono">src/os/</span> and its matching release manifest with verified SHA-256 checksum.
       </p>
 
-      <div class="md-segmented" style="margin-top: 18px;" id="isoArchTabs">
-        <button type="button" class="md-seg-btn" data-arch="amd64" aria-selected="true">x86_64 · 198.4 MB</button>
-        <button type="button" class="md-seg-btn" data-arch="arm64" aria-selected="false">ARM64 · 186.2 MB</button>
+      <div class="md-segmented" style="margin-top: 16px;" id="isoArchTabs">
+        <button type="button" class="md-seg-btn" data-arch="amd64" aria-selected="true">x86_64 · 234 KiB ISO</button>
+        <button type="button" class="md-seg-btn" data-arch="arm64" aria-selected="false">ARM64 · 178 KiB ISO</button>
       </div>
 
-      <div style="margin-top: 16px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Build from source</div>
-      <div class="code-box">
-        <span id="isoBuildCmd">./src/os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200</span>
-        <button type="button" class="md-btn md-btn-text" style="height: 30px; padding: 0 10px; font-size: 12px;" id="copyBuildCmdBtn">Copy</button>
+      <div class="dialog-dl-meta" id="isoMetaBox">
+        <strong style="color: var(--md-sys-color-on-surface);">Included in this ISO 9660 image:</strong>
+        Full ChromiumOS-layout <span class="mono">os/</span> source tree, <span class="mono">manifest/default.xml</span>, compiled C daemons (x86_64), <span class="mono">INSTALL.md</span>, and <span class="mono">SHA256SUMS</span>. To produce a bootable ~198.4 MB Debian kernel rootfs, run the build command below on a Debian host.
       </div>
 
-      <div style="margin-top: 14px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">SHA-256 Checksum</div>
+      <div style="margin-top: 14px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Exact SHA-256 Checksum</div>
       <div class="code-box">
-        <span id="isoShaValue" style="word-break: break-all;">8a4f2d1e9b704c5f213d9a87e42b1c6d904e5a2b7c3f8d1a4b6e9c2d5f7a8b13</span>
+        <span id="isoShaValue" style="word-break: break-all;">e915d1fa9f16917909a3d872052871a24d0a3239ca8b42b60501c70ea7e0e18e</span>
         <button type="button" class="md-btn md-btn-text" style="height: 30px; padding: 0 10px; font-size: 12px;" id="copyShaBtn">Copy</button>
       </div>
 
-      <div class="dialog-actions">
-        <button type="button" class="md-btn md-btn-text" id="closeDownloadBtn">Close</button>
-        <button type="button" class="md-btn md-btn-filled md-ripple-host" id="downloadManifestBtn">
-          <span class="material-symbols-rounded">download</span>
-          Download Build Manifest
-        </button>
+      <div style="margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Build bootable Debian rootfs from ISO</div>
+      <div class="code-box">
+        <span id="isoBuildCmd">./os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200</span>
+        <button type="button" class="md-btn md-btn-text" style="height: 30px; padding: 0 10px; font-size: 12px;" id="copyBuildCmdBtn">Copy</button>
+      </div>
+
+      <div class="dl-action-strip" style="justify-content: space-between; margin-top: 22px;">
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button type="button" class="md-btn md-btn-text" id="closeDownloadBtn">Close</button>
+          <a href="#install" class="md-btn md-btn-text" id="dialogInstallLink">Install guide</a>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a class="md-btn md-btn-tonal md-ripple-host" id="downloadManifestBtn" href="/downloads/har-1.0-amd64-manifest.txt" download="har-1.0-amd64-manifest.txt">
+            <span class="material-symbols-rounded">description</span>
+            Manifest
+          </a>
+          <a class="md-btn md-btn-filled md-ripple-host" id="downloadIsoBtn" href="/downloads/har-1.0-amd64.iso" download="har-1.0-amd64.iso">
+            <span class="material-symbols-rounded">download</span>
+            Download ISO
+          </a>
+        </div>
       </div>
     </dialog>
 
@@ -2560,15 +2947,25 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
         const ISO_ARCH = {
           amd64: {
             board: "har-amd64",
-            size: "198.4 MB",
-            cmd: "./src/os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200",
-            sha: "8a4f2d1e9b704c5f213d9a87e42b1c6d904e5a2b7c3f8d1a4b6e9c2d5f7a8b13"
+            size: "239,616 bytes (234 KiB)",
+            isoUrl: "/downloads/har-1.0-amd64.iso",
+            isoName: "har-1.0-amd64.iso",
+            manifestUrl: "/downloads/har-1.0-amd64-manifest.txt",
+            manifestName: "har-1.0-amd64-manifest.txt",
+            cmd: "./os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200",
+            sha: "e915d1fa9f16917909a3d872052871a24d0a3239ca8b42b60501c70ea7e0e18e",
+            note: "Full ChromiumOS-layout os/ source tree, manifest/default.xml, compiled x86_64 C daemons (har_init, har_memd, har_compositor), INSTALL.md, and SHA256SUMS (239,616 bytes). To build a bootable ~198.4 MB Debian kernel rootfs, run build_image.sh on a Debian host."
           },
           arm64: {
             board: "har-arm64",
-            size: "186.2 MB",
-            cmd: "./src/os/src/scripts/build_image.sh --board=har-arm64 --target-mb=200",
-            sha: "3c71b08e4f92a6d1c8e50b3a7f14d9c26b80e1f3a5c7d9b24e6f8a0c2d4e6f91"
+            size: "182,272 bytes (178 KiB)",
+            isoUrl: "/downloads/har-1.0-arm64.iso",
+            isoName: "har-1.0-arm64.iso",
+            manifestUrl: "/downloads/har-1.0-arm64-manifest.txt",
+            manifestName: "har-1.0-arm64-manifest.txt",
+            cmd: "./os/src/scripts/build_image.sh --board=har-arm64 --target-mb=200",
+            sha: "9fcad2ebeae1ce2b5625f49921ec20a8f097077532f8c97ed989483d73ff8a76",
+            note: "Full ChromiumOS-layout os/ source tree, manifest/default.xml, board configs, INSTALL.md, and SHA256SUMS (182,272 bytes). To build a bootable ARM64 Debian kernel rootfs, run build_image.sh on a Debian host."
           }
         };
 
@@ -3324,6 +3721,14 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
           const info = ISO_ARCH[selectedArch];
           document.getElementById("isoBuildCmd").textContent = info.cmd;
           document.getElementById("isoShaValue").textContent = info.sha;
+          document.getElementById("isoMetaBox").innerHTML =
+            '<strong style="color: var(--md-sys-color-on-surface);">Included in ' + info.isoName + ' (' + info.size + '):</strong> ' + info.note;
+          const isoBtn = document.getElementById("downloadIsoBtn");
+          isoBtn.href = info.isoUrl;
+          isoBtn.setAttribute("download", info.isoName);
+          const manBtn = document.getElementById("downloadManifestBtn");
+          manBtn.href = info.manifestUrl;
+          manBtn.setAttribute("download", info.manifestName);
         }
 
         document.getElementById("openDownloadTop").addEventListener("click", () => {
@@ -3352,29 +3757,31 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
           copyText(ISO_ARCH[selectedArch].sha, "SHA-256 checksum");
         });
         document.getElementById("downloadManifestBtn").addEventListener("click", () => {
-          const info = ISO_ARCH[selectedArch];
-          const content = [
-            "Har OS 1.0 Release Manifest",
-            "Board: " + info.board,
-            "Compressed ISO Target: " + info.size + " (ceiling: 200.0 MB)",
-            "Base: Debian Bookworm + Linux 6.12 LTS",
-            "Manager: C# Native AOT HarManager",
-            "Core IPC & Budget Verifier: Haskell har_core",
-            "Compositor & Memory Daemon: C (har_compositor, har_memd)",
-            "Shell: JavaScript + Material Design 3 Orange",
-            "SHA-256: " + info.sha,
-            "Build Command: " + info.cmd
-          ].join("\n");
-          const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "har-1.0-" + selectedArch + "-manifest.txt";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showSnackbar("Downloaded manifest for Har 1.0 (" + selectedArch + ")");
+          showSnackbar("Downloading " + ISO_ARCH[selectedArch].manifestName);
+        });
+        document.getElementById("downloadIsoBtn").addEventListener("click", () => {
+          showSnackbar("Downloading " + ISO_ARCH[selectedArch].isoName + " (" + ISO_ARCH[selectedArch].size + ")");
+        });
+        document.getElementById("dialogInstallLink").addEventListener("click", () => {
+          downloadDialog.close();
+        });
+
+        // Installation Guide tabs (VM vs Bare Metal)
+        document.querySelectorAll("[data-install-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.dataset.installTab;
+            document.querySelectorAll("[data-install-tab]").forEach((b) => {
+              b.setAttribute("aria-selected", String(b === btn));
+            });
+            document.getElementById("panel-vm").classList.toggle("active", target === "vm");
+            document.getElementById("panel-baremetal").classList.toggle("active", target === "baremetal");
+          });
+        });
+
+        document.querySelectorAll("[data-copy-cmd]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            copyText(btn.dataset.copyCmd, "Command");
+          });
         });
       })();
     </script>
