@@ -1,0 +1,15 @@
+Har Lite 1.0 Release Manifest
+Edition: har-lite
+Architecture: armhf (ARM32 (armhf))
+Support Tier: Tier 2
+Board: har-lite-armhf
+Minimum RAM: 1024 MB (Recommended: 2048 MB)
+Base Resident RAM: ~118 MB (zram: 100%, KSM: off)
+Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
+ISO Filename: har-lite-1.0-armhf.iso
+ISO Exact Size: 196608 bytes (192.0 KiB)
+ISO SHA-256: f256c6228f980bc396c63e46be3a9f86fec2cebd79b189eff31612024069aeb9
+Target Bootable Debian SquashFS: 132.4 MB / 160.0 MB ceiling
+Base: Debian Bookworm + Linux 6.12 LTS
+Target Hardware: Raspberry Pi 2/3, ARMv7-A hard-float SBCs
+Build Command: ./os/src/scripts/build_image.sh --board=har-lite-armhf --target-mb=160

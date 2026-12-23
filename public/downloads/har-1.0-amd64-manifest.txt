@@ -1,14 +1,15 @@
 Har OS 1.0 Release Manifest
-Architecture: amd64
+Edition: har
+Architecture: amd64 (x86_64 (x64))
+Support Tier: Tier 1
 Board: har-amd64
+Minimum RAM: 4096 MB (Recommended: 16384 MB)
+Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-1.0-amd64.iso
-ISO Exact Size: 239616 bytes (234.0 KiB)
-ISO SHA-256: e915d1fa9f16917909a3d872052871a24d0a3239ca8b42b60501c70ea7e0e18e
-Target Bootable Debian SquashFS Ceiling: 198.4 MB / 200.0 MB
+ISO Exact Size: 253952 bytes (248.0 KiB)
+ISO SHA-256: c4c529401d510f527383d2f6861b8c183cd4aca6b7143e97aae57deeaf88db89
+Target Bootable Debian SquashFS: 198.4 MB / 200.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
-Languages: C (init/memd/compositor), Haskell (har_core), C# Native AOT (HarManager), JavaScript (har_shell)
-UI Stack: Material Design 3 (Orange) · Plus Jakarta Sans · Material Symbols Rounded
-Layout: ChromiumOS (manifest/, src/platform2/, src/overlays/, src/scripts/, src/third_party/)
-Build Bootable Rootfs: ./src/os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200
-Status Note: Contains real mountable ISO 9660 source/daemon release bundle (kernel/rootfs built on Debian host).
+Target Hardware: Intel & AMD PCs, workstations, QEMU/VirtualBox
+Build Command: ./os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200

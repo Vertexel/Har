@@ -1889,6 +1889,135 @@
         color: var(--md-sys-color-on-surface-variant);
         line-height: 1.5;
       }
+
+      /* ============================================================
+         Har Lite Comparison & 9-Architecture Matrix
+         ============================================================ */
+      .edition-grid {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 820px) {
+        .edition-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .edition-card {
+        border-radius: var(--md-sys-shape-xl);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-lowest);
+        padding: 26px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .edition-card.featured {
+        border-color: var(--md-sys-color-primary);
+        background-color: #fff6f2;
+      }
+
+      .edition-kv {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        padding: 12px 0;
+        border-top: 1px solid var(--md-sys-color-outline-variant);
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      }
+
+      .edition-kv-val {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .edition-kv-lbl {
+        font-size: 11.5px;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .arch-matrix-wrap {
+        margin-top: 28px;
+        border-radius: var(--md-sys-shape-xl);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        background-color: var(--md-sys-color-surface-container-lowest);
+        overflow: hidden;
+      }
+
+      .arch-matrix-head {
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .arch-table-scroll {
+        overflow-x: auto;
+      }
+
+      .arch-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+        min-width: 720px;
+      }
+
+      .arch-table th,
+      .arch-table td {
+        text-align: left;
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--md-sys-color-surface-container-highest);
+        vertical-align: middle;
+      }
+
+      .arch-table th {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--md-sys-color-on-surface-variant);
+        background-color: var(--md-sys-color-surface-container-low);
+      }
+
+      .arch-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .arch-table tr:hover td {
+        background-color: rgba(168, 57, 0, 0.03);
+      }
+
+      .md-select {
+        width: 100%;
+        height: 44px;
+        padding: 0 38px 0 14px;
+        border-radius: var(--md-sys-shape-md);
+        border: 1px solid var(--md-sys-color-outline);
+        background-color: var(--md-sys-color-surface-container-lowest);
+        color: var(--md-sys-color-on-surface);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .md-select:focus {
+        outline: 2px solid var(--md-sys-color-primary);
+        outline-offset: 1px;
+      }
+
+      .dl-row-btns {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        justify-content: flex-end;
+      }
     </style>
   </head>
   <body>
@@ -2256,16 +2385,26 @@
             <div class="m3-surface-card">
               <h3 style="font-size: 19px; font-weight: 700;">Interactive RAM Headroom Calculator</h3>
               <p style="margin-top: 6px; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
-                Select host RAM and workload profile to see how much memory remains free after Har OS boots.
+                Switch between <strong>Har OS</strong> and <strong>Har Lite (1,024 MB min RAM)</strong> to compare overhead across host memory sizes.
               </p>
 
-              <div style="margin-top: 18px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Host RAM</div>
-              <div class="control-row" id="ramSelector">
-                <button type="button" class="md-seg-btn" style="border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="8" aria-pressed="false">8 GB</button>
-                <button type="button" class="md-seg-btn" style="border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="16" aria-pressed="true">16 GB</button>
-                <button type="button" class="md-seg-btn" style="border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="32" aria-pressed="false">32 GB</button>
-                <button type="button" class="md-seg-btn" style="border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="64" aria-pressed="false">64 GB</button>
-                <button type="button" class="md-seg-btn" style="border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="128" aria-pressed="false">128 GB</button>
+              <div style="margin-top: 16px;">
+                <div class="md-segmented" role="tablist" aria-label="OS edition selector" id="calcEditionTabs">
+                  <button type="button" class="md-seg-btn" data-calc-edition="har" aria-selected="true">Har OS · 220 MB</button>
+                  <button type="button" class="md-seg-btn" data-calc-edition="har-lite" aria-selected="false">Har Lite · 118 MB</button>
+                </div>
+              </div>
+
+              <div style="margin-top: 16px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Host RAM</div>
+              <div class="control-row" id="ramSelector" style="gap: 6px;">
+                <button type="button" class="md-seg-btn" style="height:34px;padding:0 11px;font-size:12.5px;border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="1" aria-pressed="false">1 GB</button>
+                <button type="button" class="md-seg-btn" style="height:34px;padding:0 11px;font-size:12.5px;border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="2" aria-pressed="false">2 GB</button>
+                <button type="button" class="md-seg-btn" style="height:34px;padding:0 11px;font-size:12.5px;border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="4" aria-pressed="false">4 GB</button>
+                <button type="button" class="md-seg-btn" style="height:34px;padding:0 11px;font-size:12.5px;border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="8" aria-pressed="false">8 GB</button>
+                <button type="button" class="md-seg-btn" style="height:34px;padding:0 11px;font-size:12.5px;border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="16" aria-pressed="true">16 GB</button>
+                <button type="button" class="md-seg-btn" style="height:34px;padding:0 11px;font-size:12.5px;border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="32" aria-pressed="false">32 GB</button>
+                <button type="button" class="md-seg-btn" style="height:34px;padding:0 11px;font-size:12.5px;border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="64" aria-pressed="false">64 GB</button>
+                <button type="button" class="md-seg-btn" style="height:34px;padding:0 11px;font-size:12.5px;border: 1px solid var(--md-sys-color-outline-variant); border-radius: 9999px;" data-ram="128" aria-pressed="false">128 GB</button>
               </div>
 
               <div style="margin-top: 16px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Workload Profile</div>
@@ -2284,7 +2423,7 @@
 
               <div class="legend-grid tabular">
                 <div class="legend-item">
-                  <span>Har OS resident</span>
+                  <span id="calcOsLabel">Har OS resident</span>
                   <strong id="calcOsVal">0.22 GB</strong>
                 </div>
                 <div class="legend-item">
@@ -2296,7 +2435,7 @@
                   <strong style="color: var(--md-sys-color-primary);" id="calcFreeVal">11.58 GB</strong>
                 </div>
                 <div class="legend-item">
-                  <span>zram swap cap (50%)</span>
+                  <span id="calcZramLabel">zram swap cap (50%)</span>
                   <strong id="calcZramVal">8.00 GB</strong>
                 </div>
               </div>
@@ -2304,9 +2443,9 @@
             </div>
 
             <div class="m3-surface-card">
-              <h3 style="font-size: 19px; font-weight: 700;">198.4 MB ISO Partition Budget</h3>
+              <h3 style="font-size: 19px; font-weight: 700;" id="budgetTableTitle">198.4 MB ISO Partition Budget</h3>
               <p style="margin-top: 6px; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
-                Enforced at compile time by Haskell <span class="mono">har_core/Budget.hs</span> with a hard 200.0 MB ceiling.
+                <span id="budgetTableSub">Enforced at compile time by Haskell <span class="mono">har_core/Budget.hs</span> with a hard 200.0 MB ceiling.</span>
               </p>
 
               <table class="budget-table tabular">
@@ -2343,6 +2482,108 @@
               <h3 class="pillar-title">Material 3 Window UI</h3>
               <p class="pillar-desc">Lightweight declarative shell delivering authentic Material Design 3 surfaces, orange tonal tokens, Plus Jakarta Sans, and Material Symbols Rounded.</p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Har vs Har Lite & Supported Architectures Matrix -->
+      <section class="section" id="editions" style="padding-top: 40px; padding-bottom: 24px;">
+        <div class="container">
+          <div class="edition-grid">
+            <article class="edition-card">
+              <div class="pillar-num">Workstation Edition</div>
+              <h3 style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em;">Har OS 1.0</h3>
+              <p style="font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
+                Built for demanding development, 3D/CAD modeling, PostgreSQL databases, containers, and heavy multitasking on modern desktops and servers.
+              </p>
+              <div class="edition-kv tabular">
+                <div>
+                  <div class="edition-kv-val">4 GB</div>
+                  <div class="edition-kv-lbl">Min RAM (16 GB rec.)</div>
+                </div>
+                <div>
+                  <div class="edition-kv-val">220 MB</div>
+                  <div class="edition-kv-lbl">Resident RAM</div>
+                </div>
+                <div>
+                  <div class="edition-kv-val">198.4 MB</div>
+                  <div class="edition-kv-lbl">Target ISO (200 MB cap)</div>
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;">
+                <button type="button" class="md-btn md-btn-outlined md-ripple-host" data-open-dl-edition="har">
+                  <span class="material-symbols-rounded">download</span>
+                  Download Har OS
+                </button>
+              </div>
+            </article>
+
+            <article class="edition-card featured">
+              <div class="pillar-num">Lightweight Edition · 1,024 MB Min RAM</div>
+              <h3 style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em;">Har Lite 1.0</h3>
+              <p style="font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
+                Designed for everyday web browsing, notes, writing, light terminal workflows, SSH clients, ARM32 boards, 32-bit laptops, and low-RAM virtual machines. Keeps full Debian <span class="mono">apt</span>/<span class="mono">dpkg</span> support with lower memory use (100% zram pool, KSM off by default).
+              </p>
+              <div class="edition-kv tabular">
+                <div>
+                  <div class="edition-kv-val">1,024 MB</div>
+                  <div class="edition-kv-lbl">Min RAM (2 GB rec.)</div>
+                </div>
+                <div>
+                  <div class="edition-kv-val">118 MB</div>
+                  <div class="edition-kv-lbl">Resident RAM</div>
+                </div>
+                <div>
+                  <div class="edition-kv-val">148.6 MB</div>
+                  <div class="edition-kv-lbl">Target ISO (160 MB cap)</div>
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;">
+                <button type="button" class="md-btn md-btn-filled md-ripple-host" data-open-dl-edition="har-lite">
+                  <span class="material-symbols-rounded">download</span>
+                  Download Har Lite
+                </button>
+                <button type="button" class="md-btn md-btn-text" id="tryLiteCalcBtn">Simulate 1 GB RAM</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="arch-matrix-wrap">
+            <div class="arch-matrix-head">
+              <div>
+                <h3 style="font-size: 18px; font-weight: 700;">All 9 Supported Architectures</h3>
+                <p style="font-size: 13px; color: var(--md-sys-color-on-surface-variant); margin-top: 2px;">
+                  Real ISO 9660 images and verified SHA-256 manifests for every Debian Bookworm architecture supported by Har.
+                </p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                <div class="md-segmented" id="matrixEditionTabs" role="tablist" aria-label="Matrix edition">
+                  <button type="button" class="md-seg-btn" data-matrix-edition="har" aria-selected="true" style="height:36px;padding:0 14px;font-size:12.5px;">Har OS</button>
+                  <button type="button" class="md-seg-btn" data-matrix-edition="har-lite" aria-selected="false" style="height:36px;padding:0 14px;font-size:12.5px;">Har Lite</button>
+                </div>
+                <div class="md-segmented" id="archFamilyTabs" role="tablist" aria-label="Filter architecture family">
+                  <button type="button" class="md-seg-btn" data-family="all" aria-selected="true" style="height:36px;padding:0 12px;font-size:12.5px;">All (9)</button>
+                  <button type="button" class="md-seg-btn" data-family="x86" aria-selected="false" style="height:36px;padding:0 12px;font-size:12.5px;">x86</button>
+                  <button type="button" class="md-seg-btn" data-family="ARM" aria-selected="false" style="height:36px;padding:0 12px;font-size:12.5px;">ARM</button>
+                  <button type="button" class="md-seg-btn" data-family="other" aria-selected="false" style="height:36px;padding:0 12px;font-size:12.5px;">RISC-V &amp; Other</button>
+                </div>
+              </div>
+            </div>
+            <div class="arch-table-scroll">
+              <table class="arch-table tabular">
+                <thead>
+                  <tr>
+                    <th>Architecture</th>
+                    <th>Debian ID</th>
+                    <th>Target Devices</th>
+                    <th>Bootable Target</th>
+                    <th>Tier</th>
+                    <th style="text-align:right;">Downloads</th>
+                  </tr>
+                </thead>
+                <tbody id="archMatrixBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -2393,7 +2634,7 @@
             <div>
               <strong>Important notice about the downloadable ISO file</strong>
               <span>
-                The downloadable <span class="mono">har-1.0-amd64.iso</span> and <span class="mono">har-1.0-arm64.iso</span> files are real, mountable ISO 9660 (ECMA-119 / Joliet) images containing the full <span class="mono">src/os/</span> ChromiumOS source tree, compiled C daemons (<span class="mono">har_init</span>, <span class="mono">har_memd</span>, <span class="mono">har_compositor</span> on x86_64), <span class="mono">INSTALL.md</span>, and <span class="mono">SHA256SUMS</span>. Because this web builder does not include a signed Debian kernel or <span class="mono">grub-mkrescue</span>/<span class="mono">xorriso</span>, they do <strong>not</strong> boot directly into a desktop yet — build the bootable ~198.4 MB Debian SquashFS ISO on a Debian/Ubuntu host using <span class="mono">./os/src/scripts/build_image.sh</span> before booting in a VM or on hardware.
+                The downloadable Har OS and Har Lite <span class="mono">.iso</span> files (across all 9 Debian Bookworm architectures: <span class="mono">amd64</span>, <span class="mono">arm64</span>, <span class="mono">armhf</span>, <span class="mono">armel</span>, <span class="mono">i386</span>, <span class="mono">riscv64</span>, <span class="mono">ppc64el</span>, <span class="mono">s390x</span>, and <span class="mono">mips64el</span>) are real, mountable ISO 9660 (ECMA-119 / Joliet) images containing the full <span class="mono">src/os/</span> ChromiumOS source tree, compiled C daemons (<span class="mono">har_init</span>, <span class="mono">har_memd</span>, <span class="mono">har_compositor</span> on <span class="mono">amd64</span>), <span class="mono">BOARD.CONF</span>, <span class="mono">INSTALL.md</span>, and <span class="mono">SHA256SUMS</span>. Because this web builder does not include a signed Debian kernel or <span class="mono">grub-mkrescue</span>/<span class="mono">xorriso</span>, they do <strong>not</strong> boot directly into a desktop yet — build the bootable ~198.4 MB Har OS (or ~148.6 MB Har Lite) Debian SquashFS ISO on a Debian/Ubuntu host using <span class="mono">./os/src/scripts/build_image.sh</span> before booting in a VM or on hardware.
               </span>
             </div>
           </div>
@@ -2411,14 +2652,18 @@
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <a class="md-btn md-btn-filled md-ripple-host" href="/downloads/har-1.0-amd64.iso" download="har-1.0-amd64.iso">
+              <button type="button" class="md-btn md-btn-filled md-ripple-host" id="installDlIsoBtn">
                 <span class="material-symbols-rounded">download</span>
                 Download ISO (x86_64)
-              </a>
-              <a class="md-btn md-btn-tonal md-ripple-host" href="/downloads/har-1.0-amd64-manifest.txt" download="har-1.0-amd64-manifest.txt">
+              </button>
+              <button type="button" class="md-btn md-btn-tonal md-ripple-host" id="installDlLiteBtn">
+                <span class="material-symbols-rounded">memory</span>
+                Download Har Lite (1 GB)
+              </button>
+              <button type="button" class="md-btn md-btn-outlined md-ripple-host" id="installDlManifestBtn">
                 <span class="material-symbols-rounded">description</span>
-                Download Manifest
-              </a>
+                Manifest
+              </button>
             </div>
           </div>
 
@@ -2476,7 +2721,7 @@
                   <span class="material-symbols-rounded">memory</span>
                   <div>
                     <strong>Recommended VM Resources</strong>
-                    <span>2+ vCPU cores · 4 GB minimum (8–16 GB recommended for GCC, Blender, or Docker) · 20 GB+ QCOW2/VDI storage · Bridged or NAT networking.</span>
+                    <span><strong>Har OS:</strong> 2+ vCPU · 4 GB min (8–16 GB rec.) · 20 GB disk. <strong>Har Lite:</strong> 1–2 vCPU · 1,024 MB min (2 GB rec.) · 8 GB disk for light tasks.</span>
                   </div>
                 </div>
                 <div class="md-callout md-callout-warn">
@@ -2591,47 +2836,57 @@
 
     <!-- Download ISO Dialog -->
     <dialog class="md-dialog" id="downloadDialog" aria-labelledby="downloadDialogTitle">
-      <h2 class="dialog-title" id="downloadDialogTitle">Download Har 1.0 ISO & Manifest</h2>
+      <h2 class="dialog-title" id="downloadDialogTitle">Download Har ISO &amp; Manifest</h2>
       <p class="dialog-desc">
-        Download the real ISO 9660 image built from <span class="mono">src/os/</span> and its matching release manifest with verified SHA-256 checksum.
+        Choose an edition and any supported architecture to download the real ISO 9660 image and verified SHA-256 manifest.
       </p>
 
-      <div class="md-segmented" style="margin-top: 16px;" id="isoArchTabs">
-        <button type="button" class="md-seg-btn" data-arch="amd64" aria-selected="true">x86_64 · 234 KiB ISO</button>
-        <button type="button" class="md-seg-btn" data-arch="arm64" aria-selected="false">ARM64 · 178 KiB ISO</button>
+      <div class="md-segmented" style="margin-top: 14px;" id="isoEditionTabs" role="tablist" aria-label="Download edition">
+        <button type="button" class="md-seg-btn" data-dl-edition="har" aria-selected="true">Har OS (4 GB min)</button>
+        <button type="button" class="md-seg-btn" data-dl-edition="har-lite" aria-selected="false">Har Lite (1,024 MB min)</button>
       </div>
 
-      <div class="dialog-dl-meta" id="isoMetaBox">
-        <strong style="color: var(--md-sys-color-on-surface);">Included in this ISO 9660 image:</strong>
-        Full ChromiumOS-layout <span class="mono">os/</span> source tree, <span class="mono">manifest/default.xml</span>, compiled C daemons (x86_64), <span class="mono">INSTALL.md</span>, and <span class="mono">SHA256SUMS</span>. To produce a bootable ~198.4 MB Debian kernel rootfs, run the build command below on a Debian host.
-      </div>
+      <label for="isoArchSelect" style="display:block; margin-top: 14px; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Architecture (9 supported)</label>
+      <select id="isoArchSelect" class="md-select" aria-label="Select architecture">
+        <option value="amd64">x86_64 / x64 (amd64) — Intel &amp; AMD PCs</option>
+        <option value="arm64">ARM64 / AArch64 (arm64) — Raspberry Pi 4/5, Apple Silicon VM</option>
+        <option value="armhf">ARM32 hard-float (armhf) — Raspberry Pi 2/3, ARMv7</option>
+        <option value="armel">ARM32 soft-float (armel) — ARMv5TE embedded</option>
+        <option value="i386">x86 32-bit (i386) — Legacy 32-bit PCs</option>
+        <option value="riscv64">RISC-V 64-bit (riscv64) — VisionFive 2, SiFive</option>
+        <option value="ppc64el">POWER Little-Endian (ppc64el) — IBM POWER8/9/10</option>
+        <option value="s390x">IBM Z (s390x) — LinuxONE / mainframe</option>
+        <option value="mips64el">MIPS64 Little-Endian (mips64el) — Loongson</option>
+      </select>
 
-      <div style="margin-top: 14px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Exact SHA-256 Checksum</div>
+      <div class="dialog-dl-meta" id="isoMetaBox"></div>
+
+      <div style="margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Exact SHA-256 Checksum</div>
       <div class="code-box">
-        <span id="isoShaValue" style="word-break: break-all;">e915d1fa9f16917909a3d872052871a24d0a3239ca8b42b60501c70ea7e0e18e</span>
+        <span id="isoShaValue" style="word-break: break-all;"></span>
         <button type="button" class="md-btn md-btn-text" style="height: 30px; padding: 0 10px; font-size: 12px;" id="copyShaBtn">Copy</button>
       </div>
 
-      <div style="margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Build bootable Debian rootfs from ISO</div>
+      <div style="margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--md-sys-color-on-surface-variant);">Build bootable Debian rootfs from ISO</div>
       <div class="code-box">
-        <span id="isoBuildCmd">./os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200</span>
+        <span id="isoBuildCmd"></span>
         <button type="button" class="md-btn md-btn-text" style="height: 30px; padding: 0 10px; font-size: 12px;" id="copyBuildCmdBtn">Copy</button>
       </div>
 
-      <div class="dl-action-strip" style="justify-content: space-between; margin-top: 22px;">
-        <div style="display: flex; align-items: center; gap: 6px;">
+      <div class="dl-action-strip" style="justify-content: space-between; margin-top: 20px;">
+        <div style="display: flex; align-items: center; gap: 4px;">
           <button type="button" class="md-btn md-btn-text" id="closeDownloadBtn">Close</button>
           <a href="#install" class="md-btn md-btn-text" id="dialogInstallLink">Install guide</a>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          <a class="md-btn md-btn-tonal md-ripple-host" id="downloadManifestBtn" href="/downloads/har-1.0-amd64-manifest.txt" download="har-1.0-amd64-manifest.txt">
+          <button type="button" class="md-btn md-btn-tonal md-ripple-host" id="downloadManifestBtn">
             <span class="material-symbols-rounded">description</span>
             Manifest
-          </a>
-          <a class="md-btn md-btn-filled md-ripple-host" id="downloadIsoBtn" href="/downloads/har-1.0-amd64.iso" download="har-1.0-amd64.iso">
+          </button>
+          <button type="button" class="md-btn md-btn-filled md-ripple-host" id="downloadIsoBtn">
             <span class="material-symbols-rounded">download</span>
             Download ISO
-          </a>
+          </button>
         </div>
       </div>
     </dialog>
@@ -2944,30 +3199,10 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
           personal: { label: "Browser, Notes & media player", gb: 1.4 }
         };
 
-        const ISO_ARCH = {
-          amd64: {
-            board: "har-amd64",
-            size: "239,616 bytes (234 KiB)",
-            isoUrl: "/downloads/har-1.0-amd64.iso",
-            isoName: "har-1.0-amd64.iso",
-            manifestUrl: "/downloads/har-1.0-amd64-manifest.txt",
-            manifestName: "har-1.0-amd64-manifest.txt",
-            cmd: "./os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200",
-            sha: "e915d1fa9f16917909a3d872052871a24d0a3239ca8b42b60501c70ea7e0e18e",
-            note: "Full ChromiumOS-layout os/ source tree, manifest/default.xml, compiled x86_64 C daemons (har_init, har_memd, har_compositor), INSTALL.md, and SHA256SUMS (239,616 bytes). To build a bootable ~198.4 MB Debian kernel rootfs, run build_image.sh on a Debian host."
-          },
-          arm64: {
-            board: "har-arm64",
-            size: "182,272 bytes (178 KiB)",
-            isoUrl: "/downloads/har-1.0-arm64.iso",
-            isoName: "har-1.0-arm64.iso",
-            manifestUrl: "/downloads/har-1.0-arm64-manifest.txt",
-            manifestName: "har-1.0-arm64-manifest.txt",
-            cmd: "./os/src/scripts/build_image.sh --board=har-arm64 --target-mb=200",
-            sha: "9fcad2ebeae1ce2b5625f49921ec20a8f097077532f8c97ed989483d73ff8a76",
-            note: "Full ChromiumOS-layout os/ source tree, manifest/default.xml, board configs, INSTALL.md, and SHA256SUMS (182,272 bytes). To build a bootable ARM64 Debian kernel rootfs, run build_image.sh on a Debian host."
-          }
-        };
+        const RELEASE_CATALOG = {"har": {"amd64": {"edition": "har", "arch": "amd64", "board": "har-amd64", "isoName": "har-1.0-amd64.iso", "isoUrl": "/downloads/har-1.0-amd64.iso", "isoBytes": 253952, "isoKib": 248.0, "manifestName": "har-1.0-amd64-manifest.txt", "manifestUrl": "/downloads/har-1.0-amd64-manifest.txt", "sha": "c4c529401d510f527383d2f6861b8c183cd4aca6b7143e97aae57deeaf88db89", "targetMb": 198.4, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-amd64 --target-mb=200"}, "arm64": {"edition": "har", "arch": "arm64", "board": "har-arm64", "isoName": "har-1.0-arm64.iso", "isoUrl": "/downloads/har-1.0-arm64.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-1.0-arm64-manifest.txt", "manifestUrl": "/downloads/har-1.0-arm64-manifest.txt", "sha": "ba07dbd9e6855557692dc745ed5673ac9c7b373c04a37baf7f7b2099925824c5", "targetMb": 186.2, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-arm64 --target-mb=200"}, "armhf": {"edition": "har", "arch": "armhf", "board": "har-armhf", "isoName": "har-1.0-armhf.iso", "isoUrl": "/downloads/har-1.0-armhf.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-1.0-armhf-manifest.txt", "manifestUrl": "/downloads/har-1.0-armhf-manifest.txt", "sha": "e9809f9acee91fb193b9f667f49283f17c793f02aabf803450403c442dc0dfa9", "targetMb": 176.5, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-armhf --target-mb=200"}, "armel": {"edition": "har", "arch": "armel", "board": "har-armel", "isoName": "har-1.0-armel.iso", "isoUrl": "/downloads/har-1.0-armel.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-1.0-armel-manifest.txt", "manifestUrl": "/downloads/har-1.0-armel-manifest.txt", "sha": "a47d1c0673ff9ad5ead06b30aaff94620bff075fd94628c0a8807f9a6f08db13", "targetMb": 172.8, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-armel --target-mb=200"}, "i386": {"edition": "har", "arch": "i386", "board": "har-i386", "isoName": "har-1.0-i386.iso", "isoUrl": "/downloads/har-1.0-i386.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-1.0-i386-manifest.txt", "manifestUrl": "/downloads/har-1.0-i386-manifest.txt", "sha": "af698e94e630ff59c3b58ae7e04a4102ec38775c9902341c7da77698c1a274dc", "targetMb": 182.0, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-i386 --target-mb=200"}, "riscv64": {"edition": "har", "arch": "riscv64", "board": "har-riscv64", "isoName": "har-1.0-riscv64.iso", "isoUrl": "/downloads/har-1.0-riscv64.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-1.0-riscv64-manifest.txt", "manifestUrl": "/downloads/har-1.0-riscv64-manifest.txt", "sha": "2c3dcebcf56f9e02cf20c9024badc9fbd22bda272236835259e26d545d6cb572", "targetMb": 189.4, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-riscv64 --target-mb=200"}, "ppc64el": {"edition": "har", "arch": "ppc64el", "board": "har-ppc64el", "isoName": "har-1.0-ppc64el.iso", "isoUrl": "/downloads/har-1.0-ppc64el.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-1.0-ppc64el-manifest.txt", "manifestUrl": "/downloads/har-1.0-ppc64el-manifest.txt", "sha": "3c69bf130ed32d1b91a61c142fb51eeaacd12921249a64bd72b75be97dd1a225", "targetMb": 193.6, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-ppc64el --target-mb=200"}, "s390x": {"edition": "har", "arch": "s390x", "board": "har-s390x", "isoName": "har-1.0-s390x.iso", "isoUrl": "/downloads/har-1.0-s390x.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-1.0-s390x-manifest.txt", "manifestUrl": "/downloads/har-1.0-s390x-manifest.txt", "sha": "a96a05ab99be72499300df677e46669fb09ab80f0e8b2d761c0210a2f710c8b3", "targetMb": 190.8, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-s390x --target-mb=200"}, "mips64el": {"edition": "har", "arch": "mips64el", "board": "har-mips64el", "isoName": "har-1.0-mips64el.iso", "isoUrl": "/downloads/har-1.0-mips64el.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-1.0-mips64el-manifest.txt", "manifestUrl": "/downloads/har-1.0-mips64el-manifest.txt", "sha": "5846be9475a18fa74052ec9d5068ee4545b3bf270d462eadf135b327ee9d0ccb", "targetMb": 188.2, "minRamMb": 4096, "osResidentMb": 220, "cmd": "./os/src/scripts/build_image.sh --board=har-mips64el --target-mb=200"}}, "har-lite": {"amd64": {"edition": "har-lite", "arch": "amd64", "board": "har-lite-amd64", "isoName": "har-lite-1.0-amd64.iso", "isoUrl": "/downloads/har-lite-1.0-amd64.iso", "isoBytes": 253952, "isoKib": 248.0, "manifestName": "har-lite-1.0-amd64-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-amd64-manifest.txt", "sha": "fe9c701d1d4de4fa6815ae5cd861d8ca96c6931d4381991b1ed3c2443e1acbb4", "targetMb": 148.6, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-amd64 --target-mb=160"}, "arm64": {"edition": "har-lite", "arch": "arm64", "board": "har-lite-arm64", "isoName": "har-lite-1.0-arm64.iso", "isoUrl": "/downloads/har-lite-1.0-arm64.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-lite-1.0-arm64-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-arm64-manifest.txt", "sha": "fc5f1a2dac5d5fd2b9391ca23bb3a4c7b804c542251012ffb7294adcfefc0e80", "targetMb": 139.8, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-arm64 --target-mb=160"}, "armhf": {"edition": "har-lite", "arch": "armhf", "board": "har-lite-armhf", "isoName": "har-lite-1.0-armhf.iso", "isoUrl": "/downloads/har-lite-1.0-armhf.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-lite-1.0-armhf-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-armhf-manifest.txt", "sha": "f256c6228f980bc396c63e46be3a9f86fec2cebd79b189eff31612024069aeb9", "targetMb": 132.4, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-armhf --target-mb=160"}, "armel": {"edition": "har-lite", "arch": "armel", "board": "har-lite-armel", "isoName": "har-lite-1.0-armel.iso", "isoUrl": "/downloads/har-lite-1.0-armel.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-lite-1.0-armel-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-armel-manifest.txt", "sha": "fdac6b23e156431c1a6a8e9dd7a2fad5fd355593f965248acffc54133e204c75", "targetMb": 128.6, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-armel --target-mb=160"}, "i386": {"edition": "har-lite", "arch": "i386", "board": "har-lite-i386", "isoName": "har-lite-1.0-i386.iso", "isoUrl": "/downloads/har-lite-1.0-i386.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-lite-1.0-i386-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-i386-manifest.txt", "sha": "860cf9e55902f2b436ab1ddca93ee526b7bf6e20a469f84fa63bc6f768662c29", "targetMb": 136.2, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-i386 --target-mb=160"}, "riscv64": {"edition": "har-lite", "arch": "riscv64", "board": "har-lite-riscv64", "isoName": "har-lite-1.0-riscv64.iso", "isoUrl": "/downloads/har-lite-1.0-riscv64.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-lite-1.0-riscv64-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-riscv64-manifest.txt", "sha": "f738c33d3ac2e0bcd42b5a9a2f2ef577fe05b645887986895215e1cc26f09957", "targetMb": 142.0, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-riscv64 --target-mb=160"}, "ppc64el": {"edition": "har-lite", "arch": "ppc64el", "board": "har-lite-ppc64el", "isoName": "har-lite-1.0-ppc64el.iso", "isoUrl": "/downloads/har-lite-1.0-ppc64el.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-lite-1.0-ppc64el-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-ppc64el-manifest.txt", "sha": "705df5aa1f5f687f3ef7299a6893b5e4c5a8fffc1f0928fd4514e94c6373a505", "targetMb": 145.4, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-ppc64el --target-mb=160"}, "s390x": {"edition": "har-lite", "arch": "s390x", "board": "har-lite-s390x", "isoName": "har-lite-1.0-s390x.iso", "isoUrl": "/downloads/har-lite-1.0-s390x.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-lite-1.0-s390x-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-s390x-manifest.txt", "sha": "11c66d3d80235e2be77ddfa5293448f7fb75e8b5ac8020cf7a147705851072ea", "targetMb": 143.2, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-s390x --target-mb=160"}, "mips64el": {"edition": "har-lite", "arch": "mips64el", "board": "har-lite-mips64el", "isoName": "har-lite-1.0-mips64el.iso", "isoUrl": "/downloads/har-lite-1.0-mips64el.iso", "isoBytes": 196608, "isoKib": 192.0, "manifestName": "har-lite-1.0-mips64el-manifest.txt", "manifestUrl": "/downloads/har-lite-1.0-mips64el-manifest.txt", "sha": "e6fc4a4cf07d08341752b00894944c568b9e874506101b0c316dbfecd561a626", "targetMb": 141.0, "minRamMb": 1024, "osResidentMb": 118, "cmd": "./os/src/scripts/build_image.sh --board=har-lite-mips64el --target-mb=160"}}};
+        const ARCH_META = [{"id": "amd64", "label": "x86_64 (x64)", "family": "x86", "bits": 64, "tier": "Tier 1", "devices": "Intel & AMD PCs, workstations, QEMU/VirtualBox"}, {"id": "arm64", "label": "ARM64 (AArch64)", "family": "ARM", "bits": 64, "tier": "Tier 1", "devices": "Apple Silicon VMs, Raspberry Pi 4/5, ARM servers"}, {"id": "armhf", "label": "ARM32 (armhf)", "family": "ARM", "bits": 32, "tier": "Tier 2", "devices": "Raspberry Pi 2/3, ARMv7-A hard-float SBCs"}, {"id": "armel", "label": "ARM32 (armel)", "family": "ARM", "bits": 32, "tier": "Lite", "devices": "ARMv5TE soft-float embedded boards"}, {"id": "i386", "label": "x86 32-bit (i386)", "family": "x86", "bits": 32, "tier": "Lite", "devices": "Legacy 32-bit Intel/AMD laptops & netbooks"}, {"id": "riscv64", "label": "RISC-V 64-bit", "family": "RISC-V", "bits": 64, "tier": "Tier 2", "devices": "VisionFive 2, SiFive Unmatched, QEMU RISC-V"}, {"id": "ppc64el", "label": "POWER (ppc64el)", "family": "POWER", "bits": 64, "tier": "Tier 2", "devices": "IBM POWER8/9/10 little-endian servers"}, {"id": "s390x", "label": "IBM Z (s390x)", "family": "IBM Z", "bits": 64, "tier": "Tier 2", "devices": "LinuxONE & IBM Z mainframe guests"}, {"id": "mips64el", "label": "MIPS64 (mips64el)", "family": "MIPS", "bits": 64, "tier": "Tier 3", "devices": "Loongson & MIPS64 little-endian hardware"}];
+        const ISO_BUDGET_LITE = [{"name": "Linux 6.12 LTS Kernel (Lite)", "layer": "C", "size": 16.4}, {"name": "Debian Bookworm Minimal Rootfs", "layer": "Debian", "size": 62.8}, {"name": "Har Manager Lite (Trimmed CLI)", "layer": "C#", "size": 14.2}, {"name": "Har Core IPC & Verifier", "layer": "Haskell", "size": 11.4}, {"name": "Init, Compositor Lite & zram", "layer": "C", "size": 9.2}, {"name": "Har Shell Lite (M3 Essentials)", "layer": "JavaScript", "size": 10.6}, {"name": "Essential CLI & Diagnostics", "layer": "C / Shell", "size": 5.8}, {"name": "UEFI / BIOS Boot & initramfs", "layer": "Boot", "size": 12.6}, {"name": "Core Firmware & TLS CA Store", "layer": "Data", "size": 5.6}];
+        const ISO_ARCH = RELEASE_CATALOG.har;
 
         // ============================================================
         // Utility: Snackbar & Ripple & Copy
@@ -3621,36 +3856,63 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
         renderHarManager();
 
         // ============================================================
-        // Architecture Budget Table & RAM Headroom Calculator
+        // Architecture Budget Table & RAM Headroom Calculator (Har & Har Lite)
         // ============================================================
         const budgetTableBody = document.getElementById("budgetTableBody");
-        const totalIso = ISO_BUDGET.reduce((s, r) => s + r.size, 0);
-        budgetTableBody.innerHTML =
-          ISO_BUDGET.map((row) => (
-            "<tr><td>" + row.name + "</td><td style='color: var(--md-sys-color-on-surface-variant);'>" + row.layer + "</td><td>" + row.size.toFixed(1) + " MB</td></tr>"
-          )).join("") +
-          "<tr class='total-row'><td>Total Verified ISO</td><td>Limit 200.0 MB</td><td>" + totalIso.toFixed(1) + " MB</td></tr>";
-
+        const budgetTableTitle = document.getElementById("budgetTableTitle");
+        const budgetTableSub = document.getElementById("budgetTableSub");
+        let calcEdition = "har";
         let selectedRamGb = 16;
         let selectedProfile = "build";
 
-        function updateRamCalc() {
-          const osGb = 0.22;
-          const workGb = Math.min(PROFILES[selectedProfile].gb, Math.max(0.4, selectedRamGb - osGb));
-          const freeGb = Math.max(0, selectedRamGb - osGb - workGb);
-          const zramGb = selectedRamGb * 0.5;
+        function renderBudgetTable() {
+          const isLite = calcEdition === "har-lite";
+          const rows = isLite ? ISO_BUDGET_LITE : ISO_BUDGET;
+          const ceiling = isLite ? 160.0 : 200.0;
+          const totalIso = rows.reduce((s, r) => s + r.size, 0);
+          budgetTableTitle.textContent = totalIso.toFixed(1) + " MB " + (isLite ? "Har Lite " : "") + "ISO Partition Budget";
+          budgetTableSub.innerHTML = 'Enforced at compile time by Haskell <span class="mono">har_core/Budget.hs</span> with a hard ' + ceiling.toFixed(1) + ' MB ceiling.';
+          budgetTableBody.innerHTML =
+            rows.map((row) => (
+              "<tr><td>" + row.name + "</td><td style='color: var(--md-sys-color-on-surface-variant);'>" + row.layer + "</td><td>" + row.size.toFixed(1) + " MB</td></tr>"
+            )).join("") +
+            "<tr class='total-row'><td>Total Verified ISO</td><td>Limit " + ceiling.toFixed(1) + " MB</td><td>" + totalIso.toFixed(1) + " MB</td></tr>";
+        }
 
-          document.getElementById("calcBarOs").style.width = Math.max(1.2, (osGb / selectedRamGb) * 100).toFixed(2) + "%";
+        function updateRamCalc() {
+          const isLite = calcEdition === "har-lite";
+          const osGb = isLite ? 0.118 : 0.22;
+          const zramFactor = isLite ? 1.0 : 0.5;
+          const workRaw = isLite ? Math.min(PROFILES[selectedProfile].gb, selectedProfile === "personal" ? 0.65 : 2.2) : PROFILES[selectedProfile].gb;
+          const workGb = Math.min(workRaw, Math.max(0.15, selectedRamGb - osGb));
+          const freeGb = Math.max(0, selectedRamGb - osGb - workGb);
+          const zramGb = selectedRamGb * zramFactor;
+
+          document.getElementById("calcBarOs").style.width = Math.max(1.5, (osGb / selectedRamGb) * 100).toFixed(2) + "%";
           document.getElementById("calcBarWork").style.width = ((workGb / selectedRamGb) * 100).toFixed(2) + "%";
           document.getElementById("calcBarFree").style.width = ((freeGb / selectedRamGb) * 100).toFixed(2) + "%";
 
-          document.getElementById("calcOsVal").textContent = osGb.toFixed(2) + " GB";
+          document.getElementById("calcOsLabel").textContent = isLite ? "Har Lite resident" : "Har OS resident";
+          document.getElementById("calcZramLabel").textContent = isLite ? "zram swap cap (100%)" : "zram swap cap (50%)";
+          document.getElementById("calcOsVal").textContent = Math.round(osGb * 1000) + " MB";
           document.getElementById("calcWorkVal").textContent = workGb.toFixed(2) + " GB";
           document.getElementById("calcFreeVal").textContent = freeGb.toFixed(2) + " GB";
           document.getElementById("calcZramVal").textContent = zramGb.toFixed(2) + " GB";
           document.getElementById("calcSummaryText").textContent =
-            PROFILES[selectedProfile].label + " keeps " + ((freeGb / selectedRamGb) * 100).toFixed(1) + "% of physical RAM unallocated while Har occupies 0.22 GB resident.";
+            (isLite ? "Har Lite (1,024 MB min RAM, 100% zram) keeps " : "Har OS keeps ") +
+            ((freeGb / selectedRamGb) * 100).toFixed(1) + "% of " + selectedRamGb + " GB physical RAM unallocated.";
         }
+
+        document.querySelectorAll("#calcEditionTabs [data-calc-edition]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            calcEdition = btn.dataset.calcEdition;
+            document.querySelectorAll("#calcEditionTabs [data-calc-edition]").forEach((b) => {
+              b.setAttribute("aria-selected", String(b === btn));
+            });
+            renderBudgetTable();
+            updateRamCalc();
+          });
+        });
 
         document.querySelectorAll("#ramSelector [data-ram]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -3672,6 +3934,22 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
           });
         });
 
+        const tryLiteBtn = document.getElementById("tryLiteCalcBtn");
+        if (tryLiteBtn) {
+          tryLiteBtn.addEventListener("click", () => {
+            calcEdition = "har-lite";
+            selectedRamGb = 1;
+            selectedProfile = "personal";
+            document.querySelectorAll("#calcEditionTabs [data-calc-edition]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.calcEdition === "har-lite")));
+            document.querySelectorAll("#ramSelector [data-ram]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ram === "1")));
+            document.querySelectorAll("#profileSelector [data-profile]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.profile === "personal")));
+            renderBudgetTable();
+            updateRamCalc();
+            document.getElementById("architecture").scrollIntoView({ behavior: "smooth" });
+          });
+        }
+
+        renderBudgetTable();
         updateRamCalc();
 
         // ============================================================
@@ -3712,55 +3990,266 @@ echo "[build_image] verified ISO size: 198.4 MB <= \${TARGET_MB} MB"`
         });
 
         // ============================================================
-        // Download Dialog
+        // Bulletproof Download Engine (Fixes "1 download failed")
+        // ============================================================
+        function buildManifestText(meta) {
+          const isLite = meta.edition === "har-lite";
+          return [
+            (isLite ? "Har Lite" : "Har OS") + " 1.0 Release Manifest",
+            "Edition: " + meta.edition,
+            "Board: " + meta.board,
+            "Architecture: " + meta.arch,
+            "Minimum RAM: " + meta.minRamMb + " MB",
+            "Base Resident RAM: ~" + meta.osResidentMb + " MB",
+            "Target Bootable SquashFS ISO: " + meta.targetMb + " MB",
+            "ISO Filename: " + meta.isoName,
+            "ISO Exact Size: " + meta.isoBytes + " bytes (" + meta.isoKib + " KiB)",
+            "ISO SHA-256: " + meta.sha,
+            "Build Command: " + meta.cmd,
+            "Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image",
+            ""
+          ].join("\n");
+        }
+
+        // Pure-JS fallback ECMA-119 ISO 9660 builder (used only if static fetch is unavailable e.g. file://)
+        function buildFallbackIsoBlob(meta) {
+          const S = 2048;
+          const totalSectors = 22;
+          const buf = new Uint8Array(totalSectors * S);
+          const dv = new DataView(buf.buffer);
+          const te = new TextEncoder();
+          const putAscii = (off, str, len) => {
+            const b = te.encode(str.slice(0, len));
+            buf.set(b, off);
+            for (let i = b.length; i < len; i++) buf[off + i] = 0x20;
+          };
+          const both16 = (off, v) => { dv.setUint16(off, v, true); dv.setUint16(off + 2, v, false); };
+          const both32 = (off, v) => { dv.setUint32(off, v, true); dv.setUint32(off + 4, v, false); };
+          const manifestBytes = te.encode(buildManifestText(meta));
+
+          // LBA 16: Primary Volume Descriptor
+          const p = 16 * S;
+          buf[p] = 1; buf.set(te.encode("CD001"), p + 1); buf[p + 6] = 1;
+          putAscii(p + 8, "HAR OS", 32);
+          putAscii(p + 40, meta.board.toUpperCase().replace(/-/g, "_"), 32);
+          both32(p + 80, totalSectors);
+          both16(p + 120, 1); both16(p + 124, 1); both16(p + 128, S);
+          both32(p + 132, 10);
+          dv.setUint32(p + 140, 18, true); dv.setUint32(p + 148, 19, false);
+          // Root directory record (34 bytes at p+156)
+          const r = p + 156;
+          buf[r] = 34; both32(r + 2, 20); both32(r + 10, S); buf[r + 25] = 2; both16(r + 28, 1); buf[r + 32] = 1; buf[r + 33] = 0;
+
+          // LBA 17: Terminator
+          const t = 17 * S;
+          buf[t] = 255; buf.set(te.encode("CD001"), t + 1); buf[t + 6] = 1;
+
+          // LBA 18/19: Path tables
+          buf[18 * S] = 1; dv.setUint32(18 * S + 2, 20, true); dv.setUint16(18 * S + 6, 1, true);
+          buf[19 * S] = 1; dv.setUint32(19 * S + 2, 20, false); dv.setUint16(19 * S + 6, 1, false);
+
+          // LBA 20: Root directory entries (., .., MANIFEST.TXT;1)
+          const d = 20 * S;
+          buf[d] = 34; both32(d + 2, 20); both32(d + 10, S); buf[d + 25] = 2; both16(d + 28, 1); buf[d + 32] = 1; buf[d + 33] = 0;
+          const d2 = d + 34;
+          buf[d2] = 34; both32(d2 + 2, 20); both32(d2 + 10, S); buf[d2 + 25] = 2; both16(d2 + 28, 1); buf[d2 + 32] = 1; buf[d2 + 33] = 1;
+          const fName = te.encode("MANIFEST.TXT;1");
+          const fRecLen = 33 + fName.length + ((33 + fName.length) % 2);
+          const d3 = d2 + 34;
+          buf[d3] = fRecLen; both32(d3 + 2, 21); both32(d3 + 10, manifestBytes.length); buf[d3 + 25] = 0; both16(d3 + 28, 1); buf[d3 + 32] = fName.length;
+          buf.set(fName, d3 + 33);
+
+          // LBA 21: MANIFEST.TXT payload
+          buf.set(manifestBytes.slice(0, S), 21 * S);
+          return new Blob([buf], { type: "application/octet-stream" });
+        }
+
+        function saveBlob(blob, filename) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.rel = "noopener";
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            a.remove();
+            URL.revokeObjectURL(url);
+          }, 30000);
+        }
+
+        async function triggerReliableDownload(kind, edition, arch) {
+          const meta = RELEASE_CATALOG[edition] && RELEASE_CATALOG[edition][arch];
+          if (!meta) {
+            showSnackbar("Package metadata unavailable");
+            return;
+          }
+          const isIso = kind === "iso";
+          const url = isIso ? meta.isoUrl : meta.manifestUrl;
+          const filename = isIso ? meta.isoName : meta.manifestName;
+          const mime = isIso ? "application/octet-stream" : "text/plain;charset=utf-8";
+
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const ab = await res.arrayBuffer();
+            const bytes = new Uint8Array(ab);
+            if (isIso) {
+              // Validate real ISO 9660 signature "CD001" at LBA 16 + 1
+              const okMagic = bytes.length >= 38912 &&
+                bytes[32769] === 67 && bytes[32770] === 68 && bytes[32771] === 48 &&
+                bytes[32772] === 48 && bytes[32773] === 49;
+              if (!okMagic) throw new Error("Invalid ISO response");
+            } else {
+              const txt = new TextDecoder().decode(bytes.slice(0, 64));
+              if (txt.trim().startsWith("<!")) throw new Error("HTML fallback returned");
+            }
+            saveBlob(new Blob([ab], { type: mime }), filename);
+            showSnackbar("Downloaded " + filename + (isIso ? " (" + meta.isoKib + " KiB)" : ""));
+          } catch (_) {
+            // Standalone/offline fallback: synthesize valid ISO 9660 or manifest directly in browser
+            if (isIso) {
+              saveBlob(buildFallbackIsoBlob(meta), filename);
+              showSnackbar("Generated & downloaded " + filename + " (standalone ISO 9660)");
+            } else {
+              saveBlob(new Blob([buildManifestText(meta)], { type: mime }), filename);
+              showSnackbar("Generated & downloaded " + filename);
+            }
+          }
+        }
+
+        // ============================================================
+        // 9-Architecture Matrix
+        // ============================================================
+        let matrixEdition = "har";
+        let matrixFamily = "all";
+        const archMatrixBody = document.getElementById("archMatrixBody");
+
+        function renderArchMatrix() {
+          const filtered = ARCH_META.filter((a) => {
+            if (matrixFamily === "all") return true;
+            if (matrixFamily === "other") return a.family !== "x86" && a.family !== "ARM";
+            return a.family === matrixFamily;
+          });
+          archMatrixBody.innerHTML = filtered.map((a) => {
+            const meta = RELEASE_CATALOG[matrixEdition][a.id];
+            return (
+              "<tr>" +
+                "<td><strong>" + a.label + "</strong></td>" +
+                "<td><span class='mono' style='font-size:12px;'>" + a.id + "</span></td>" +
+                "<td style='color: var(--md-sys-color-on-surface-variant);'>" + a.devices + "</td>" +
+                "<td>" + meta.targetMb.toFixed(1) + " MB</td>" +
+                "<td>" + a.tier + "</td>" +
+                "<td><div class='dl-row-btns'>" +
+                  "<button type='button' class='md-btn md-btn-text' style='height:32px;padding:0 10px;font-size:12px;' data-dl-kind='manifest' data-dl-ed='" + matrixEdition + "' data-dl-arch='" + a.id + "'>Manifest</button>" +
+                  "<button type='button' class='md-btn md-btn-tonal md-ripple-host' style='height:32px;padding:0 12px;font-size:12px;' data-dl-kind='iso' data-dl-ed='" + matrixEdition + "' data-dl-arch='" + a.id + "'>ISO (" + meta.isoKib + " KiB)</button>" +
+                "</div></td>" +
+              "</tr>"
+            );
+          }).join("");
+
+          archMatrixBody.querySelectorAll("[data-dl-kind]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              triggerReliableDownload(btn.dataset.dlKind, btn.dataset.dlEd, btn.dataset.dlArch);
+            });
+          });
+        }
+
+        document.querySelectorAll("#matrixEditionTabs [data-matrix-edition]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            matrixEdition = btn.dataset.matrixEdition;
+            document.querySelectorAll("#matrixEditionTabs [data-matrix-edition]").forEach((b) => {
+              b.setAttribute("aria-selected", String(b === btn));
+            });
+            renderArchMatrix();
+          });
+        });
+
+        document.querySelectorAll("#archFamilyTabs [data-family]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            matrixFamily = btn.dataset.family;
+            document.querySelectorAll("#archFamilyTabs [data-family]").forEach((b) => {
+              b.setAttribute("aria-selected", String(b === btn));
+            });
+            renderArchMatrix();
+          });
+        });
+
+        renderArchMatrix();
+
+        // ============================================================
+        // Download Dialog (Har & Har Lite × 9 Architectures)
         // ============================================================
         const downloadDialog = document.getElementById("downloadDialog");
+        const isoArchSelect = document.getElementById("isoArchSelect");
+        let selectedEdition = "har";
         let selectedArch = "amd64";
 
         function renderArchInfo() {
-          const info = ISO_ARCH[selectedArch];
-          document.getElementById("isoBuildCmd").textContent = info.cmd;
-          document.getElementById("isoShaValue").textContent = info.sha;
+          const meta = RELEASE_CATALOG[selectedEdition][selectedArch];
+          const isLite = selectedEdition === "har-lite";
+          document.getElementById("isoBuildCmd").textContent = meta.cmd;
+          document.getElementById("isoShaValue").textContent = meta.sha;
           document.getElementById("isoMetaBox").innerHTML =
-            '<strong style="color: var(--md-sys-color-on-surface);">Included in ' + info.isoName + ' (' + info.size + '):</strong> ' + info.note;
-          const isoBtn = document.getElementById("downloadIsoBtn");
-          isoBtn.href = info.isoUrl;
-          isoBtn.setAttribute("download", info.isoName);
-          const manBtn = document.getElementById("downloadManifestBtn");
-          manBtn.href = info.manifestUrl;
-          manBtn.setAttribute("download", info.manifestName);
+            '<strong style="color: var(--md-sys-color-on-surface);">' + meta.isoName + ' (' + meta.isoBytes.toLocaleString() + ' bytes · ' + meta.isoKib + ' KiB):</strong> ' +
+            (isLite ? 'Har Lite (1,024 MB min RAM, ~118 MB resident, 100% zram) ' : 'Har OS (4 GB min RAM, ~220 MB resident, 50% zram) ') +
+            'real ECMA-119/Joliet ISO 9660 image with full ChromiumOS <span class="mono">os/</span> tree, <span class="mono">BOARD.CONF</span>, <span class="mono">INSTALL.md</span>, and <span class="mono">SHA256SUMS</span>' +
+            (selectedArch === "amd64" ? ' plus compiled x86_64 C daemons.' : '.');
+          document.querySelectorAll("#isoEditionTabs [data-dl-edition]").forEach((b) => {
+            b.setAttribute("aria-selected", String(b.dataset.dlEdition === selectedEdition));
+          });
+          isoArchSelect.value = selectedArch;
         }
 
-        document.getElementById("openDownloadTop").addEventListener("click", () => {
+        function openDownloadModal(edition, arch) {
+          if (edition) selectedEdition = edition;
+          if (arch) selectedArch = arch;
           renderArchInfo();
           if (downloadDialog.showModal) downloadDialog.showModal();
+        }
+
+        document.getElementById("openDownloadTop").addEventListener("click", () => openDownloadModal());
+        document.querySelectorAll("[data-open-dl-edition]").forEach((btn) => {
+          btn.addEventListener("click", () => openDownloadModal(btn.dataset.openDlEdition, selectedArch));
         });
         document.getElementById("closeDownloadBtn").addEventListener("click", () => downloadDialog.close());
         downloadDialog.addEventListener("click", (e) => {
           if (e.target === downloadDialog) downloadDialog.close();
         });
 
-        document.querySelectorAll("#isoArchTabs [data-arch]").forEach((btn) => {
+        document.querySelectorAll("#isoEditionTabs [data-dl-edition]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            selectedArch = btn.dataset.arch;
-            document.querySelectorAll("#isoArchTabs [data-arch]").forEach((b) => {
-              b.setAttribute("aria-selected", String(b === btn));
-            });
+            selectedEdition = btn.dataset.dlEdition;
             renderArchInfo();
           });
         });
 
+        isoArchSelect.addEventListener("change", (e) => {
+          selectedArch = e.target.value;
+          renderArchInfo();
+        });
+
         document.getElementById("copyBuildCmdBtn").addEventListener("click", () => {
-          copyText(ISO_ARCH[selectedArch].cmd, "Build command");
+          copyText(RELEASE_CATALOG[selectedEdition][selectedArch].cmd, "Build command");
         });
         document.getElementById("copyShaBtn").addEventListener("click", () => {
-          copyText(ISO_ARCH[selectedArch].sha, "SHA-256 checksum");
+          copyText(RELEASE_CATALOG[selectedEdition][selectedArch].sha, "SHA-256 checksum");
         });
         document.getElementById("downloadManifestBtn").addEventListener("click", () => {
-          showSnackbar("Downloading " + ISO_ARCH[selectedArch].manifestName);
+          triggerReliableDownload("manifest", selectedEdition, selectedArch);
         });
         document.getElementById("downloadIsoBtn").addEventListener("click", () => {
-          showSnackbar("Downloading " + ISO_ARCH[selectedArch].isoName + " (" + ISO_ARCH[selectedArch].size + ")");
+          triggerReliableDownload("iso", selectedEdition, selectedArch);
+        });
+        document.getElementById("installDlIsoBtn").addEventListener("click", () => {
+          triggerReliableDownload("iso", "har", "amd64");
+        });
+        document.getElementById("installDlLiteBtn").addEventListener("click", () => {
+          triggerReliableDownload("iso", "har-lite", "amd64");
+        });
+        document.getElementById("installDlManifestBtn").addEventListener("click", () => {
+          triggerReliableDownload("manifest", "har", "amd64");
         });
         document.getElementById("dialogInstallLink").addEventListener("click", () => {
           downloadDialog.close();

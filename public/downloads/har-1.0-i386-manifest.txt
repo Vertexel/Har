@@ -1,0 +1,15 @@
+Har OS 1.0 Release Manifest
+Edition: har
+Architecture: i386 (x86 32-bit (i386))
+Support Tier: Lite
+Board: har-i386
+Minimum RAM: 4096 MB (Recommended: 16384 MB)
+Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
+Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
+ISO Filename: har-1.0-i386.iso
+ISO Exact Size: 196608 bytes (192.0 KiB)
+ISO SHA-256: af698e94e630ff59c3b58ae7e04a4102ec38775c9902341c7da77698c1a274dc
+Target Bootable Debian SquashFS: 182.0 MB / 200.0 MB ceiling
+Base: Debian Bookworm + Linux 6.12 LTS
+Target Hardware: Legacy 32-bit Intel/AMD laptops & netbooks
+Build Command: ./os/src/scripts/build_image.sh --board=har-i386 --target-mb=200

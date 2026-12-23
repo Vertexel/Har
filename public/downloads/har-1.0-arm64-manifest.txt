@@ -1,14 +1,15 @@
 Har OS 1.0 Release Manifest
-Architecture: arm64
+Edition: har
+Architecture: arm64 (ARM64 (AArch64))
+Support Tier: Tier 1
 Board: har-arm64
+Minimum RAM: 4096 MB (Recommended: 16384 MB)
+Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
 Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
 ISO Filename: har-1.0-arm64.iso
-ISO Exact Size: 182272 bytes (178.0 KiB)
-ISO SHA-256: 9fcad2ebeae1ce2b5625f49921ec20a8f097077532f8c97ed989483d73ff8a76
-Target Bootable Debian SquashFS Ceiling: 198.4 MB / 200.0 MB
+ISO Exact Size: 196608 bytes (192.0 KiB)
+ISO SHA-256: ba07dbd9e6855557692dc745ed5673ac9c7b373c04a37baf7f7b2099925824c5
+Target Bootable Debian SquashFS: 186.2 MB / 200.0 MB ceiling
 Base: Debian Bookworm + Linux 6.12 LTS
-Languages: C (init/memd/compositor), Haskell (har_core), C# Native AOT (HarManager), JavaScript (har_shell)
-UI Stack: Material Design 3 (Orange) · Plus Jakarta Sans · Material Symbols Rounded
-Layout: ChromiumOS (manifest/, src/platform2/, src/overlays/, src/scripts/, src/third_party/)
-Build Bootable Rootfs: ./src/os/src/scripts/build_image.sh --board=har-arm64 --target-mb=200
-Status Note: Contains real mountable ISO 9660 source/daemon release bundle (kernel/rootfs built on Debian host).
+Target Hardware: Apple Silicon VMs, Raspberry Pi 4/5, ARM servers
+Build Command: ./os/src/scripts/build_image.sh --board=har-arm64 --target-mb=200

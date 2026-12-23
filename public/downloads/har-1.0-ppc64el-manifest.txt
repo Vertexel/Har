@@ -1,0 +1,15 @@
+Har OS 1.0 Release Manifest
+Edition: har
+Architecture: ppc64el (POWER (ppc64el))
+Support Tier: Tier 2
+Board: har-ppc64el
+Minimum RAM: 4096 MB (Recommended: 16384 MB)
+Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
+Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
+ISO Filename: har-1.0-ppc64el.iso
+ISO Exact Size: 196608 bytes (192.0 KiB)
+ISO SHA-256: 3c69bf130ed32d1b91a61c142fb51eeaacd12921249a64bd72b75be97dd1a225
+Target Bootable Debian SquashFS: 193.6 MB / 200.0 MB ceiling
+Base: Debian Bookworm + Linux 6.12 LTS
+Target Hardware: IBM POWER8/9/10 little-endian servers
+Build Command: ./os/src/scripts/build_image.sh --board=har-ppc64el --target-mb=200

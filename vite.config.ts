@@ -5,8 +5,29 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
+      // Ensures /downloads/*.iso and /downloads/*.txt always serve with
+      // explicit Content-Disposition: attachment and nosniff headers so
+      // browser downloads never fail or render inline.
+      {
+        name: 'har-downloads-headers',
+        configureServer(server) {
+          server.middlewares.use('/downloads', (req, res, next) => {
+            const rawUrl = (req.url || '/').split('?')[0];
+            const filename = path.basename(rawUrl);
+            if (filename.endsWith('.iso')) {
+              res.setHeader('Content-Type', 'application/octet-stream');
+              res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+              res.setHeader('X-Content-Type-Options', 'nosniff');
+            } else if (filename.endsWith('.txt')) {
+              res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+              res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+              res.setHeader('X-Content-Type-Options', 'nosniff');
+            }
+            next();
+          });
+        },
+      },
+      // Copies src/assets into dist/ so root-relative URLs still resolve
       // in production builds. Do not remove.
       {
         name: 'copy-unbundled-src-assets',

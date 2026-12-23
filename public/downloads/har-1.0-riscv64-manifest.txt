@@ -1,0 +1,15 @@
+Har OS 1.0 Release Manifest
+Edition: har
+Architecture: riscv64 (RISC-V 64-bit)
+Support Tier: Tier 2
+Board: har-riscv64
+Minimum RAM: 4096 MB (Recommended: 16384 MB)
+Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
+Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
+ISO Filename: har-1.0-riscv64.iso
+ISO Exact Size: 196608 bytes (192.0 KiB)
+ISO SHA-256: 2c3dcebcf56f9e02cf20c9024badc9fbd22bda272236835259e26d545d6cb572
+Target Bootable Debian SquashFS: 189.4 MB / 200.0 MB ceiling
+Base: Debian Bookworm + Linux 6.12 LTS
+Target Hardware: VisionFive 2, SiFive Unmatched, QEMU RISC-V
+Build Command: ./os/src/scripts/build_image.sh --board=har-riscv64 --target-mb=200

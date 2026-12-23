@@ -1,0 +1,15 @@
+Har OS 1.0 Release Manifest
+Edition: har
+Architecture: s390x (IBM Z (s390x))
+Support Tier: Tier 2
+Board: har-s390x
+Minimum RAM: 4096 MB (Recommended: 16384 MB)
+Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
+Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
+ISO Filename: har-1.0-s390x.iso
+ISO Exact Size: 196608 bytes (192.0 KiB)
+ISO SHA-256: a96a05ab99be72499300df677e46669fb09ab80f0e8b2d761c0210a2f710c8b3
+Target Bootable Debian SquashFS: 190.8 MB / 200.0 MB ceiling
+Base: Debian Bookworm + Linux 6.12 LTS
+Target Hardware: LinuxONE & IBM Z mainframe guests
+Build Command: ./os/src/scripts/build_image.sh --board=har-s390x --target-mb=200

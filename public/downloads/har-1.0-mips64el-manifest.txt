@@ -1,0 +1,15 @@
+Har OS 1.0 Release Manifest
+Edition: har
+Architecture: mips64el (MIPS64 (mips64el))
+Support Tier: Tier 3
+Board: har-mips64el
+Minimum RAM: 4096 MB (Recommended: 16384 MB)
+Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
+Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
+ISO Filename: har-1.0-mips64el.iso
+ISO Exact Size: 196608 bytes (192.0 KiB)
+ISO SHA-256: 5846be9475a18fa74052ec9d5068ee4545b3bf270d462eadf135b327ee9d0ccb
+Target Bootable Debian SquashFS: 188.2 MB / 200.0 MB ceiling
+Base: Debian Bookworm + Linux 6.12 LTS
+Target Hardware: Loongson & MIPS64 little-endian hardware
+Build Command: ./os/src/scripts/build_image.sh --board=har-mips64el --target-mb=200

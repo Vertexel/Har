@@ -1,0 +1,15 @@
+Har OS 1.0 Release Manifest
+Edition: har
+Architecture: armel (ARM32 (armel))
+Support Tier: Lite
+Board: har-armel
+Minimum RAM: 4096 MB (Recommended: 16384 MB)
+Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
+Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
+ISO Filename: har-1.0-armel.iso
+ISO Exact Size: 196608 bytes (192.0 KiB)
+ISO SHA-256: a47d1c0673ff9ad5ead06b30aaff94620bff075fd94628c0a8807f9a6f08db13
+Target Bootable Debian SquashFS: 172.8 MB / 200.0 MB ceiling
+Base: Debian Bookworm + Linux 6.12 LTS
+Target Hardware: ARMv5TE soft-float embedded boards
+Build Command: ./os/src/scripts/build_image.sh --board=har-armel --target-mb=200

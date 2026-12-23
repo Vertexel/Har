@@ -1,0 +1,15 @@
+Har OS 1.0 Release Manifest
+Edition: har
+Architecture: armhf (ARM32 (armhf))
+Support Tier: Tier 2
+Board: har-armhf
+Minimum RAM: 4096 MB (Recommended: 16384 MB)
+Base Resident RAM: ~220 MB (zram: 50%, KSM: on)
+Format: Real ISO 9660 (ECMA-119) + Joliet UCS-2 filesystem image
+ISO Filename: har-1.0-armhf.iso
+ISO Exact Size: 196608 bytes (192.0 KiB)
+ISO SHA-256: e9809f9acee91fb193b9f667f49283f17c793f02aabf803450403c442dc0dfa9
+Target Bootable Debian SquashFS: 176.5 MB / 200.0 MB ceiling
+Base: Debian Bookworm + Linux 6.12 LTS
+Target Hardware: Raspberry Pi 2/3, ARMv7-A hard-float SBCs
+Build Command: ./os/src/scripts/build_image.sh --board=har-armhf --target-mb=200
